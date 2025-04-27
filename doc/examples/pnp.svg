@@ -1,32 +1,35 @@
-<svg class="typst-doc" viewBox="0 0 35.6619037896906 40" width="35.6619037896906pt" height="40pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
-    <path class="typst-shape" fill="none" fill-rule="nonzero" d="M 0 0 L 0 40 L 35.661903 40 L 35.661903 0 Z "/>
+<svg class="typst-doc" viewBox="0 0 43.00000000000001 41.21320343559643" width="43.00000000000001pt" height="41.21320343559643pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
+    <path class="typst-shape" fill="none" fill-rule="nonzero" d="M 0 0 L 0 41.213203 L 43 41.213203 L 43 0 Z "/>
     <g>
         <g transform="translate(3 3)">
             <g class="typst-group">
                 <g>
-                    <g transform="translate(0 17)">
-                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 12 0 "/>
+                    <g transform="translate(6.999999999999999 17.606601717798213)">
+                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 9 0 L 0 0 "/>
                     </g>
-                    <g transform="translate(24 0)">
+                    <g transform="translate(0 17.606601717798213)">
+                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 7 0 "/>
+                    </g>
+                    <g transform="translate(32.60660171779821 0)">
                         <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 7 "/>
                     </g>
-                    <g transform="translate(24 27.000000000000004)">
+                    <g transform="translate(32.60660171779821 28.21320343559643)">
                         <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 7 L 0 0 "/>
                     </g>
-                    <g transform="translate(11.999999999999988 10.500000000000002)">
-                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 13 L 0 0 "/>
+                    <g transform="translate(15.999999999999996 9.106601717798213)">
+                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 17 L 0 0 "/>
                     </g>
-                    <g transform="translate(11.999999999999988 7.000000000000001)">
-                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 8 L 12 0 "/>
+                    <g transform="translate(15.999999999999996 7.000000000000002)">
+                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 7.6066017 L 16.606602 0 "/>
                     </g>
-                    <g transform="translate(16.584859275590546 8.99521724897638)">
-                        <path class="typst-shape" fill="currentColor" fill-rule="nonzero" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 2.9482098 L 2.122711 0 L 3.5378516 2.122711 L 0 2.9482098 Z "/>
+                    <g transform="translate(15.999999999999996 20.606601717798213)">
+                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 16.606602 7.6066017 "/>
                     </g>
-                    <g transform="translate(11.999999999999988 19.000000000000004)">
-                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 12 8 "/>
+                    <g transform="translate(22.241575874015748 8.31264044094782)">
+                        <path class="typst-shape" fill="currentColor" fill-rule="nonzero" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 3.4350271 L 3.415175 0 L 4.831725 3.0925875 L 0 3.4350271 Z "/>
                     </g>
-                    <g transform="translate(6.338096210309387 5.338096210309399)">
-                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 11.661903 0 C 5.2270517 0 0 5.2270517 0 11.661903 C 0 18.096756 5.2270517 23.323807 11.661903 23.323807 C 18.096756 23.323807 23.323807 18.096756 23.323807 11.661903 C 23.323807 5.2270517 18.096756 0 11.661903 0 Z "/>
+                    <g transform="translate(6.999999999999999 2.606601717798214)">
+                        <path class="typst-shape" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 15 0 C 6.72324 0 0 6.72324 0 15 C 0 23.27676 6.72324 30 15 30 C 23.27676 30 30 23.27676 30 15 C 30 6.72324 23.27676 0 15 0 Z "/>
                     </g>
                 </g>
             </g>
