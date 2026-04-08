@@ -5,10 +5,7 @@
 
 #set document(title: [Zap – The circuitikz Typst alternative], description: [])
 
-#show: it => template(it, toml: toml("/typst.toml"), notices: (
-    qa: "https://github.com/l0uisgrange/zap/discussions",
-    bug: "https://github.com/l0uisgrange/zap/issues/new?template=bug_report.yml",
-))
+#show: it => template(it, toml: toml("/typst.toml"))
 
 #warning[This is the new documentation for the v0.6 version of Zap, which entered its release phase. Please consult the #link("/")[latest] release documentation if needed.]
 
@@ -19,9 +16,9 @@
 I initiated Zap in 2025 during my microengineering studies at #link("https://epfl.ch/en")[EPFL] (Federal Institute of Technology, Lausanne) in Switzerland 🇨🇭. I aim to leverage my engineering background to create a tool that is both powerful and a pleasure to use.
 
 #schema(
-    leftnote: [Example by #link("https://github.com/l0uisgrange")[\@l0uisgrange]],
+    leftnote: [Example by #link("https://codeberg.org/grangelouis")[\@grangelouis\@codeberg.org]],
     rightnote: link(
-        "https://github.com/l0uisgrange/zap/blob/main/examples/example2.typ",
+        "https://codeberg.org/grangelouis/zap/src/branch/main/examples/example2.typ",
     )[Source code],
     ex,
 )
@@ -36,11 +33,11 @@ Instead of simply porting the popular `circuitikz` library to Typst, this projec
 
 == Contributors <contributors>
 
-Special thanks to all the #link("https://github.com/l0uisgrange/zap/graphs/contributors")[contributors] who bring amazing features and bug fixes.
+Special thanks to all the #link("https://codeberg.org/grangelouis/zap/activity/contributors")[contributors] who bring amazing features and bug fixes.
 
 #info(
     title: "How to contribute?",
-)[Contributions are very welcome, and it's very easy to set up. You can find more information on how to start on the dedicated #link("https://github.com/l0uisgrange/zap?tab=contributing-ov-file#contributions")[contribution guidelines].]
+)[Contributions are very welcome, and it's very easy to set up. You can find more information on how to start on the dedicated #link("https://codeberg.org/grangelouis/zap/src/branch/main/CONTRIBUTING.md")[contribution guidelines].]
 
 = Getting started <getting-started>
 
@@ -410,7 +407,7 @@ If you want to customize the appearance of a *single symbol* instance, rather th
     })
 ]
 
-#info[As the list of available styles for each component is too long, it is only available in the #link("https://github.com/l0uisgrange/zap/blob/main/src/styles.typ")[source code].]
+#info[As the list of available styles for each component is too long, it is only available in the #link("https://codeberg.org/grangelouis/zap/src/branch/main/src/styles.typ")[source code].]
 
 == Global <styling-global>
 
@@ -547,7 +544,7 @@ If you want to know all the anchors available in a symbol, you can either activa
 
 = Available symbols <symbols>
 
-As there is a lot of symbols available in Zap, they have been grouped by their original version. If you're not finding yours here, and think it should be included in the library, please #link("https://github.com/l0uisgrange/zap/issues/new?template=feature_request.yml")[open an issue].
+As there is a lot of symbols available in Zap, they have been grouped by their original version. If you're not finding yours here, and think it should be included in the library, please #link("https://codeberg.org/grangelouis/zap/issues/new/choose")[open an issue].
 
 == Resistor <resistor>
 
