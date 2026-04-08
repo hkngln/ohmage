@@ -25,7 +25,7 @@
 #import "symbols/diode.typ": diode, led, photodiode, schottky, tunnel, zener
 #import "symbols/switch.typ": switch
 #import "symbols/fuse.typ": afuse, fuse
-#import "symbols/supply.typ": earth, frame, ground, vcc, vee
+#import "symbols/supply.typ": earth, frame, ground, rground, vcc, vee
 #import "symbols/inductor.typ": inductor
 #import "symbols/logic.typ": land, lnand, lnor, lnot, lor, lxnor, lxor
 #import "symbols/resistor.typ": heater, potentiometer, resistor, rheostat
