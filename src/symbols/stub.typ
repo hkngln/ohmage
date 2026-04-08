@@ -39,7 +39,6 @@
         wire((0, 0), (rel: diff))
     }
 
-
     // Component call
     symbol("stub", "l", node, draw: draw, ..args)
 }

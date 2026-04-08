@@ -1,23 +1,18 @@
-# outputs
-/*.pdf
-
-# editors
-.vscode/
+# IDE and OS
 .idea/
-*.swp
-*.swo
+.vscode/
+.zed/
+**/.DS_Store
 
-# system
-.DS_Store
-Thumbs.db
-
-# development
-*.html
-!v*.*.html
+# Outputs
+/*.pdf
 /*.typ
 /*.svg
-/*.pdf
 
-# tests
-tests/**/diff
-tests/**/out
+# Documentation
+docs/**/*.html
+docs/**/*.pdf
+
+# Tests
+tests/**/diff/
+tests/**/out/

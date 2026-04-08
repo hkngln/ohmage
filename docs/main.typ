@@ -285,18 +285,19 @@ You can add labels for current, voltage, or generic flow to your symbols using t
     import zap: *
 
     // simple current
-    vsource("v1", (1, 0), (4, 0), i: $i_1$)
+    isource("v1", (1, 0), (4, 0), i: $i_1$)
 
     // custom current (only "content" key is required)
-    vsource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
+    isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
 })
 ```)[
     #zap.circuit({
         import zap: *
-        vsource("v1", (1, 0), (4, 0), i: $i_1$)
-        vsource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
+        isource("v1", (1, 0), (4, 0), i: $i_1$)
+        isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
     })
-]
+    ```,
+)
 
 == Voltage <voltage>
 
@@ -916,6 +917,7 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     #zap.circuit({
         import zap: *
         diode("b1", (0, 0), (3, 0))
+        diode("b2", (4, 0), (7, 0), variant: "ieee")
     })
 ]
 
@@ -995,12 +997,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 ```)[
     #zap.circuit({
         import zap: *
-        wire((0, 0), (8, 0))
+
+        wire((0, 0), (10, 0))
         vcc("s1", (0, 0))
         vee("s2", (2, 0))
         earth("s3", (4, 0))
         frame("s4", (6, 0))
         ground("s5", (8, 0))
+        rground("s6", (10, 0))
     })
 ]
 
@@ -1373,6 +1377,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
         }),
     ),
 )
+
+The `invert` option also accepts `"wedge"` as a value for specific use cases. This will display a wedge instead of the classic bubble at the symbol output.
 
 #info(
     title: [Inputs],
