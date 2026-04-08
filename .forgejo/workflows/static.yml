@@ -1,30 +1,20 @@
-name: Deploy static content to Pages
+name: Deploy documentation
 on:
     workflow_dispatch:
 permissions:
     contents: read
     pages: write
     id-token: write
-concurrency:
-    group: "pages"
-    cancel-in-progress: true
 jobs:
     deploy:
-        if: false
-        runs-on: ubuntu-latest
+        runs-on: codeberg-tiny
         steps:
-            - name: Checkout
-              uses: actions/checkout@v5
-            - name: Install Typst
-              run: sudo snap install typst
+            - uses: actions/checkout@v6
+            - uses: https://github.com/typst-community/setup-typst@v5
             - name: Build using Typst HTML
               run: typst compile docs/main.typ docs/index.html --format html --features html --root .
-            - name: Setup Pages
-              uses: actions/configure-pages@v5
-            - name: Upload artifact
-              uses: actions/upload-pages-artifact@v3
+            - uses: actions/git-pages@v2
               with:
-                  path: "./docs"
-            - name: Deploy to GitHub Pages
-              id: deployment
-              uses: actions/deploy-pages@v4
+                  site: https://grangelouis.codeberg.page/zap/
+                  token: ${{ forge.token }}
+                  source: docs
