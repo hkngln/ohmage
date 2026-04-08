@@ -1,4 +1,4 @@
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import "/src/styles.typ": default
 
 #let circuit(fallback, ..params) = {

@@ -1,4 +1,4 @@
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import "/src/utils.typ": opposite-anchor
 #import cetz.draw: circle, content, get-ctx, on-layer
 

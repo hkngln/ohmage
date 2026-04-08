@@ -7,3 +7,4 @@
   _example: `feat: adding voltage decorations to symbols`_ 
 
 - **Description**: include a brief explanation of your changes in the PR, and if needed, include an after-before visualization of your symbol changes.
+- **Testing**: verify your changes by running `tt run --no-fail-fast` (don't forget to install [Tytanic](https://github.com/typst-community/tytanic)). If needed, update the tests.

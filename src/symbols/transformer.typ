@@ -1,5 +1,5 @@
 #import "/src/symbol.typ": interface, symbol
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import cetz.draw: anchor, circle, hide, line, mark, merge-path, rect, set-style
 
 /// Transformer symbol to use on a canvas
