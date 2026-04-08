@@ -2,11 +2,11 @@
 
 **Zap** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike circuitikz in LaTeX (2007), its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
 
-[Documentation](https://zap.grangelouis.ch)
+[Documentation](https://zap.grangelouis.ch) – [Examples](https://codeberg.org/grangelouis/zap/src/branch/main/examples)
 
 ## Examples
 
-You can find the full list of examples [here](https://zap.grangelouis.ch/examples).
+You can find the full list of examples [here](https://codeberg.org/grangelouis/zap/src/branch/main/examples).
 
 ### Operational amplifier
 
