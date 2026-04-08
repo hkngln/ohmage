@@ -1,7 +1,7 @@
 #import "/src/lib.typ" as zap
 #set page(width: auto, height: auto, margin: 5pt, fill: white)
 
-#let canvas = zap.circuit({
+#let example3 = {
     import zap: *
 
     land("l1", (0, 0))
@@ -20,6 +20,8 @@
     wstub("l1.in2", label: "B")
     wstub("l2.in1", label: "C")
     wstub("l2.in2", label: "D")
-})
+}
+
+#let canvas = zap.circuit(example3)
 
 #canvas
