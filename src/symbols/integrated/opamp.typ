@@ -1,5 +1,5 @@
 #import "/src/symbol.typ": interface, symbol
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import cetz.draw: anchor, content, line, polygon, rect, scope, set-style, translate
 
 #let opamp(name, node, invert: false, label: none, ..params) = {

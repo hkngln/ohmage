@@ -1,5 +1,5 @@
 #import "/src/symbol.typ": interface, symbol
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import "/src/mini.typ": clock-wedge
 #import cetz.draw: anchor, content, line, polygon, rect, scope, translate
 

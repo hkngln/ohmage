@@ -12,3 +12,6 @@ categories = ["visualization", "components"]
 disciplines = ["engineering", "drawing", "physics"]
 keywords = ["zap", "electronic", "circuit", "cetz", "voltage", "draw", "schema", "engineering"]
 exclude = [".github", "docs", "examples", "tests"]
+
+[tool.tytanic]
+default.ppi = 200

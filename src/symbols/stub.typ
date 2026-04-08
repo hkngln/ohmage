@@ -1,5 +1,5 @@
 #import "/src/symbol.typ": interface, symbol
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import "/src/mini.typ": ac-sign
 #import "/src/utils.typ": opposite-anchor
 #import "/src/symbols/wire.typ": wire

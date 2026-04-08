@@ -1,4 +1,4 @@
-#import "dependencies.typ": cetz
+#import "deps.typ": cetz
 #import cetz.draw: anchor, circle, hobby, line, merge-path, rotate, scope, set-origin, set-style
 #import cetz.styles: merge
 

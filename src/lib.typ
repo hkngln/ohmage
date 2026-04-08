@@ -1,6 +1,5 @@
 // Export dependencies
-#import "dependencies.typ": cetz
-#import cetz: draw
+#import "deps.typ": cetz
 
 // Export circuit
 #import "circuit.typ": circuit

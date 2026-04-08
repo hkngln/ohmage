@@ -1,4 +1,4 @@
-#import "dependencies.typ": cetz
+#import "deps.typ": cetz
 #import "decorations.typ": current, flow, voltage
 #import "symbols/node.typ": node
 #import "symbols/wire.typ": wire

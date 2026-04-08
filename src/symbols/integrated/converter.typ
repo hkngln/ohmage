@@ -1,5 +1,5 @@
 #import "/src/symbol.typ": interface, symbol
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import cetz.draw: anchor, content, line, merge-path, on-layer, polygon, rect, scale, scope, translate
 
 #let adc(name, node, input: "a", label: "ADC", ..params) = {

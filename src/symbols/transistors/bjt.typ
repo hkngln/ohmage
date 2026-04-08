@@ -1,5 +1,5 @@
 #import "/src/symbol.typ": interface, symbol
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import "/src/mini.typ": center-mark
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, content, hide, line, mark, set-style, translate

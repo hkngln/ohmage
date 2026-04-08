@@ -1,4 +1,4 @@
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 
 // Gives the anchor for the label depending on the component orientation in degrees
 #let get-label-anchor(angle-deg) = {
@@ -74,8 +74,6 @@
     }
     return dict
 }
-
-#import "/src/dependencies.typ": cetz
 
 #let resolve(dict) = {
     // Special dictionaries

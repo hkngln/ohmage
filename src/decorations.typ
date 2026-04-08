@@ -1,4 +1,4 @@
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 #import cetz.draw: bezier-through, catmull, circle, content, hobby, line, mark
 #import cetz.styles: merge
 
