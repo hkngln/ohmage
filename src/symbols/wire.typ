@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2026 Louis Grange and contributors
-// SPDX-License-Identifier: LGPL-3.0-or-later
-
 #import "/src/dependencies.typ": cetz
 #import cetz.draw: anchor, circle, content, group, hide, line, mark, set-style
 #import cetz.styles: merge

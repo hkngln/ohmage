@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2026 Louis Grange and contributors
-// SPDX-License-Identifier: LGPL-3.0-or-later
-
 #import "dependencies.typ": cetz
 #import "decorations.typ": current, flow, voltage
 #import "symbols/node.typ": node
