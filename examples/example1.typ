@@ -1,7 +1,7 @@
 #import "/src/lib.typ" as zap
 #set page(width: auto, height: auto, margin: 5pt, fill: white)
 
-#let canvas = zap.circuit({
+#let example1 = {
     import zap: *
 
     resistor("r1", (2, 0), (4, 2))
@@ -26,6 +26,8 @@
 
     earth("g1", (11, 1))
     swire("o1.plus", "g1")
-})
+}
+
+#let canvas = zap.circuit(example1)
 
 #canvas
