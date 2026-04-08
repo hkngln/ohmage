@@ -14,8 +14,8 @@
     assert(type(name) == str, message: "node name must be a string")
 
     on-layer(1, ctx => {
-        let node-style = cetz.styles.resolve(ctx.style.zap, root: "node")
-        circle(position, radius: node-style.radius, fill: if fill { node-style.fill } else { node-style.nofill }, name: name, stroke: node-style.stroke, ..params)
+        let style = cetz.styles.resolve(ctx.style.zap, root: "node")
+        circle(position, radius: style.radius, fill: if fill { style.fill } else { style.nofill }, name: name, stroke: style.stroke, ..params)
     })
 
     // Label

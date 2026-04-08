@@ -1,11 +1,11 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ"
-#import "/src/dependencies.typ": cetz
+#import "/src/lib.typ" as zap
+#import "/src/deps.typ": cetz
 
-// Test CeTZ components styling
+// Test CeTZ shapes styling
 #test({
-    import lib: *
-    set-style(rect: (stroke: 1pt + red))
+    import zap: *
+    cetz.draw.set-style(rect: (stroke: 1pt + red))
 
-    draw.rect((0, 0), (3, 3))
+    cetz.draw.rect((0, 0), (3, 3))
 })
