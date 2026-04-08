@@ -30,11 +30,11 @@
 
 #let example2 = {
     import zap: *
-    
+
     mcu("esp33", (0, 0), pins: pins, fill: rgb("#FBBEDF"), stroke: rgb("#FBBEDF"), width: 4, label: "ESP33")
     mcu("esp32", (-6, -3), pins: ((content: "IN", side: "west"), (content: "OUT", side: "east")), fill: rgb("#F2FA95"), stroke: rgb("#F2FA95"), width: 2.5, label: "ESP34")
     mcu("esp34", (9, 2.298), pins: ((content: "IN", side: "west"), (content: "OUT", side: "east")), fill: rgb("#93FDEA"), stroke: rgb("#93FDEA"), width: 3, label: "ESP35")
-    
+
     zwire("esp33.pin7", "esp32.pin2", axis: "x")
     resistor("r1", "esp33.pin5", (rel: (-5, 0)), label: (content: $R_1$, anchor: "south"), position: 70%, i: $i$)
     zwire("r1.out", "esp32.pin1", axis: "x", ratio: 10)
