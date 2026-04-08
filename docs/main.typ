@@ -290,13 +290,12 @@ You can add labels for current, voltage, or generic flow to your symbols using t
     // custom current (only "content" key is required)
     isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
 })
-```)[
-    #zap.circuit({
+```,
+    zap.circuit({
         import zap: *
         isource("v1", (1, 0), (4, 0), i: $i_1$)
         isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
     })
-    ```,
 )
 
 == Voltage <voltage>
@@ -1447,8 +1446,6 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 Zap will take care of styles, positioning and anchors for you. All you need to do is draw the symbol. The symbol in the example below is just a rectangle, you can use it as a starting point to draw your own symbols.
 
 #schema(code: ```typst
-#import "/src/lib.typ" as zap as zap: component, interface, cetz, set-style
-
 #let custom(name, ..params) = {
     let const = (w:2, h:1)
 
@@ -1463,7 +1460,7 @@ Zap will take care of styles, positioning and anchors for you. All you need to d
         // or just a single item:
         cetz.draw.rect("bounds.north-east", "bounds.south-west", ..style)
     }
-    component("my-custom-component", name, draw: draw, ..params)
+    symbol("my-custom-component", name, draw: draw, ..params)
 }
 
 #zap.circuit({
