@@ -2,7 +2,7 @@
 
 **Zap** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike LaTeX packages, its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
 
-[Documentation](https://zap.grangelouis.ch) — [Examples](https://zap.grangelouis.ch/examples) — [Forum](https://github.com/l0uisgrange/zap/discussions/categories/q-a)
+[Documentation](https://zap.grangelouis.ch)
 
 ## Examples
 
@@ -10,15 +10,15 @@ You can find the full list of examples [here](https://zap.grangelouis.ch/example
 
 ### Operational amplifier
 
-![Operational amplifier example](https://github.com/l0uisgrange/zap/blob/main/examples/example1.svg?raw=true)
+![Operational amplifier example](https://codeberg.org/grangelouis/bone/raw/branch/main/examples/example1.svg)
 
 ### MicroController Unit
  
-![MicroController Unit example](https://github.com/l0uisgrange/zap/blob/main/examples/example2.svg?raw=true)
+![MicroController Unit example](https://codeberg.org/grangelouis/bone/raw/branch/main/examples/example2.svg)
 
 ### Logic circuit
 
-![Logic circuit example](https://github.com/l0uisgrange/zap/blob/main/examples/example3.svg?raw=true)
+![Logic circuit example](https://codeberg.org/grangelouis/bone/raw/branch/main/examples/example3.svg)
 
 ## Quick usage
 
