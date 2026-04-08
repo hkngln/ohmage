@@ -10,15 +10,15 @@ You can find the full list of examples [here](https://zap.grangelouis.ch/example
 
 ### Operational amplifier
 
-![Operational amplifier example](https://codeberg.org/grangelouis/bone/raw/branch/main/examples/example1.svg)
+![Operational amplifier example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example1.svg)
 
 ### MicroController Unit
  
-![MicroController Unit example](https://codeberg.org/grangelouis/bone/raw/branch/main/examples/example2.svg)
+![MicroController Unit example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example2.svg)
 
 ### Logic circuit
 
-![Logic circuit example](https://codeberg.org/grangelouis/bone/raw/branch/main/examples/example3.svg)
+![Logic circuit example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example3.svg)
 
 ## Quick usage
 
