@@ -24,8 +24,8 @@
             thickness: .4pt,
             paint: auto,
         ),
-        fill: auto,
-        nofill: auto,
+        fill: black,
+        nofill: white,
         radius: .05,
     ),
     wire: (
