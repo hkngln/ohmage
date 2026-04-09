@@ -4,6 +4,12 @@
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, line, merge-path, polygon, scope, set-style, translate
 
+/// Diode symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - type ('emitting' | 'receiving' | 'tunnel' | 'zener' | 'schottky'): subvariants of diode
+/// -> content
 #let diode(name, node, type: none, ..params) = {
     assert((type in ("emitting", "receiving", "tunnel", "zener", "schottky") or type == none), message: "type must be tunnel, zener, schottky, ...")
 
@@ -13,7 +19,7 @@
         interface((-style.radius / 2, -style.radius), (style.radius, style.radius), io: position.len() < 2)
 
         set-style(stroke: style.stroke)
-        polygon((0, 0), 3, radius: style.radius, fill: style.fill)
+        polygon((0, 0), 3, radius: style.radius, fill: if style.variant == "ieee" { if style.fill != none { style.fill } else { style.stroke.paint } } else { none })
         if style.variant == "iec" {
             wire((0deg, style.radius), (180deg, style.radius / 2))
         }
