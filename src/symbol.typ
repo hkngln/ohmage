@@ -5,10 +5,9 @@
 #import "styles.typ": default
 #import "utils.typ": get-label-anchor, opposite-anchor
 #import cetz.styles: merge
-#import cetz.util: merge-dictionary
-#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, on-layer, scope, set-origin
+#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, on-layer, scope
 
-#let c = angle
+#let typst-angle = angle
 
 /// Low-level function for creating circuit symbols. Used internally for all built-in symbols and can also be used to create custom ones.
 ///
@@ -35,7 +34,6 @@
     u: none,
     n: none,
     position: 50%,
-    scale: 1.0,
     angle: 0deg,
     debug: none,
     label-defaults: (:),
@@ -44,38 +42,35 @@
     assert(params.pos().len() in (1, 2), message: "only 1 or 2 nodes are accepted")
     assert(params.pos().len() == 1 or angle == 0deg, message: "cannot use rotate argument with 2 nodes")
     assert(type(name) == str, message: "identifier must be a string")
-    assert(type(scale) == float or (type(scale) == dictionary), message: "scale must be a dictionary or a float")
-    assert(type(angle) == c, message: "rotation must an angle")
+    assert(type(angle) == typst-angle, message: "rotation must an angle")
     assert(label == none or type(label) in (content, str, dictionary), message: "label must content, dictionary or string")
     assert("variant" not in params.named() or params.named().variant in ("ieee", "iec", "alt", auto), message: "variant must be 'iec', 'ieee', 'alt' or auto")
     assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
 
     group(name: name, ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap, base: default, merge: params.named(), root: uid)
+        let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
-        let origin = positions.first()
+        let origin = nodes.first()
+        let params-angle = angle
         if nodes.len() == 2 {
             anchor("in", nodes.first())
             anchor("out", nodes.last())
-            angle = cetz.vector.angle2(..nodes)
+            params-angle = cetz.vector.angle2(..nodes)
             origin = (nodes.first(), position, nodes.last())
         }
         cetz.draw.set-origin(origin)
-        cetz.draw.rotate(angle)
+        cetz.draw.rotate(params-angle)
 
         // Symbol
         on-layer(1, {
             group(name: "symbol", {
                 // Scaling
-                let s = style.at("scale", default: (x: 1, y: 1))
-                if type(s) == float { s = (x: s, y: s) }
-                let p-scale = p-scale
-                if type(p-scale) == float {
-                    p-scale = (x: p-scale, y: p-scale)
-                }
-                cetz.draw.scale(..s)
-                cetz.draw.scale(..p-scale)
-                draw(ctx, position, style)
+                let scale = style.at("scale", default: default.scale)
+                if type(scale) == float { scale = (x: scale, y: scale) }
+                cetz.draw.scale(..scale)
+                
+                // Symbol's draw function
+                draw(ctx, nodes, style)
                 copy-anchors("bounds")
             })
         })
@@ -101,13 +96,13 @@
         })
 
         // Symbol decorations
-        if position.len() == 2 {
+        if nodes.len() == 2 {
             wire("in", "symbol.west")
             wire("symbol.east", "out")
 
             if i != none { current(ctx, i) }
             if f != none { flow(ctx, f) }
-            if u != none { voltage(ctx, u, p-rotate) }
+            if u != none { voltage(ctx, u, params-angle) }
             if n != none {
                 if "*-" in n {
                     node("", "in")

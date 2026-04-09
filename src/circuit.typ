@@ -7,4 +7,13 @@
 ///
 /// - drawing (none, array, element): canvas content, typically containing the circuit elements
 /// -> content
-#let circuit = cetz.canvas
+#let circuit(drawing, ..params) = {
+    cetz.canvas(..params, {
+        // Init style directory
+        cetz.draw.set-ctx(ctx => {
+            ctx.style.insert("zap", default)
+            return ctx
+        })
+        drawing
+    })
+}
