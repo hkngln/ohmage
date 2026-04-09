@@ -50,7 +50,7 @@
     group(name: name, ctx => {
         let keep-style = ctx.style
         let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
-        style = (..style, stroke: cetz.util.resolve-stroke(style.stroke))
+        style = (..style, stroke: cetz.util.resolve-stroke(style.at("stroke", default: (:))))
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
         let origin = nodes.first()
         let params-angle = angle
