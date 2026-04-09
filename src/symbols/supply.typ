@@ -3,11 +3,10 @@
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, line, polygon, scale, scope, set-style
 
-/// Ground symbol to use on a canvas
+/// Ground symbol to use inside a circuit
 ///
-/// - name (str | none): Symbol identifier
-/// - node (coordinate): Center of the symbol
-/// - closed (bool): Switch state
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
 /// -> content
 #let ground(name, node, ..params) = {
     assert(params.pos().len() == 0, message: "ground supports only one node")
@@ -35,8 +34,13 @@
     symbol("ground", name, node, draw: draw, ..params)
 }
 
+/// Frame symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// -> content
 #let frame(name, node, ..params) = {
-    assert(params.pos().len() == 0, message: "earth supports only one node")
+    assert(params.pos().len() == 0, message: "frame supports only one node")
 
     // Drawing function
     let draw(ctx, position, style) = {
@@ -59,6 +63,11 @@
     symbol("frame", name, node, draw: draw, ..params)
 }
 
+/// Earth symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// -> content
 #let earth(name, node, ..params) = {
     assert(params.pos().len() == 0, message: "earth supports only one node")
 
@@ -81,7 +90,15 @@
     symbol("earth", name, node, draw: draw, ..params)
 }
 
+/// Voltage supply symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - invert (bool): whether to invert the 
+/// -> content
 #let vsupply(uid, name, node, invert: false, ..params) = {
+    assert(params.pos().len() == 0, message: "vsupply supports only one node")
+    
     // Drawing function
     let draw(ctx, position, style) = {
         let direction = if invert { -1 } else { 1 }
@@ -107,8 +124,13 @@
     )
 }
 
+/// Rectangular ground symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// -> content
 #let rground(name, node, ..params) = {
-    assert(params.pos().len() == 0, message: "earth supports only one node")
+    assert(params.pos().len() == 0, message: "rground supports only one node")
 
     // Drawing function
     let draw(ctx, position, style) = {
@@ -120,7 +142,7 @@
     }
 
     // Component call
-    component("rground", name, node, draw: draw, ..params)
+    symbol("rground", name, node, draw: draw, ..params)
 }
 
 #let vcc(name, node, ..params) = vsupply("vcc", name, node, ..params)
