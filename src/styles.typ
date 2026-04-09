@@ -12,18 +12,13 @@
         anchor: "north",
     ),
     node: (
-        stroke: (
-            thickness: .4pt,
-            paint: auto,
-        ),
+        stroke: .4pt,
         fill: black,
         nofill: white,
         radius: .05,
     ),
     wire: (
-        stroke: (
-            thickness: .5pt,
-        ),
+        stroke: .5pt,
     ),
     arrow: (
         symbol: ">",
@@ -31,10 +26,7 @@
         angle: 55deg,
         length: 40pt,
         ratio: (0.5, 0.5),
-        stroke: (
-            thickness: 1pt,
-            paint: auto,
-        ),
+        stroke: 1pt,
         variable: (
             symbol: auto,
             scale: 1.0,
@@ -64,9 +56,7 @@
         radiation: (
             symbol: auto,
             scale: 1,
-            stroke: (
-                thickness: 0.55pt,
-            ),
+            stroke: 0.55pt,
             distance: 3pt,
             length: 12pt,
             angle: -120deg,
@@ -82,10 +72,7 @@
     decoration: (
         symbol: ">",
         scale: 1.0,
-        stroke: (
-            thickness: .6pt,
-            paint: auto,
-        ),
+        stroke: .6pt,
         content: none,
         distance: 9pt,
         position: (x: "east", y: "north"),
@@ -114,12 +101,7 @@
         flow: (
             symbol: auto,
             scale: 1.0,
-            stroke: (
-                thickness: 0.55pt,
-                cap: auto,
-                miter-limit: auto,
-                dash: auto,
-            ),
+            stroke: 0.55pt,
             content: auto,
             distance: auto,
             position: auto,
@@ -144,10 +126,7 @@
         ),
     ),
     debug: (
-        stroke: (
-            thickness: .2pt,
-            paint: red,
-        ),
+        stroke: .2pt + red,
         enabled: false,
         radius: .7pt,
         angle: -30deg,

@@ -2,6 +2,12 @@
 #import "/src/deps.typ": cetz
 #import cetz.draw: anchor, content, line, merge-path, on-layer, polygon, rect, scale, scope, translate
 
+/// Analog-digital converter symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - input ('a' | 'd'): analog/digital input
+/// -> content
 #let adc(name, node, input: "a", label: "ADC", ..params) = {
     assert(input in ("a", "d"), message: "input can only be d or a")
 
