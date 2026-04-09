@@ -41,33 +41,27 @@
     label-defaults: (:),
     ..params,
 ) = {
-    let nodes = params.pos()
-    assert(nodes.len() in (1, 2), message: "only 1 or 2 nodes are accepted")
-    assert(nodes.len() == 1 or angle == 0deg, message: "cannot use rotate argument with 2 nodes")
+    assert(params.pos().len() in (1, 2), message: "only 1 or 2 nodes are accepted")
+    assert(params.pos().len() == 1 or angle == 0deg, message: "cannot use rotate argument with 2 nodes")
     assert(type(name) == str, message: "identifier must be a string")
     assert(type(scale) == float or (type(scale) == dictionary), message: "scale must be a dictionary or a float")
     assert(type(angle) == c, message: "rotation must an angle")
     assert(label == none or type(label) in (content, str, dictionary), message: "label must content, dictionary or string")
-    assert("variant" not in params.named() or params.named().variant in ("ieee", "iec", "alt", auto), message: "variant must be 'iec', 'ieee' or auto")
+    assert("variant" not in params.named() or params.named().variant in ("ieee", "iec", "alt", auto), message: "variant must be 'iec', 'ieee', 'alt' or auto")
     assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
 
-    let p-ratio = position
-
     group(name: name, ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
-        let (ctx, ..position) = cetz.coordinate.resolve(ctx, ..nodes)
-        let p-origin = position.first()
-        let p-rotate = angle
-        let p-position = position
-        let p-scale = scale
-        if position.len() == 2 {
-            anchor("in", position.first())
-            anchor("out", position.last())
-            p-rotate = cetz.vector.angle2(..position)
-            p-origin = (position.first(), p-ratio, position.last())
+        let style = cetz.styles.resolve(ctx.style.zap, base: default, merge: params.named(), root: uid)
+        let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
+        let origin = positions.first()
+        if nodes.len() == 2 {
+            anchor("in", nodes.first())
+            anchor("out", nodes.last())
+            angle = cetz.vector.angle2(..nodes)
+            origin = (nodes.first(), position, nodes.last())
         }
-        set-origin(p-origin)
-        cetz.draw.rotate(p-rotate)
+        cetz.draw.set-origin(origin)
+        cetz.draw.rotate(angle)
 
         // Symbol
         on-layer(1, {
