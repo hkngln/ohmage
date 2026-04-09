@@ -19,7 +19,7 @@
         interface((-style.radius / 2, -style.radius), (style.radius, style.radius), io: position.len() < 2)
 
         set-style(stroke: style.stroke)
-        polygon((0, 0), 3, radius: style.radius, fill: if style.variant == "ieee" { if style.fill != none { style.fill } else { cetz.util.resolve-stroke(style.stroke).paint } } else { none })
+        polygon((0, 0), 3, radius: style.radius, fill: if style.variant == "ieee" { cetz.util.resolve-stroke(style.stroke).paint } else { none })
         if style.variant == "iec" {
             wire((0deg, style.radius), (180deg, style.radius / 2))
         }

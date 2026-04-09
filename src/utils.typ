@@ -1,4 +1,5 @@
 #import "/src/deps.typ": cetz
+#import cetz.draw: anchor
 
 // Gives the anchor for the label depending on the component orientation in degrees
 #let get-label-anchor(angle-deg) = {
@@ -53,7 +54,7 @@
     }
 }
 
-#let zigzag(ctx, nodes, ..params) = {
+#let zigzag(ctx, nodes, axis, ratio, ..params) = {
     let generated = ()
     for i in range(nodes.len() - 1) {
         let p1 = nodes.at(i)
