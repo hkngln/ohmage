@@ -4,6 +4,15 @@
 #import "/src/symbols/wire.typ": wire
 #import "/src/mini.typ": lamp
 
+/// Button symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - nc (bool): closed by default
+/// - illuminated (bool): draws a light source on top
+/// - head ('standard' | 'mushroom'): button head shape
+/// - latching (bool): displays a string
+/// -> content
 #let button(name, node, nc: false, illuminated: false, head: "standard", latching: false, ..params) = {
     // Drawing function
     let draw(ctx, position, style) = {

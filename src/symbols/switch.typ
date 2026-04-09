@@ -3,11 +3,11 @@
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, hide, line, mark, rect
 
-/// Switch symbol to use on a canvas
+/// Switch symbol to use inside a circuit
 ///
-/// - name (str | none): Symbol identifier
-/// - node (coordinate): Center of the symbol
-/// - closed (bool): Switch state
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - closed (bool): switch state
 /// -> content
 #let switch(name, node, closed: false, ..params) = {
     // Drawing function

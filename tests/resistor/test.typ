@@ -1,9 +1,9 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ"
+#import "/src/lib.typ" as zap
 
 // Test symbols
 #test({
-    import lib: *
+    import zap: *
     resistor("r1", (0, 0), (2, 0))
     resistor("r2", (0, -1), (2, -1), variant: "ieee")
     heater("r3", (0, -2), (2, -2))
@@ -15,19 +15,19 @@
 
 // Test decorations
 #test({
-    import lib: *
+    import zap: *
     resistor("v1", (0, 0), (2, 0), label: $V_1$, u: $u_1$, i: $i_1$, f: $f_1$)
 })
 
 // Test styling
 #test({
-    import lib: *
+    import zap: *
     resistor("r1", (0, 0), (2, 0), fill: red.lighten(90%), stroke: 1pt + red)
 })
 
 // Test anchors
 #test({
-    import lib: *
+    import zap: *
     potentiometer("r4", (0, -3.5), (2, -3.5))
     wire("r4.a", (rel: (2, 0)))
 })
