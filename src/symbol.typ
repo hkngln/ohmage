@@ -10,20 +10,20 @@
 
 #let c = angle
 
-/// Core function for creating circuit symbols. Used internally for all built-in symbols and can also be used to create custom ones.
+/// Low-level function for creating circuit symbols. Used internally for all built-in symbols and can also be used to create custom ones.
 ///
 /// https://zap.grangelouis.ch/#custom
 ///
-/// - draw (func): Drawing function
-/// - label (content | dict): Label content
-/// - i (content | dict): Current decoration
-/// - f (content | dict): Flow decoration
-/// - u (content | dict): Voltage decoration
-/// - n (str): Ends nodes types
-/// - position (ratio): Position of the symbol
-/// - scale (float): Scaling factor
-/// - angle (angle): Rotation angle
-/// - debug (bool): Debug mode (displays anchors)
+/// - draw (func): drawing function
+/// - label (content | dict): label content
+/// - i (content | dict): current decoration
+/// - f (content | dict): flow decoration
+/// - u (content | dict): voltage decoration
+/// - n (str): ends nodes types
+/// - position (ratio): position of the symbol
+/// - scale (float): scaling factor
+/// - angle (angle): rotation angle
+/// - debug (bool): debug mode (displays anchors)
 /// -> content
 #let symbol(
     uid,
@@ -49,7 +49,7 @@
     assert(type(angle) == c, message: "rotation must an angle")
     assert(label == none or type(label) in (content, str, dictionary), message: "label must content, dictionary or string")
     assert("variant" not in params.named() or params.named().variant in ("ieee", "iec", "alt", auto), message: "variant must be 'iec', 'ieee' or auto")
-    assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes are none, *-*, o-*, o-o, o-, etc.")
+    assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
 
     let p-ratio = position
 
@@ -91,10 +91,8 @@
         // Label
         on-layer(0, {
             if label != none {
-                let style = cetz.styles.resolve(ctx.style, root: "zap.label")
-                let label-style = ctx.style.zap.label
-                label-style = merge(label-style, style.at("label", default: (:)))
-                label-style = merge(label-style, label-defaults)
+                let default-style = cetz.styles.resolve(ctx.style.zap, root: "label")
+                let label-style = merge(default-style, label-defaults)
                 label-style = merge(label-style, if type(label) == dictionary { label } else { (content: label) })
 
                 let anchor = get-label-anchor(p-rotate)
