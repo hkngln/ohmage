@@ -4,6 +4,9 @@
 // Export circuit
 #import "circuit.typ": circuit
 
+// Export decorations
+#import "decorations.typ": current, voltage, flow
+
 // Export styles
 #import "styles.typ"
 
