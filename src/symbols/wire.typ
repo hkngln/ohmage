@@ -1,71 +1,52 @@
 #import "/src/deps.typ": cetz
+#import "/src/utils.typ": zigzag
 #import cetz.draw: anchor, circle, content, group, hide, line, mark, set-style
 #import cetz.styles: merge
 
 // Save native function
-#let ra = ratio
+#let typst-ratio = ratio
 
 /// Electrical wire symbol to use on a canvas
 ///
-/// - bits (int): Number of bit marks
-/// - shape (str): Wire routing style
-/// - ratio (ratio): Position of wire segments
-/// - axis (str): Axis of the shape
-/// - i (str | dict): Current decoration
-/// - name (str): Symbol identifier
+/// - bits (int): number of bit marks
+/// - shape (str): wire routing style
+/// - ratio (ratio): position of wire segments
+/// - axis (str): axis of the shape
+/// - i (str | dict): current decoration
+/// - name (str): symbol identifier
 /// -> content
 #let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, name: none, ..params) = {
     assert(type(bits) == int, message: "bits must be an int")
-    assert(params.pos().len() >= 2, message: "wires need at least two points")
-    assert(type(ratio) in (ra, int, float, length), message: "ratio must be a ratio, a number or a length")
-    assert(shape in ("direct", "zigzag", "dodge"), message: "shape must be direct, zigzag or dodge")
+    assert(params.pos().len() >= 2, message: "wires need at least two nodes")
+    assert(type(ratio) in (typst-ratio, int, float, length), message: "ratio must be a ratio, a number or a length")
+    assert(shape in ("direct", "zigzag", "dodge"), message: "shape must be 'direct', 'zigzag' or 'dodge'")
 
     group(name: name, ctx => {
-        let style = ctx.style.zap.wire
-        let (ctx, ..points) = cetz.coordinate.resolve(ctx, ..params.pos())
-
-        set-style(stroke: style.stroke)
+        let style = cetz.styles.resolve(ctx.style.zap, root: "wire")
+        let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
+        cetz.draw.set-style(stroke: style.stroke)
 
         // Drawing the wire using the shape parameter
-        anchor("in", points.first())
-        anchor("out", points.last())
-        for (index, point) in points.enumerate() {
-            anchor("p" + str(index), point)
-        }
+        anchor("in", nodes.first())
+        anchor("out", nodes.last())
+        for (index, node) in nodes.enumerate() { anchor("p" + str(index), node) }
         if shape == "direct" {
-            line(..points, name: "line")
+            line(..nodes, name: "line")
         } else if shape == "zigzag" {
-            if points.len() < 2 { return }
-
-            let generated-points = ()
-            for i in range(points.len() - 1) {
-                let p1 = points.at(i)
-                let p2 = points.at(i + 1)
-                let (ctx, p-mid) = cetz.coordinate.resolve(ctx, (p1, ratio, p2))
-
-                let p-mid1 = if axis == "x" { (p-mid.at(0), p1.at(1)) } else { (p1.at(0), p-mid.at(1)) }
-                let p-mid2 = if axis == "x" { (p-mid.at(0), p2.at(1)) } else { (p2.at(0), p-mid.at(1)) }
-
-                group(name: "p" + str(i) + "-p" + str(i + 1), {
-                    anchor("a", p-mid1)
-                    anchor("b", p-mid2)
-                })
-
-                generated-points = (..generated-points, p1, p-mid1, p-mid2)
-            }
-
-            line(..generated-points, points.last(), name: "line")
+            if nodes.len() < 2 { return }
+            zigzag(ctx, nodes, name: "line")
         }
 
-        // TODO Multi-bits wiring by displaying a slash with a number
+        // Multi-bits wiring by displaying a slash with a number
         for i in range(bits) {
             let delta = i * 0.4
-            wire((rel: (0, -0.2), to: "line.50%"), (rel: (0, 0.2), to: "line.50%"))
+            line((rel: (0, -0.2), to: "line.50%"), (rel: (0, 0.2), to: "line.50%"))
         }
 
         // Current decoration
         if i != none {
-            let dec = merge(ctx.style.zap.decoration.current.wire, if type(i) == dictionary { i } else { (content: i) })
+            let style = cetz.styles.resolve(ctx.style.zap, root: "decoration")
+            let dec = merge(ctx.style.zap.current.wire, if type(i) == dictionary { i } else { (content: i) })
             mark(
                 (name: "line", anchor: dec.position),
                 (name: "line", anchor: dec.position + if type(dec.position) == ra { 1% } else { 0.1 }),
