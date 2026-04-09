@@ -20,7 +20,7 @@
 // Default symbol-specific auto resolution
 #let user-style = (:)
 #let ctx = (:)
-#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: ("resistor"))
+#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: "resistor")
 #assert.eq(resolved-style.variant, "iec")
 
 // Inline variant overrides global variant
@@ -44,17 +44,17 @@
 // Inline variant overrides symbol-specific default variant
 #let user-style = (variant: "alt")
 #let ctx = (:)
-#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: ("resistor"))
+#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: "resistor")
 #assert.eq(resolved-style.variant, "alt")
 
 // Global symbol-specific variant overrides default variant
 #let user-style = (:)
 #let ctx = (resistor: (variant: "alt"))
-#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: ("resistor"))
+#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: "resistor")
 #assert.eq(resolved-style.variant, "alt")
 
 // Global symbol-specific global variant resolution
 #let user-style = (variant: "alt")
 #let ctx = (resistor: (variant: "ieee"))
-#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: ("resistor"))
+#let resolved-style = cetz.styles.resolve(ctx, base: default, merge: user-style, root: "resistor")
 #assert.eq(resolved-style.variant, "alt")
