@@ -48,7 +48,9 @@
     assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
 
     group(name: name, ctx => {
+        let keep-style = ctx.style
         let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
+        style = (..style, stroke: cetz.util.resolve-stroke(style.stroke))
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
         let origin = nodes.first()
         let params-angle = angle
@@ -68,7 +70,7 @@
                 let scale = style.at("scale", default: default.scale)
                 if type(scale) == float { scale = (x: scale, y: scale) }
                 cetz.draw.scale(..scale)
-                
+
                 // Symbol's draw function
                 draw(ctx, nodes, style)
                 copy-anchors("bounds")
@@ -83,8 +85,7 @@
                 let default-style = cetz.styles.resolve(ctx.style.zap, root: "label")
                 let label-style = merge(default-style, label-defaults)
                 label-style = merge(label-style, if type(label) == dictionary { label } else { (content: label) })
-
-                let anchor = get-label-anchor(p-rotate)
+                let anchor = get-label-anchor(params-angle)
                 let resolved-anchor = if type(label-style.anchor) == str and "south" in label-style.anchor { opposite-anchor(anchor) } else { anchor }
                 cetz.draw.content(
                     if type(label-style.anchor) == str { "symbol." + label-style.anchor } else { label-style.anchor },
@@ -118,7 +119,7 @@
         }
 
         // Bringing back the current style
-        // TODO cetz.draw.set-style(..keep-style)
+        cetz.draw.set-style(..keep-style)
     })
 
     // Show symbol anchors in debug mode
