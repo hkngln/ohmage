@@ -35,7 +35,7 @@
             line(..nodes, name: "line")
         } else if shape == "zigzag" {
             if nodes.len() < 2 { return }
-            zigzag(ctx, nodes, name: "line")
+            zigzag(ctx, nodes, axis, ratio, name: "line")
         }
 
         // Multi-bits wiring by displaying a slash with a number

@@ -17,7 +17,7 @@
 #let resolve-decoration(ctx, deco, decor-type) = {
     if type(deco) == dictionary and deco.at("content", default: none) == none { panic("Decoration dictionary needs at least the 'content' key") }
     
-    let style = cetz.styles.resolve(ctx.style.zap.decoration, merge:  if type(deco) == dictionary { deco } else { (content: deco) }, root: decor-type)
+    let style = cetz.styles.resolve(ctx.style.zap.decoration, merge: if type(deco) == dictionary { deco } else { (content: deco) }, root: decor-type)
     style.size = cetz.util.measure(ctx, style.content)
     style.position = resolve-directions(style.anchor)
     style.side = if style.position.y == "north" { 1 } else { -1 }

@@ -18,7 +18,7 @@
 
         set-style(stroke: style.stroke)
         if (style.variant == "alt") {
-            rect((-style.width / 2, -style.height / 2), (style.width / 2, style.height / 2), fill: if style.fill != none { style.fill } else { style.stroke.paint })
+            rect((-style.width / 2, -style.height / 2), (style.width / 2, style.height / 2), fill: style.stroke.paint)
         } else {
             let bump-radius = style.width / style.bumps / 2
             merge-path({
