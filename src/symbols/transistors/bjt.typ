@@ -4,10 +4,17 @@
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, content, hide, line, mark, set-style, translate
 
+/// Bipolar Junction Transistor symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - polarisation ('npn' | 'pnp'): transistor polarisation
+/// - envelope (bool): displays a circle envelope around the symbol
+/// -> content
 #let bjt(name, node, polarisation: "npn", envelope: false, ..params) = {
     assert(polarisation in ("npn", "pnp"), message: "polarisation must `npn` or `pnp`")
     assert(type(envelope) == bool, message: "envelope must be of type bool")
-    assert(params.pos().len() == 0, message: "ground supports only one node")
+    assert(params.pos().len() == 0, message: "bjt supports only one node")
 
     // Drawing function
     let draw(ctx, position, style) = {
