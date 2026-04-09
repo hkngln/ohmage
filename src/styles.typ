@@ -1,16 +1,8 @@
-/// Default symbol style
+/// Default symbol styling dictionary
 #let default = (
     variant: "iec",
     scale: (x: 1.0, y: 1.0),
-    stroke: (
-        thickness: .8pt,
-        paint: auto,
-        join: "miter",
-        cap: "butt",
-        miter-limit: 4,
-        dash: none,
-    ),
-    fill: auto,
+    stroke: .8pt,
     background: white,
     foreground: black,
     label: (

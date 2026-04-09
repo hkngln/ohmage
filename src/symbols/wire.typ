@@ -65,17 +65,14 @@
 
         // Current decoration
         if i != none {
-            let zap-style = ctx.zap.style
-            zap-style.decoration.current.wire = merge(zap-style.decoration.current.wire, if type(i) == dictionary { i } else { (content: i) })
-
-            let dec = resolve-style(zap-style).decoration.current.wire
+            let dec = merge(ctx.style.zap.decoration.current.wire, if type(i) == dictionary { i } else { (content: i) })
             mark(
                 (name: "line", anchor: dec.position),
                 (name: "line", anchor: dec.position + if type(dec.position) == ra { 1% } else { 0.1 }),
                 symbol: dec.symbol,
                 reverse: dec.invert,
                 anchor: "center",
-                fill: dec.stroke.paint,
+                fill: cetz.util.resolve-stroke(dec.stroke).paint,
                 stroke: 0pt,
                 scale: dec.scale * ctx.style.zap.decoration.scale,
             )
