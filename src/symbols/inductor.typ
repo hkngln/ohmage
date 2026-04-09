@@ -3,6 +3,14 @@
 #import "/src/mini.typ": adjust-arrow
 #import cetz.draw: anchor, arc, line, merge-path, rect, set-style
 
+/// Inductor symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - variable (bool): displays a diagonal arrow
+/// - preset (bool): displays an orthogonal arrow
+/// - sensor (bool): displays a diagonal arrow with horizontal end
+/// -> content
 #let inductor(name, node, variable: false, preset: false, sensor: false, ..params) = {
     // Drawing function
     let draw(ctx, position, style) = {
@@ -10,7 +18,7 @@
 
         set-style(stroke: style.stroke)
         if (style.variant == "alt") {
-            rect((-style.width / 2, -style.height / 2), (style.width / 2, style.height / 2), fill: style.fill)
+            rect((-style.width / 2, -style.height / 2), (style.width / 2, style.height / 2), fill: if style.fill != none { style.fill } else { style.stroke.paint })
         } else {
             let bump-radius = style.width / style.bumps / 2
             merge-path({

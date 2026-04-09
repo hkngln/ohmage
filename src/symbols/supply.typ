@@ -94,11 +94,11 @@
 ///
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
-/// - invert (bool): whether to invert the 
+/// - invert (bool): whether to vertically invert the symbol
 /// -> content
 #let vsupply(uid, name, node, invert: false, ..params) = {
     assert(params.pos().len() == 0, message: "vsupply supports only one node")
-    
+
     // Drawing function
     let draw(ctx, position, style) = {
         let direction = if invert { -1 } else { 1 }
