@@ -3,8 +3,8 @@
 #import cetz.styles: merge
 
 /// Default symbol styling dictionary
-#let center-mark(symbol: ">") = {
-    (end: ((pos: 50%, symbol: symbol, fill: black, anchor: "center"), (pos: 0%, symbol: ">", scale: 0)))
+#let center-mark(symbol: ">", ..end) = {
+    (end: ((pos: 50%, symbol: symbol, fill: black, anchor: "center", ..end.named()), (pos: 0%, symbol: ">", scale: 0)))
 }
 
 /// Default symbol styling dictionary

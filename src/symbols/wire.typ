@@ -45,7 +45,9 @@
         }
 
         // Current decoration
-        if i != none { current(ctx, i) }
+        cetz.draw.set-style(zap: (decoration: (current: (distance: 0pt))))
+        cetz.draw.hide(cetz.draw.rect("line.50%", "line.51%", name: "symbol"))
+        if i != none { current(i) }
     })
 }
 

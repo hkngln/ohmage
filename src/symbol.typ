@@ -101,9 +101,9 @@
             wire("in", "symbol.west")
             wire("symbol.east", "out")
 
-            if i != none { current(ctx, i) }
-            if f != none { flow(ctx, f) }
-            if u != none { voltage(ctx, u, params-angle) }
+            if i != none { current(i) }
+            if f != none { flow(f) }
+            if u != none { voltage(u, params-angle) }
             if n != none {
                 if "*-" in n {
                     node("", "in")
