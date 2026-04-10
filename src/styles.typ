@@ -2,7 +2,7 @@
 #let default = (
     variant: "iec",
     scale: (x: 1.0, y: 1.0),
-    stroke: .85pt,
+    stroke: .8pt,
     background: white,
     foreground: black,
     label: (
