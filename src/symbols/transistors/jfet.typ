@@ -20,8 +20,8 @@
 
         let center = (-height / 2, 0)
 
-        anchor("d", (0, width / 2))
-        anchor("s", (0, -width / 2))
+        anchor("d", (height / 2, width / 2))
+        anchor("s", (height / 2, -width / 2))
 
         set-style(stroke: style.stroke)
         if envelope {
@@ -31,10 +31,10 @@
         }
 
         line((-height / 2, -base-width / 2), (rel: (0, base-width)))
-        wire("d", (rel: (height / 2, 0)), (rel: (-height, 0)))
-        wire("s", (rel: (height / 2, 0)), (rel: (-height, 0)))
+        wire("d", (rel: (0, 0)), (rel: (-height, 0)))
+        wire("s", (rel: (0, 0)), (rel: (-height, 0)))
         wire((rel: (0, -width/2 ), to: center), (rel: (-height, 0)))
-        anchor("g", (rel: (-height / 2, -width)))
+        anchor("g", (rel: (-height, -width/2 ), to: center))
         mark(
             (-height, -width / 2),
             (rel: (height, 0)),
