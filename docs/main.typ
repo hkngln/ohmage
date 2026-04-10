@@ -1502,16 +1502,18 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 #zap.circuit({
     import zap: *
 
-    flipflop("f1", (0, 0))
-    dflipflop("f2", (3, 0))
-    jkflipflop("f3", (6, 0))
+    srlatch("f1", (0, 0))
+    flipflop("f2", (3, 0))
+    dflipflop("f3", (6, 0))
+    jkflipflop("f4", (9, 0))
 })
 ```)[
     #zap.circuit({
         import zap: *
-        flipflop("f1", (0, 0))
-        dflipflop("f2", (3, 0))
-        jkflipflop("f3", (6, 0))
+        srlatch("f1", (0, 0))
+        flipflop("f2", (3, 0))
+        dflipflop("f3", (6, 0))
+        jkflipflop("f4", (9, 0))
     })
 ]
 
