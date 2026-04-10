@@ -12,13 +12,13 @@
         anchor: "north",
     ),
     node: (
-        stroke: .4pt,
+        stroke: .65pt,
         fill: black,
         nofill: white,
-        radius: .05,
+        radius: .06,
     ),
     wire: (
-        stroke: .5pt,
+        stroke: .6pt,
     ),
     arrow: (
         symbol: ">",
@@ -134,6 +134,9 @@
         inset: 1pt,
         font: 3pt,
         fill: red,
+    ),
+    invert: (
+        radius: .1
     ),
     // Components
     stub: (
@@ -417,6 +420,7 @@
         padding: 0.2,
         invert-width: 0.3,
         invert-height: 0.2,
+        xor-spacing: 0.13, 
         spacing: .4,
     ),
     flipflop: (
