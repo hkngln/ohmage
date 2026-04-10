@@ -1,21 +1,20 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ"
+#import "/src/lib.typ" as zap
 
 // Test symbols
 #test({
-    import lib: *
+    import zap: *
     antenna("a1", (0, 0))
 })
 
-// Test default anchor
+// Test anchors
 #test({
-    import lib: *
-    antenna("a1", (0, 0))
-    wire("a1", (rel: (2, 0)))
+    import zap: *
+    antenna("a1", (0, 0), debug: true)
 })
 
 // Test styling
 #test({
-    import lib: *
+    import zap: *
     antenna("a1", (0, 0), fill: red.lighten(50%), stroke: red)
 })

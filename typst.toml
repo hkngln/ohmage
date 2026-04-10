@@ -1,14 +1,14 @@
 [package]
 name = "zap"
-version = "0.5.0"
-compiler = "0.14.1"
+version = "0.6.0"
+compiler = "0.14.0"
 entrypoint = "src/lib.typ"
-authors = ["Louis Grange <https://github.com/l0uisgrange>"]
+authors = ["Louis Grange <https://codeberg.org/grangelouis>"]
 license = "LGPL-3.0-or-later"
 homepage = "https://zap.grangelouis.ch"
 description = "A package to draw amazing electronic circuits using CeTZ superpowers"
-repository = "https://github.com/l0uisgrange/zap"
+repository = "https://codeberg.org/grangelouis/zap"
 categories = ["visualization", "components"]
-disciplines = ["engineering"]
+disciplines = ["engineering", "drawing", "physics"]
 keywords = ["zap", "electronic", "circuit", "cetz", "voltage", "draw", "schema", "engineering"]
-exclude = [".github", "docs", "examples", "tests"]
+exclude = [".forgejo", "docs", "examples", "tests"]
