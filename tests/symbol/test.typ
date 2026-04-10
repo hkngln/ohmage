@@ -22,6 +22,16 @@
     resistor("r1", (0, 0), (2, 2), n: "*-o")
 })
 
+// Test last coordinate
+#test({
+    import zap: *
+    cetz.draw.hide(resistor("r1", (0, 0), (2, 2)))
+    cetz.draw.get-ctx(ctx => {
+        let (ctx, coord) = cetz.coordinate.resolve(ctx, ())
+        assert.eq(coord, (2, 2, 0))
+    })
+})
+
 // Test scale
 #test({
     import zap: *
