@@ -1,15 +1,8 @@
+/// Default symbol styling dictionary
 #let default = (
     variant: "iec",
     scale: (x: 1.0, y: 1.0),
-    stroke: (
-        thickness: .8pt,
-        paint: auto,
-        join: "miter",
-        cap: "butt",
-        miter-limit: 4,
-        dash: none,
-    ),
-    fill: auto,
+    stroke: .8pt,
     background: white,
     foreground: black,
     label: (
@@ -19,18 +12,13 @@
         anchor: "north",
     ),
     node: (
-        stroke: (
-            thickness: .4pt,
-            paint: auto,
-        ),
-        fill: auto,
-        nofill: auto,
+        stroke: .4pt,
+        fill: black,
+        nofill: white,
         radius: .05,
     ),
     wire: (
-        stroke: (
-            thickness: .5pt,
-        ),
+        stroke: .5pt,
     ),
     arrow: (
         symbol: ">",
@@ -38,10 +26,7 @@
         angle: 55deg,
         length: 40pt,
         ratio: (0.5, 0.5),
-        stroke: (
-            thickness: 1pt,
-            paint: auto,
-        ),
+        stroke: 1pt,
         variable: (
             symbol: auto,
             scale: 1.0,
@@ -71,9 +56,7 @@
         radiation: (
             symbol: auto,
             scale: 1,
-            stroke: (
-                thickness: 0.55pt,
-            ),
+            stroke: 0.55pt,
             distance: 3pt,
             length: 12pt,
             angle: -120deg,
@@ -89,10 +72,7 @@
     decoration: (
         symbol: ">",
         scale: 1.0,
-        stroke: (
-            thickness: .6pt,
-            paint: auto,
-        ),
+        stroke: .6pt,
         content: none,
         distance: 9pt,
         position: (x: "east", y: "north"),
@@ -121,12 +101,7 @@
         flow: (
             symbol: auto,
             scale: 1.0,
-            stroke: (
-                thickness: 0.55pt,
-                cap: auto,
-                miter-limit: auto,
-                dash: auto,
-            ),
+            stroke: 0.55pt,
             content: auto,
             distance: auto,
             position: auto,
@@ -151,10 +126,7 @@
         ),
     ),
     debug: (
-        stroke: (
-            thickness: .2pt,
-            paint: red,
-        ),
+        stroke: .2pt + red,
         enabled: false,
         radius: .7pt,
         angle: -30deg,
@@ -198,6 +170,11 @@
         sign-stroke: .55pt,
         sign-size: .14,
         sign-delta: .45,
+        label: (
+            anchor: "label",
+            align: "east",
+            distance: 0,
+        ),
     ),
     switch: (
         variant: auto,
@@ -264,15 +241,19 @@
         angle: 35deg,
         radius: .4,
         distance: .6,
+        label: (
+            anchor: "south",
+            align: "north",
+        ),
     ),
     inductor: (
         variant: auto,
         scale: auto,
         stroke: auto,
         fill: auto,
-        width: 1.41,
-        height: 1.41 / 3,
-        bumps: 3,
+        width: 1.65,
+        height: 1.65 / 4,
+        bumps: 4,
     ),
     resistor: (
         variant: auto,
@@ -343,6 +324,18 @@
         base-distance: 0.16,
         radius: 0.85,
     ),
+    jfet: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        fill: auto,
+        height: 0.7,
+        width: 1,
+        base-width: 1.2,
+        base-spacing: 0.16,
+        base-distance: 0.16,
+        radius: 0.85,
+    ),
     antenna: (
         variant: auto,
         scale: auto,
@@ -371,6 +364,7 @@
         arrow-width: 0.4,
         label: (
             align: "center",
+            anchor: "label",
         ),
     ),
     mcu: (

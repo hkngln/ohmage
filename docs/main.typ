@@ -1,15 +1,27 @@
-#import "/docs/template/zap.typ"
-#import "/docs/template/utils.typ": circ, info, template, warning
+#import "@preview/manifesto:0.1.1": info, schema, template, warning
+#import "/src/lib.typ" as zap
+#import "/examples/example2.typ": canvas as ex
+#import "/src/deps.typ": cetz
 
 #set document(title: [Zap – The circuitikz Typst alternative], description: [])
 
-#show: template
+#show: it => template(it, toml: toml("/typst.toml"))
+
+#warning[This is the new documentation for the v0.6 version of Zap, which entered its release phase. ]
 
 = Introduction <introduction>
 
 == About the project <about>
 
 I initiated Zap in 2025 during my microengineering studies at #link("https://epfl.ch/en")[EPFL] (Federal Institute of Technology, Lausanne) in Switzerland 🇨🇭. I aim to leverage my engineering background to create a tool that is both powerful and a pleasure to use.
+
+#schema(
+    leftnote: [Example by #link("https://codeberg.org/grangelouis")[\@grangelouis\@codeberg.org]],
+    rightnote: link(
+        "https://codeberg.org/grangelouis/zap/src/branch/main/examples/example2.typ",
+    )[Source code],
+    ex,
+)
 
 == Philosophy <philosophy>
 
@@ -21,18 +33,18 @@ Instead of simply porting the popular `circuitikz` library to Typst, this projec
 
 == Contributors <contributors>
 
-Special thanks to all the #link("https://github.com/l0uisgrange/zap/graphs/contributors")[contributors] who bring amazing features and bug fixes.
+Special thanks to all the #link("https://codeberg.org/grangelouis/zap/activity/contributors")[contributors] who bring amazing features and bug fixes.
 
 #info(
     title: "How to contribute?",
-)[Contributions are very welcome, and it's very easy to set up. You can find more information on how to start on the dedicated #link("https://github.com/l0uisgrange/zap?tab=contributing-ov-file#contributions")[contributing guidelines].]
+)[Contributions are very welcome, and it's very easy to set up. You can find more information on how to start on the dedicated #link("https://codeberg.org/grangelouis/zap/src/branch/main/CONTRIBUTING.md")[contribution guidelines].]
 
 = Getting started <getting-started>
 
 After this quick introduction, let's get started! You can start using Zap simply by adding the following import at the top of your Typst file. It will automatically install the library from Typst Universe.
 
 ```typst
-#import "@preview/zap:0.5.0"
+#import "@preview/zap:0.6.0"
 
 #zap.circuit({
     import zap: *
@@ -47,108 +59,117 @@ The most important part of this library is to know how to position your symbols 
 
 You can choose to either attach your symbols to a single node, or place them between two nodes. If you choose the latest option, wires will be automatically placed between the nodes, like below.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    // using one node ...
+    resistor("r1", (-2, 0))
+
+    // ... or using two nodes
+    resistor("r2", (1, 0), (4, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        // using one node ...
         resistor("r1", (-2, 0))
-
-        // ... or using two nodes
         resistor("r2", (1, 0), (4, 0))
     })
-    ```,
-)
+]
 
 #warning[Note that *some symbols can only be placed using one node*, like operational amplifiers, grounds and transistors.]
 
 You can also customize the position of the symbol alongside the wire using the `position` parameter like below.
 
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    resistor("r1", (0, 0), (3, 0), position: 70%)
+})
+```)[
     #zap.circuit({
         import zap: *
-
         resistor("r1", (0, 0), (3, 0), position: 70%)
     })
-    ```,
-)
+]
 
 The `position` parameter also accepts a distance, which is always relative to the `in` anchor.
 
-=== Mirroring or flipping <mirroring>
+== Mirroring or flipping <mirroring>
 
 If you would like to display your component upside-down (vertically and/or horizontally), it is possible to mirror it using the `scale` parameter.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    nobutton("b1", (0, 0), (3, 0))
+    nobutton("b2", (3, 0), (6, 0), scale: (y: -1))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         nobutton("b1", (0, 0), (3, 0))
         nobutton("b2", (3, 0), (6, 0), scale: (y: -1))
     })
-    ```,
-)
+]
 
-=== Named anchors <named-anchors>
+== Named anchors <named-anchors>
 
 Sometimes, you just want to connect one symbol to another without worrying about coordinates or doing mental math. That's where named anchors come in.
 
 The name provided as the first argument acts as an identifier for the symbol. If we draw a `resistor` identified as `r1`, we can attach a voltage source to its `out` anchor like below.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    resistor("r1", (0, 0), (3, 0))
+    vsource("v1", "r1.out", (3, 3))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         resistor("r1", (0, 0), (3, 0))
         vsource("v1", "r1.out", (3, 3))
     })
-    ```,
-)
+]
 
 A list of available named anchors is available on each #link(<resistor>)[symbols]. You can also activate #link(<debug>)[debugging] to display the available anchors directly on your circuit.
 
-=== Nodes <nodes>
+== Nodes <nodes>
 
 You can also use the `node` symbol instead of anchors. They work pretty much the same, but nodes are visible on the circuit.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    node("n1", (0, 0), label: "MyNode")
+})
+```)[
     #zap.circuit({
         import zap: *
-
         node("n1", (0, 0), label: "MyNode")
     })
-    ```,
-)
+]
 
 It's also possible to display nodes directly when calling your symbol, and they will represent the `in` and `out` anchors.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    resistor("r1", (1, 0), (4, 0), n: "*-*")
+})
+```)[
     #zap.circuit({
         import zap: *
-
         resistor("r1", (1, 0), (4, 0), n: "*-*")
     })
-    ```,
-)
+]
 
 You can either have circles using `o` or a filled one using `*`. For example, `o-*` will have a circle on the `in` anchor and a filled circle on the `out` anchor.
 
@@ -160,21 +181,24 @@ Coordinates are fully managed by CeTZ, and you'll find a very extensive list of 
 
 You can easily define a new coordinate with the perpendicular position between 2 other coordinates.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    node("n0", (0, 0), label: "O")
+    node("n1", (3, -1), label: "A")
+
+    // using either (A, "-|", B) or (A, "|-", B) is possible
+    node("n2", ((0, 0), "-|", "n1"), label: "P")
+})
+```)[
     #zap.circuit({
         import zap: *
-
         node("n0", (0, 0), label: "O")
         node("n1", (3, -1), label: "A")
-
-        // using either (A, "-|", B) or (A, "|-", B) is possible
         node("n2", ((0, 0), "-|", "n1"), label: "P")
     })
-    ```,
-)
+]
 
 === Relative coordinates <relative-coordinates>
 
@@ -182,164 +206,187 @@ You can also define the new coordinate using a previously defined anchor.
 
 In the example below, we want to point `r2` to the `out` anchor of `r1`, but a little bit on the right.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    // relative to the previous coordinate, here (1, 0)
+    resistor("r1", (1, 0), (rel: (3, 0)))
+
+    // relative to a specific coordinate
+    resistor("r2", (5, -3), (rel: (1, 0), to: "r1.out"))
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        // relative to the previous coordinate, here (1, 0)
         resistor("r1", (1, 0), (rel: (3, 0)))
-
-        // relative to a specific coordinate
         resistor("r2", (5, -3), (rel: (1, 0), to: "r1.out"))
     })
-    ```,
-)
+]
 
 = Labels <labels>
 
 You can name your symbols by giving them a label using the `label` parameter.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    heater("h1", (1, 0), (4, 0), label: $R$)
+})
+```)[
     #zap.circuit({
         import zap: *
-
         heater("h1", (1, 0), (4, 0), label: $R$)
     })
-    ```,
-)
+]
 
 Sometimes, the label is not displayed where you want (like in the middle of another symbol). In that case, you can just give a dictionary to customize this behavior.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    heater("h1", (1, 0), (4, 0), label: $R$)
+    heater("h2", (5, 0), (8, 0), label: (content: $R$, anchor: "south", distance: 0pt))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         heater("h1", (1, 0), (4, 0), label: $R$)
         heater("h2", (5, 0), (8, 0), label: (content: $R$, anchor: "south", distance: 0pt))
     })
-    ```,
-)
+]
 
 = Decorations <decorations>
 
 You can add labels for current, voltage, or generic flow to your symbols using the `i` (current), `u` (voltage), or `f` (flow) parameters, which accept either a string for a simple label or a dictionary for more detailed customization.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    vsource("v1", (1, 0), (5, 0), u: $u_1$, i: $i_1$)
+})
+```)[
     #zap.circuit({
         import zap: *
-
         vsource("v1", (1, 0), (5, 0), u: $u_1$, i: $i_1$)
     })
-    ```,
-)
+]
 
 == Current <current>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
-    #zap.circuit({
+    // simple current
+    isource("v1", (1, 0), (4, 0), i: $i_1$)
+
+    // custom current (only "content" key is required)
+    isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
+})
+```,
+    zap.circuit({
         import zap: *
-
-        // simple current
         isource("v1", (1, 0), (4, 0), i: $i_1$)
-
-        // custom current (only "content" key is required)
         isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
     })
-    ```,
 )
 
 == Voltage <voltage>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    // simple voltage
+    vsource("v1", (1, 0), (4, 0), u: $u_1$)
+
+    // custom voltage (only "content" key is required)
+    vsource("v1", (5, 0), (8, 0), u: (content: $u_1$, anchor: "south-west", label-distance: 8pt, distance: 17pt))
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        // simple voltage
         vsource("v1", (1, 0), (4, 0), u: $u_1$)
-
-        // custom voltage (only "content" key is required)
         vsource("v1", (5, 0), (8, 0), u: (content: $u_1$, anchor: "south-west", label-distance: 8pt, distance: 17pt))
     })
-    ```,
-)
+]
 
 == Flow <flow>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    // simple flow
+    vsource("v1", (1, 0), (4, 0), f: $f_1$)
+
+    // custom flow (only "content" key is required)
+    vsource("v1", (5, 0), (8, 0), f: (content: $f_1$, anchor: "south-west", label-distance: -20pt, distance: 17pt))
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        // simple flow
         vsource("v1", (1, 0), (4, 0), f: $f_1$)
-
-        // custom flow (only "content" key is required)
         vsource("v1", (5, 0), (8, 0), f: (content: $f_1$, anchor: "south-west", label-distance: -20pt, distance: 17pt))
     })
-    ```,
-)
+]
 
 = Annotations <annotations>
 
 As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also directly draw shapes on it.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#import "@preview/cetz:0.4.2": draw
 
+#zap.circuit({
+    import zap: *
+
+    // classic circuit
+    vsource("v1", (1, 0), (1, 3), u: $u_1$)
+    resistor("r1", "v1.out", (rel: (3, 0)), i: $i_1$)
+
+    // annotations
+    draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
+    draw.content("rect.north", text(fill: red)[This is a rectangle], anchor: "south")
+    draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        // classic circuit
         vsource("v1", (1, 0), (1, 3), u: $u_1$)
         resistor("r1", "v1.out", (rel: (3, 0)), i: $i_1$)
-
-        // annotations
-        draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
-        draw.content("rect.north", text(fill: red)[This is a rectangle], anchor: "south")
-        draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
+        cetz.draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
+        cetz.draw.content("rect.north", text(fill: red)[This is a rectangle], anchor: "south")
+        cetz.draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
     })
-    ```,
-)
+]
 
 == Stubs <stubs>
 
 Sometimes, you'll just want to add a small wire with a label to show an entry point. Stubs do just that, in any *vertical or horizontal* direction you want.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    mcu("m1", (0, 0), pins: 10, label: "ESP32", fill: green.lighten(80%), stroke: none)
+    wstub("m1.pin2", label: "PORTB2") // or stub(..., dir: "west")
+    estub("m1.pin6", label: "PORTC2")
+    estub("m1.pin9", label: "PORTD5", length: 0.5)
+})
+```)[
     #zap.circuit({
         import zap: *
-
         mcu("m1", (0, 0), pins: 10, label: "ESP32", fill: green.lighten(80%), stroke: none)
-        wstub("m1.pin2", label: "PORTB2") // or stub(..., dir: "west")
+        wstub("m1.pin2", label: "PORTB2")
         estub("m1.pin6", label: "PORTC2")
         estub("m1.pin9", label: "PORTD5", length: 0.5)
     })
-    ```,
-)
+]
 
 To simplify your code, you can use `nstub`, `sstub`, `estub`, and `wstub` for quick directions.
 
@@ -347,39 +394,44 @@ To simplify your code, you can use `nstub`, `sstub`, `estub`, and `wstub` for qu
 
 If you want to customize the appearance of a *single symbol* instance, rather than all, simply use the various `params` optional arguments.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    resistor("r1", (0, 0), (3, 0))
+    resistor("r2", (3, 0), (6, 0), variant: "ieee", stroke: 1pt + red)
+})
+```)[
     #zap.circuit({
         import zap: *
-
         resistor("r1", (0, 0), (3, 0))
         resistor("r2", (3, 0), (6, 0), variant: "ieee", stroke: 1pt + red)
     })
-    ```,
-)
+]
 
-#info[As the list of available styles for each component is too long, it is only available in the #link("https://github.com/l0uisgrange/zap/blob/main/src/styles.typ")[source code].]
+#info[As the list of available styles for each component is too long, it is only available in the #link("https://codeberg.org/grangelouis/zap/src/branch/main/src/styles.typ")[source code].]
 
 == Global <styling-global>
 
 If you wish to change the default appearance of *all symbols of a specific type* throughout the same circuit, Zap supports the `set-style` method from CeTZ.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    set-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
+
+    resistor("r1", (0, 0), (3, 0))
+    heater("r2", (3, 0), (6, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        set-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
-
+        cetz.draw.set-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
         resistor("r1", (0, 0), (3, 0))
         heater("r2", (3, 0), (6, 0))
     })
-    ```,
-)
+]
 
 == Standards <standards>
 
@@ -392,57 +444,65 @@ As industries have become more interconnected through globalization, numerous st
 
 Zap currently supports either `iec` (default) or `ieee` in the `variant` styling parameter.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    // remember you can use global styling
+    // set-style(variant: "ieee")
+
+    resistor("r1", (0, 0), (3, 0))
+    resistor("r2", (3, 0), (6, 0), variant: "ieee")
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        // remember you can use global styling
-        // set-style(variant: "ieee")
-
         resistor("r1", (0, 0), (3, 0))
         resistor("r2", (3, 0), (6, 0), variant: "ieee")
     })
-    ```,
-)
+]
 
 = Wiring <wiring>
 
 You can choose between squared, zigzag or straight wires using `swire`, `zwire` or `wire`.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    wire((0, 0), (1, 0))
+    zwire((2, 0), (4, 2), stroke: blue)
+    swire((5, 2), (6, -1), stroke: red)
+})
+```)[
     #zap.circuit({
         import zap: *
-
         wire((0, 0), (1, 0))
         zwire((2, 0), (4, 2), stroke: blue)
         swire((5, 2), (6, -1), stroke: red)
     })
-    ```,
-)
+]
 
 == Customization
 
 The position and axis of the wire can also be altered using the `axis` and `ratio` parameters.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    wire((0, 0), (1, 0)) // N/A
+    zwire((2, 0), (4, 2), stroke: blue, axis: "y", ratio: 80%)
+    swire((5, 2), (6, -1), stroke: red, axis: "y")
+})
+```)[
     #zap.circuit({
         import zap: *
-
-        wire((0, 0), (1, 0)) // N/A
+        wire((0, 0), (1, 0))
         zwire((2, 0), (4, 2), stroke: blue, axis: "y", ratio: 80%)
         swire((5, 2), (6, -1), stroke: red, axis: "y")
     })
-    ```,
-)
+]
 
 == Anchors
 
@@ -456,52 +516,56 @@ The position and axis of the wire can also be altered using the `axis` and `rati
 
 If you want to know all the anchors available in a symbol, you can either activate the `debug` mode on a single symbol...
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    resistor("r1", (0, 0), (3, 0), debug: true)
+})
+```)[
     #zap.circuit({
         import zap: *
-
         resistor("r1", (0, 0), (3, 0), debug: true)
     })
-    ```,
-)
+]
 
 ...or on the whole circuit.
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit(debug: true, {
+    import zap: *
 
+    resistor("r1", (0, 0), (3, 0))
+})
+```)[
     #zap.circuit(debug: true, {
         import zap: *
-
         resistor("r1", (0, 0), (3, 0))
     })
-    ```,
-)
+]
 
 = Available symbols <symbols>
 
-As there is a lot of symbols available in Zap, they have been grouped by their original version. If you're not finding yours here, and think it should be included in the library, please #link("https://github.com/l0uisgrange/zap/issues/new?template=feature_request.yml")[open an issue].
+As there is a lot of symbols available in Zap, they have been grouped by their original version. If you're not finding yours here, and think it should be included in the library, please #link("https://codeberg.org/grangelouis/zap/issues/new/choose")[open an issue].
 
 == Resistor <resistor>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    resistor("r1", (0, 0), (3, 0))
+    resistor("r2", (4, 0), (7, 0), variant: "ieee")
+})
+```)[
     #zap.circuit({
         import zap: *
-
         resistor("r1", (0, 0), (3, 0))
         resistor("r2", (4, 0), (7, 0), variant: "ieee")
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -566,20 +630,22 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
 == Inductor <inductor>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    inductor("i1", (0, 0), (3, 0))
+    inductor("i2", (4, 0), (7, 0), variant: "alt")
+})
+```)[
     #zap.circuit({
         import zap: *
-
         inductor("i1", (0, 0), (3, 0))
-        inductor("i2", (4, 0), (7, 0), variant: "ieee")
+        inductor("i2", (4, 0), (7, 0), variant: "alt")
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -622,19 +688,20 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
 == Capacitor <capacitor>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    capacitor("c1", (0, 0), (3, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         capacitor("c1", (0, 0), (3, 0))
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -688,19 +755,20 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
 == Button <button>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    button("b1", (0, 0), (3, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         button("b1", (0, 0), (3, 0))
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -754,20 +822,22 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
 == Voltage source <vsource>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    vsource("b1", (0, 0), (3, 0))
+    vsource("b2", (4, 0), (7, 0), variant: "ieee")
+})
+```)[
     #zap.circuit({
         import zap: *
-
         vsource("b1", (0, 0), (3, 0))
         vsource("b2", (4, 0), (7, 0), variant: "ieee")
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -799,20 +869,22 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
 == Current source <isource>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    isource("b1", (0, 0), (3, 0))
+    isource("b2", (4, 0), (7, 0), variant: "ieee")
+})
+```)[
     #zap.circuit({
         import zap: *
-
         isource("b1", (0, 0), (3, 0))
         isource("b2", (4, 0), (7, 0), variant: "ieee")
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -833,18 +905,19 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
 == Diode <diode>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    diode("b1", (0, 0), (3, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         diode("b1", (0, 0), (3, 0))
         diode("b2", (4, 0), (7, 0), variant: "ieee")
     })
-    ```,
-)
+]
 
 ==== Types
 
@@ -908,10 +981,18 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 == Supply <supply>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    wire((0, 0), (8, 0))
+    vcc("s1", (0, 0))
+    vee("s2", (2, 0))
+    earth("s3", (4, 0))
+    frame("s4", (6, 0))
+    ground("s5", (8, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
 
@@ -923,24 +1004,24 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
         ground("s5", (8, 0))
         rground("s6", (10, 0))
     })
-    ```,
-)
+]
 
 == Fuse <fuse>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    fuse("f1", (0, 0), (3, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         fuse("f1", (0, 0), (3, 0))
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -961,20 +1042,34 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 == Operational amplifier <opamp>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    opamp("o1", (0, 0))
+    opamp("o2", (5, 0), variant: "ieee")
+})
+```)[
     #zap.circuit({
         import zap: *
-
+        import cetz.draw: *
         opamp("o1", (0, 0))
-        opamp("o2", (3, 0), variant: "ieee")
+        set-style(zap: (stub: (length: 0.4)))
+        opamp("o2", (5, 0), variant: "ieee")
+        wstub("o2.minus", label: "minus")
+        wstub("o2.plus", label: "plus")
+        nstub("o2.v", label: "v")
+        sstub("o2.g", label: "g")
+        estub("o2.out", label: "out")
+        wstub("o1.minus", label: "minus")
+        wstub("o1.plus", label: "plus")
+        nstub("o1.v", label: "v")
+        sstub("o1.g", label: "g")
+        estub("o1.out", label: "out")
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -995,34 +1090,37 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 == Converter <converter>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    adc("c1", (0, 0), (3, 0))
+    dac("c2", (4, 0), (7, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         adc("c1", (0, 0), (3, 0))
         dac("c2", (4, 0), (7, 0))
     })
-    ```,
-)
+]
 
 == BJT transistors <bjt>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    bjt("t1", (0, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         bjt("t1", (0, 0))
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto, auto),
@@ -1056,19 +1154,20 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 == MOSFET transistors <mosfet>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    mosfet("t1", (0, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         mosfet("t1", (0, 0))
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto, auto),
@@ -1124,52 +1223,106 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     ),
 )
 
-== Transformer <transformer>
+== JFET transistors <jfet>
 
-#circ(
+#schema(code:
     ```typst
-    #import "./zap.typ"
-
     #zap.circuit({
         import zap: *
 
-        transformer("t1", (0, 0), (3, 0))
+        jfet("t1", (0, 0))
     })
     ```,
+    zap.circuit({
+        import zap: *
+        jfet("t1", (0, 0))
+    })
 )
+
+==== Options
+
+#table(
+    columns: (auto, auto, auto, auto, auto),
+    align: left + top,
+    table.header([*Name*], [*Default value*], [*Type*], [*Alias*], [*Image*]),
+    // dependent
+    `channel`,
+    `"n"`,
+    [`"n"` / `"p"`],
+    [`pjfet` / `njfet`],
+    html.frame(
+        zap.circuit({
+            import zap: *
+
+            jfet("t1", (0, 0), channel: "p")
+        }),
+    ),
+    // envelope
+    `envelope`,
+    `false`,
+    [`bool`],
+    none,
+    html.frame(
+        zap.circuit({
+            import zap: *
+
+            jfet("t1", (0, 0), envelope: true)
+        }),
+    ),
+)
+
+== Transformer <transformer>
+
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
+
+    transformer("t1", (0, 0), (3, 0))
+})
+```)[
+    #zap.circuit({
+        import zap: *
+        transformer("t1", (0, 0), (3, 0))
+    })
+]
 
 == Instruments <instruments>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    voltmeter("i1", (0, 0), (3, 0))
+    ammeter("i2", (4, 0), (7, 0))
+    ohmmeter("i3", (8, 0), (11, 0))
+    wattmeter("i4", (12, 0), (15, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         voltmeter("i1", (0, 0), (3, 0))
         ammeter("i2", (4, 0), (7, 0))
         ohmmeter("i3", (8, 0), (11, 0))
         wattmeter("i4", (12, 0), (15, 0))
     })
-    ```,
-)
+]
 
 == Switch <switch>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    switch("s1", (0, 0), (3, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         switch("s1", (0, 0), (3, 0))
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -1190,51 +1343,58 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 == Antenna <antenna>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    wire((0, 0), (2, 0))
+    antenna("a1", (1, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         wire((0, 0), (2, 0))
         antenna("a1", (1, 0))
     })
-    ```,
-)
+]
 
 == Circulator <circulator>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    circulator("c1", (0, 0), (3, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         circulator("c1", (0, 0), (3, 0))
     })
-    ```,
-)
+]
 
 == Logic <logic>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    lnot("l1", (0, 0))
+    land("l2", (2, 0))
+    lor("l3", (4, 0))
+    lxor("l4", (6, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         lnot("l1", (0, 0))
         land("l2", (2, 0))
         lor("l3", (4, 0))
         lxor("l4", (6, 0))
     })
-    ```,
-)
+]
 
-==== Options
+=== Options
 
 #table(
     columns: (auto, auto, auto, auto),
@@ -1272,27 +1432,38 @@ The `invert` option also accepts `"wedge"` as a value for specific use cases. Th
 
 == Microcontrolling unit <mcu>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
-
-    #let pins = (
-        (content: "VCC", side: "west"),
-        (content: "UVCC", side: "west"),
-        (content: "AVCC", side: "west"),
-        (side: "west"),
-        (content: "PD0", side: "west"),
-        (content: "PD1", side: "west"),
-        // ...
-    )
-
-    #zap.circuit({
-        import zap: *
-
-        mcu("mcu", (3, 0), pins: pins)
-    })
-    ```,
+#schema(code: ```typst
+#let pins = (
+    (content: "VCC", side: "west"),
+    (content: "UVCC", side: "west"),
+    (content: "AVCC", side: "west"),
+    (side: "west"),
+    (content: "PD0", side: "west"),
+    (content: "PD1", side: "west"),
+    // ...
 )
+
+#zap.circuit({
+    import zap: *
+
+    mcu("mcu", (3, 0), pins: pins)
+})
+```)[
+    #{
+        let pins = (
+            (content: "VCC", side: "west"),
+            (content: "UVCC", side: "west"),
+            (content: "AVCC", side: "west"),
+            (side: "west"),
+            (content: "PD0", side: "west"),
+            (content: "PD1", side: "west"),
+        )
+        zap.circuit({
+            import zap: *
+            mcu("mcu", (3, 0), pins: pins)
+        })
+    }
+]
 
 You have to provide either a number of pins or a complete list of dictionaries. Each pin can have these keys:
 
@@ -1301,48 +1472,67 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 
 == Flipflop <flipflop>
 
-#circ(
-    ```typst
-    #import "./zap.typ"
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
 
+    flipflop("f1", (0, 0))
+    dflipflop("f2", (3, 0))
+    jkflipflop("f3", (6, 0))
+})
+```)[
     #zap.circuit({
         import zap: *
-
         flipflop("f1", (0, 0))
         dflipflop("f2", (3, 0))
         jkflipflop("f3", (6, 0))
     })
-    ```,
-)
+]
 
-= Custom Symbols <custom-symbols>
+= Custom symbols <custom-symbols>
+
 Zap will take care of styles, positioning and anchors for you. All you need to do is draw the symbol. The symbol in the example below is just a rectangle, you can use it as a starting point to draw your own symbols.
 
-#circ(
-    ```typst
-    #import "./zap.typ" as zap: component, interface, cetz, set-style
+#schema(code: ```typst
+#import "@preview/zap:0.6.0": cetz
 
-    #let custom(name, ..params) = {
-        let const = (w:2, h:1)
+#let custom(name, ..params) = {
+    let const = (w:2, h:1)
 
-        let draw(ctx, position, style) = {
-            interface(
-                (-const.w / 2, -const.h / 2),
-                (const.w / 2, const.h / 2),
-                io: position.len() < 2
-            )
+    let draw(ctx, position, style) = {
+        interface(
+            (-const.w / 2, -const.h / 2),
+            (const.w / 2, const.h / 2),
+            io: position.len() < 2
+        )
 
-            // draw your symbol here with cetz and zap...
-
-            // pass style to entire scope: `cetz.draw.set-style(..style)`
-            // or just a single item:
-            cetz.draw.rect("bounds.north-east", "bounds.south-west", ..style)
-        }
-        component("my-custom-component", name, draw: draw, ..params)
+        // pass style to entire scope: `cetz.draw.set-style(..style)`
+        // or just a single item:
+        cetz.draw.rect("bounds.north-east", "bounds.south-west", ..style)
     }
+    symbol("my-custom-component", name, draw: draw, ..params)
+}
 
-    #zap.circuit({
-        custom("c1", (0, 0), (5, 0))
-    })
-    ```,
-)
+#zap.circuit({
+    custom("c1", (0, 0), (5, 0))
+})
+```)[
+    #{
+        let custom(name, ..params) = {
+            let const = (w: 2, h: 1)
+            let draw(ctx, position, style) = {
+                zap.interface(
+                    (-const.w / 2, -const.h / 2),
+                    (const.w / 2, const.h / 2),
+                    io: position.len() < 2,
+                )
+                cetz.draw.rect("bounds.north-east", "bounds.south-west", ..style)
+            }
+            zap.symbol("my-custom-component", name, draw: draw, ..params)
+        }
+
+        zap.circuit({
+            custom("c1", (0, 0), (5, 0))
+        })
+    }
+]

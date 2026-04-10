@@ -1,23 +1,23 @@
-#import "dependencies.typ": cetz
-#import "utils.typ": get-style
+#import "deps.typ": cetz
 #import cetz.draw: anchor, circle, hobby, line, merge-path, rotate, scope, set-origin, set-style
 #import cetz.styles: merge
 
-#let center-mark(symbol: ">") = {
-    (end: ((pos: 50%, symbol: symbol, fill: black, anchor: "center"), (pos: 0%, symbol: ">", scale: 0)))
+/// Default symbol styling dictionary
+#let center-mark(symbol: ">", ..end) = {
+    (end: ((pos: 50%, symbol: symbol, fill: black, anchor: "center", ..end.named()), (pos: 0%, symbol: ">", scale: 0)))
 }
 
+/// Mini lamp symbol
 #let lamp(pos, radius: .5, ..params) = {
     circle(pos, radius: radius, ..params)
     line((rel: (radius: radius, angle: 45deg), to: pos), (rel: (radius: -radius, angle: 45deg), to: pos), ..params)
     line((rel: (radius: radius, angle: -45deg), to: pos), (rel: (radius: -radius, angle: -45deg), to: pos), ..params)
 }
 
+/// Mini arrow displayed on top of resistors/...
 #let adjust-arrow(type, ..params) = {
     scope(ctx => {
-        let arrow-style = get-style(ctx).arrow
-        let style = merge(arrow-style.at(type), params.named())
-        style.scale *= arrow-style.scale
+        let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named(), root: type)
 
         let origin = (
             -style.ratio.at(0) * calc.cos(style.angle) * style.length,
@@ -46,7 +46,7 @@
         if type == "variable" {
             line("wiper", "tip", mark: (
                 stroke: (thickness: 0pt),
-                fill: style.stroke.paint,
+                fill: cetz.util.resolve-stroke(style.stroke).paint,
             ))
         } else if type == "preset" {
             line("wiper", "tip", mark: (
@@ -66,11 +66,10 @@
     anchor("tip", "tip")
 }
 
+/// Default symbol styling dictionary
 #let radiation-arrows(origin, ..params) = {
     scope(ctx => {
-        let arrow-style = get-style(ctx).arrow
-        let style = merge(arrow-style.radiation, params.named())
-        style.scale *= arrow-style.scale
+        let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named(), root: "radiation")
 
         set-origin(origin)
         rotate(style.angle)
@@ -79,7 +78,7 @@
             mark: (
                 stroke: (thickness: 0pt),
                 scale: style.scale,
-                fill: style.stroke.paint,
+                fill: cetz.util.resolve-stroke(style.stroke).paint,
             ),
         )
 
@@ -89,11 +88,10 @@
     })
 }
 
+/// Default symbol styling dictionary
 #let adjustable-arrow(node, ..params) = {
     scope(ctx => {
-        let arrow-style = get-style(ctx).arrow
-        let style = merge(arrow-style.adjustable, params.named())
-        style.scale *= arrow-style.scale
+        let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named(), root: "adjustable")
 
         anchor("adjust", (to: node, rel: (0, style.length)))
         anchor("tip", node)
@@ -102,7 +100,7 @@
             stroke: (thickness: 0pt),
             end: style.symbol,
             scale: style.scale,
-            fill: style.stroke.paint,
+            fill: cetz.util.resolve-stroke(style.stroke).paint,
         ))
     })
     anchor("adjust", "adjust")
@@ -110,6 +108,7 @@
     anchor("tip", "tip")
 }
 
+/// Default symbol styling dictionary
 #let dc-sign() = {
     let width = 10pt
     let spacing = 1.5pt
@@ -125,6 +124,7 @@
     line((width / 2, -vspace), (width / 2 - tick-width, -vspace))
 }
 
+/// Default symbol styling dictionary
 #let ac-sign(size: 1) = {
     let width = 10pt * size
     let height = 4pt * size
@@ -135,6 +135,7 @@
     hobby((-width / 2, 0), (-width / 4, height / 2), (width / 4, -height / 2), (width / 2, 0))
 }
 
+/// Default symbol styling dictionary
 #let clock-wedge(size: 1) = {
     let width = 5pt * size
     let height = 10pt * size

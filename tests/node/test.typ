@@ -1,16 +1,16 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ"
+#import "/src/lib.typ" as zap
 
 // Test symbols
 #test({
-    import lib: *
+    import zap: *
     node("n", (0, 0))
     node("n", (1, 0), fill: false)
 })
 
 // Test labelling
 #test({
-    import lib: *
+    import zap: *
     node("n", (0, 0), label: "A")
     node("n", (1, 0), label: (content: "B", anchor: "east"))
     node("n", (1, -1), label: (content: "C", anchor: "south"))
@@ -19,6 +19,6 @@
 
 // Test styling
 #test({
-    import lib: *
+    import zap: *
     node("n", (0, 0), radius: .1)
 })
