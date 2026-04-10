@@ -9,7 +9,7 @@
 ///
 /// - node (coordinate): stub position coordinates
 /// - dir ('north' | 'east' | 'south' | 'west'): direction of the stub
-/// - invert (bool): displays a bubble/wedge at the origin
+/// - invert (bool | 'wedge'): displays a bubble/wedge at the origin
 /// -> content
 #let stub(node, dir: "north", invert: false, ..params) = {
     assert(params.pos().len() == 0, message: "stub must have exactly one node")
