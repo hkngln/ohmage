@@ -32,6 +32,7 @@
 #import "symbols/motor.typ": acmotor, dcmotor
 #import "symbols/transistors/bjt.typ": bjt, npn, pnp
 #import "symbols/transistors/mosfet.typ": mosfet, nmos, nmosd, pmos, pmosd
+#import "symbols/transistors/jfet.typ": jfet, njfet, pjfet
 #import "symbols/integrated/opamp.typ": opamp
 #import "symbols/integrated/mcu.typ": mcu
 #import "symbols/integrated/converter.typ": adc, dac
