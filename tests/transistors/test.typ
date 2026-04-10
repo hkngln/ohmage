@@ -1,9 +1,9 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ"
+#import "/src/lib.typ" as zap
 
 // Test symbols
 #test({
-    import lib: *
+    import zap: *
     npn("Q1", (0, 0))
     pnp("Q2", (2, 0))
     npn("Q3", (0, -2), envelope: true)
@@ -12,14 +12,14 @@
 
 // Test label position
 #test({
-    import lib: *
+    import zap: *
     npn("Q1", (0, 0), label: "NPN")
     npn("Q4", (3, 0), envelope: true, label: "NPN")
 })
 
 // Test styling
 #test({
-    import lib: *
+    import zap: *
     npn("Q1", (0, 0), stroke: red)
     npn("Q4", (2, 0), envelope: true, fill: red.lighten(50%), stroke: red)
 })
