@@ -2,28 +2,28 @@
 
 **Zap** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike circuitikz in LaTeX (2007), its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
 
-[Documentation](https://zap.grangelouis.ch) — [Examples](https://zap.grangelouis.ch/examples) — [Forum](https://github.com/l0uisgrange/zap/discussions/categories/q-a)
+[Documentation](https://zap.grangelouis.ch) – [Examples](https://codeberg.org/grangelouis/zap/src/branch/main/examples)
 
 ## Examples
 
-You can find the full list of examples [here](https://zap.grangelouis.ch/examples).
+You can find the full list of examples [here](https://codeberg.org/grangelouis/zap/src/branch/main/examples).
 
 ### Operational amplifier
 
-![Operational amplifier example](https://github.com/l0uisgrange/zap/blob/main/examples/example1.svg?raw=true)
+![Operational amplifier example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example1.svg)
 
 ### MicroController Unit
  
-![MicroController Unit example](https://github.com/l0uisgrange/zap/blob/main/examples/example2.svg?raw=true)
+![MicroController Unit example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example2.svg)
 
 ### Logic circuit
 
-![Logic circuit example](https://github.com/l0uisgrange/zap/blob/main/examples/example3.svg?raw=true)
+![Logic circuit example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example3.svg)
 
 ## Quick usage
 
 ```typst
-#import "@preview/zap:0.5.0"
+#import "@preview/zap:0.6.0"
 
 #zap.circuit({
     import zap: *
@@ -40,6 +40,4 @@ You can find the full documentation 📚 [available online](https://zap.grangelo
 
 ## Contributing
 
-I highly welcome contributions 🌱! Creating and maintaining Zap takes time and love. If you'd like to help, check out the [contribution procedure](https://github.com/l0uisgrange/zap/blob/main/CONTRIBUTING.md) and join the journey 🤩!
-
-
+I highly welcome contributions 🌱! Creating and maintaining Zap takes time and love. If you'd like to help, check out the [contribution procedure](https://codeberg.org/grangelouis/zap/src/branch/main/CONTRIBUTING.md) and join the journey 🤩!

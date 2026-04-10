@@ -1,0 +1,20 @@
+name: Deploy documentation
+on:
+    workflow_dispatch:
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+jobs:
+    deploy:
+        runs-on: codeberg-tiny
+        steps:
+            - uses: actions/checkout@v6
+            - uses: https://github.com/typst-community/setup-typst@v5
+            - name: Build using Typst HTML
+              run: typst compile docs/main.typ docs/index.html --format html --features html --root .
+            - uses: actions/git-pages@v2
+              with:
+                  site: https://grangelouis.codeberg.page/zap/
+                  token: ${{ forge.token }}
+                  source: docs
