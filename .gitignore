@@ -1,10 +1,18 @@
-/.idea/
-/main.typ
-*.pdf
-/doc/**/*.svg
-/main.svg
-tests/**/diff
-tests/**/out
-/docs/build/
+# IDE and OS
+.idea/
+.vscode/
+.zed/
 **/.DS_Store
-.vscode
+
+# Outputs
+/*.pdf
+/*.typ
+/*.svg
+
+# Documentation
+docs/**/*.html
+docs/**/*.pdf
+
+# Tests
+tests/**/diff/
+tests/**/out/

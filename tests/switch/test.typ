@@ -1,9 +1,9 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ"
+#import "/src/lib.typ" as zap
 
 // Test symbols
 #test({
-    import lib: *
+    import zap: *
     switch("s1", (0, 0), (2, 0))
     switch("s2", (0, -1), (2, -1), closed: true)
 })
