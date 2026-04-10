@@ -8,7 +8,7 @@
     lnand("l2", (0, -2))
     lxnor("l3", (3, -1))
 
-    dflipflop("d1", (6, -1.5), stroke: 0pt, fill: rgb("#F2FA95"))
+    dflipflop("d1", (6, -1.5), stroke: none, fill: rgb("#F2FA95"))
 
     zwire("l1.out", "l3.in1")
     zwire("l2.out", "l3.in2")

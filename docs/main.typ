@@ -1,13 +1,13 @@
 #import "@preview/manifesto:0.1.1": info, schema, template, warning
 #import "/src/lib.typ" as zap
 #import "/examples/example2.typ": canvas as ex
-#import "/src/dependencies.typ": cetz
+#import "/src/deps.typ": cetz
 
 #set document(title: [Zap – circuit diagrams for Typst], description: [])
 
 #show: it => template(it, toml: toml("/typst.toml"))
 
-#warning[This is the new documentation for the v0.6 version of Zap, which entered its release phase. Please consult the #link("/")[latest] release documentation if needed.]
+#warning[This is the new documentation for the v0.6 version of Zap, which entered its release phase. ]
 
 = Introduction <introduction>
 
@@ -340,6 +340,8 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also directly draw shapes on it.
 
 #schema(code: ```typst
+#import "@preview/cetz:0.4.2": draw
+
 #zap.circuit({
     import zap: *
 
@@ -357,9 +359,9 @@ As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also direc
         import zap: *
         vsource("v1", (1, 0), (1, 3), u: $u_1$)
         resistor("r1", "v1.out", (rel: (3, 0)), i: $i_1$)
-        draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
-        draw.content("rect.north", text(fill: red)[This is a rectangle], anchor: "south")
-        draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
+        cetz.draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
+        cetz.draw.content("rect.north", text(fill: red)[This is a rectangle], anchor: "south")
+        cetz.draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
     })
 ]
 
