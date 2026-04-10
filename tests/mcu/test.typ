@@ -1,5 +1,5 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ"
+#import "/src/lib.typ" as zap
 
 #let pins = (
     (content: "VCC", side: "west"),
@@ -30,13 +30,13 @@
 
 // Test symbol with numbers
 #test({
-    import lib: *
+    import zap: *
     mcu("mcu", (0, 0), pins: 15)
 })
 
 // Test symbol with dictionary
 #test({
-    import lib: *
+    import zap: *
     mcu(
         "mcu",
         (5, 0),
@@ -47,7 +47,7 @@
 
 // Test styling
 #test({
-    import lib: *
+    import zap: *
     mcu(
         "mcu",
         (5, 0),
