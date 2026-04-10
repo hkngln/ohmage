@@ -1225,16 +1225,18 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 == JFET transistors <jfet>
 
-#circ(
+#schema(code:
     ```typst
-    #import "./zap.typ"
-
     #zap.circuit({
         import zap: *
 
         jfet("t1", (0, 0))
     })
     ```,
+    zap.circuit({
+        import zap: *
+        jfet("t1", (0, 0))
+    })
 )
 
 ==== Options

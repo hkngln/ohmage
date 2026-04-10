@@ -1,6 +1,6 @@
-#import "/src/component.typ": component, interface
-#import "/src/dependencies.typ": cetz
-#import "/src/components/wire.typ": wire
+#import "/src/symbol.typ": symbol, interface
+#import "/src/deps.typ": cetz
+#import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, content, floating, hide, line, mark, scale, set-origin, set-style, translate
 
 #let jfet(
@@ -48,8 +48,8 @@
 
     }
 
-    // Component call
-    component("jfet", name, node, draw: draw, ..params)
+    // Constructor call
+    symbol("jfet", name, node, draw: draw, ..params)
 }
 
 #let pjfet(name, node, ..params) = jfet(name, node, channel: "p", ..params)
