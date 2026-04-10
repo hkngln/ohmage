@@ -49,23 +49,25 @@
             close: head == "mushroom",
             {
                 if head == "mushroom" {
-                    line((-style.button-width / 2, style.distance - style.button-height), (rel: (style.button-width, 0)))
-                    hobby((), (rel: (-style.button-width / 2, style.button-height)), (rel: (-style.button-width / 2, -style.button-height)), omega: style.button-omega, name: "top")
+                    line((-style.button-width / 2, style.distance - style.button-height), (rel: (style.button-width, 0)), name: "top")
+                    hobby((), (rel: (-style.button-width / 2, style.button-height)), (rel: (-style.button-width / 2, -style.button-height)), omega: style.button-omega)
+                    anchor("top", (to: "top.50%", rel: (y: style.button-height)))
                 } else if head == "standard" {
                     line(
                         (-style.button-width / 2, style.distance - style.button-height),
                         (rel: (0, style.button-height)),
                         (rel: (style.button-width, 0)),
                         (rel: (0, -style.button-height)),
-                        name: "top",
+                        name: "line",
                     )
+                    anchor("top", "line.50%")
                 }
             },
         )
 
         if illuminated {
-            line("top.50%", (rel: (0, style.lamp-distance), to: "top.50%"), stroke: style.stroke)
-            lamp((rel: (0, style.button-width / 2 + style.lamp-distance), to: "top.50%"), radius: style.button-width / 2, fill: style.fill, stroke: style.stroke)
+            line("top", (rel: (0, style.lamp-distance), to: "top"), stroke: style.stroke)
+            lamp((rel: (0, style.button-width / 2 + style.lamp-distance), to: "top"), radius: style.button-width / 2, fill: style.fill, stroke: style.stroke)
         }
     }
 
