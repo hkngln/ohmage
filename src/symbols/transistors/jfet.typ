@@ -16,7 +16,7 @@
     // Drawing function
     let draw(ctx, position, style) = {
         let (height, width, base-width, base-spacing, radius) = style
-        interface((-height, -width / 2), (0, width / 2))
+        interface((-height / 2, -width / 2), (height / 2, width / 2))
 
         let center = (-height / 2, 0)
 
@@ -33,13 +33,10 @@
         line((-height / 2, -base-width / 2), (rel: (0, base-width)))
         wire("d", (rel: (height / 2, 0)), (rel: (-height, 0)))
         wire("s", (rel: (height / 2, 0)), (rel: (-height, 0)))
-        anchor("gl", (rel: (-height/2 , width /2), to: center))
-        wire((rel: (height / 2, -width )), (rel: (-height, 0)))
+        wire((rel: (0, -width/2 ), to: center), (rel: (-height, 0)))
         anchor("g", (rel: (-height / 2, -width)))
         mark(
-            (
-                -height, -width / 2
-            ),
+            (-height, -width / 2),
             (rel: (height, 0)),
             symbol: if (channel == "n") { ">" } else { "<" },
             fill: black,
