@@ -224,6 +224,20 @@ In the example below, we want to point `r2` to the `out` anchor of `r1`, but a l
     })
 ]
 
+=== Previous coordinate <previous-coordinate>
+
+Finally, you can also reference the latest used coordinate you declared using `()`.
+
+```
+#zap.circuit({
+    import zap: *
+    resistor("r1", (1, 0), (rel: (3, 0)))
+    resistor("r2", (), (rel: (3, 0)))
+})
+```
+
+Note that `(rel: (3, 0))` is in fact a shortcut for `(rel: (3, 0), to: ())`.
+
 = Labels <labels>
 
 You can name your symbols by giving them a label using the `label` parameter.

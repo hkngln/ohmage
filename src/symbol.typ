@@ -5,7 +5,7 @@
 #import "styles.typ": default
 #import "utils.typ": get-label-anchor, opposite-anchor
 #import cetz.styles: merge
-#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, on-layer, scope
+#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, on-layer, scope, move-to
 
 #let typst-angle = angle
 
@@ -138,6 +138,9 @@
             })
         }
     })
+    
+    // Set previous coordinate
+    move-to(params.pos().last())
 }
 
 // TODO: update this to more modern and resilient function (with "wirein" and "wireout" anchors)
