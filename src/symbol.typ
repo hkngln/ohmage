@@ -82,9 +82,12 @@
         // Label
         on-layer(0, {
             if label != none {
-                let default-style = cetz.styles.resolve(ctx.style.zap, root: "label")
-                let label-style = merge(default-style, label-defaults)
-                label-style = merge(label-style, if type(label) == dictionary { label } else { (content: label) })
+                let label-style = cetz.styles.resolve(
+                    ctx.style.zap.at(uid, default: (label: (:))),
+                    base: ctx.style.zap.label,
+                    merge: if type(label) == dictionary { label } else { (content: label) },
+                    root: "label",
+                )
                 let anchor = get-label-anchor(params-angle)
                 let resolved-anchor = if type(label-style.anchor) == str and "south" in label-style.anchor { opposite-anchor(anchor) } else { anchor }
                 cetz.draw.content(

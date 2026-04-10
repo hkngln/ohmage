@@ -2,7 +2,7 @@
 #import "/src/deps.typ": cetz
 #import cetz.draw: anchor, content, line, polygon, rect, scope, set-style, translate
 
-#let opamp(name, node, invert: false, label: none, ..params) = {
+#let opamp(name, node, invert: false, ..params) = {
     assert(params.pos().len() == 0, message: "opamp supports only one node")
 
     // Drawing function
@@ -31,13 +31,11 @@
         line((rel: (style.padding - style.sign-size, 0), to: "plus"), (rel: (2 * style.sign-size, 0)))
         line((rel: (style.padding, -style.sign-size), to: "plus"), (rel: (0, 2 * style.sign-size)))
 
-        if label != none {
-            content((style.width / 2, 0), label, anchor: "east", padding: if style.variant == "ieee" { .45 } else { .15 })
-        }
+        anchor("label", (style.width / 2 - if style.variant == "ieee" { .45 } else { .15 }, 0))
     }
 
     // Constructor call
-    symbol("opamp", name, node, draw: draw, ..params, label: none)
+    symbol("opamp", name, node, draw: draw, ..params)
 }
 
 #let iopamp(name, node, ..params) = opamp(name, node, ..params, invert: true)
