@@ -1,7 +1,7 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
 #import "/src/mini.typ": ac-sign
-#import cetz.draw: anchor, arc-through, circle, rotate
+#import cetz.draw: anchor, arc, circle, rotate
 
 #let circulator(name, node, ..params) = {
     // Drawing function
@@ -12,16 +12,10 @@
         anchor("port1", "circle.west")
         anchor("port2", "circle.east")
         anchor("port3", "circle.north")
-        /*
-         * Waiting on https://github.com/cetz-package/cetz/issues/981 to be fixed
-        arc((0, 0), radius: style.arrow-radius, start: 45deg, delta: 90deg, anchor: "origin", ..style, stroke: red, fill: red)
-         * in the meantime the arc-through is used below
-         */
-
-        rotate(53deg)
-        arc-through((0, -style.arrow-radius), (0, style.arrow-radius), (-style.arrow-radius, 0), mark: (end: ">", fill: black, anchor: "tip", inset: -.04))
+        
+        arc((0, 0), radius: style.arrow-radius, start: -45deg, delta: 280deg, anchor: "origin", stroke: ctx.style.zap.arrow.stroke, mark: (end: ">", fill: black, stroke: 0pt, anchor: "tip", inset: -.04))
     }
 
-    // Component call
+    // Constructor call
     symbol("circulator", name, node, draw: draw, ..params)
 }

@@ -3,6 +3,13 @@
 #import "/src/mini.typ": ac-sign
 #import cetz.draw: anchor, circle, content, line, mark, polygon, rect, set-style
 
+/// Current source symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - dependent (bool): whether this source depends on some value
+/// - current ('dc' | 'ac'): type of current flowing through
+/// -> content
 #let isource(name, node, dependent: false, current: "dc", ..params) = {
     assert(type(dependent) == bool, message: "dependent must be boolean")
     assert(current in ("dc", "ac"), message: "current must be ac or dc")
@@ -38,6 +45,13 @@
 #let disource(name, node, ..params) = isource(name, node, dependent: true, ..params)
 #let acisource(name, node, ..params) = isource(name, node, current: "ac", ..params)
 
+/// Voltage source symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - dependent (bool): whether this source depends on some value
+/// - current ('dc' | 'ac'): type of current flowing through
+/// -> content
 #let vsource(name, node, dependent: false, current: "dc", ..params) = {
     assert(current in ("dc", "ac"), message: "current must be ac or dc")
 

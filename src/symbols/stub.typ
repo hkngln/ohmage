@@ -5,6 +5,11 @@
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, content, line, mark, polygon, rect, set-style
 
+/// Stub symbol to use inside a circuit
+///
+/// - node (coordinate): stub position coordinates
+/// - dir ('north' | 'east' | 'south' | 'west'): direction of the stub
+/// -> content
 #let stub(node, dir: "north", ..params) = {
     assert(params.pos().len() == 0, message: "stub must have exactly one node")
 
@@ -36,7 +41,7 @@
         wire((0, 0), (rel: diff))
     }
 
-    // Component call
+    // Constructor call
     symbol("stub", "l", node, draw: draw, ..args)
 }
 

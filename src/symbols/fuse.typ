@@ -3,6 +3,12 @@
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, floating, line, rect, set-style
 
+/// Fuse symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - asymmetric (bool): displays a filled rectangle inside
+/// -> content
 #let fuse(name, node, asymmetric: false, ..params) = {
     assert(type(asymmetric) == bool, message: "asymmetric must be of type bool")
 

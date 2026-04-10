@@ -30,6 +30,6 @@
         anchor("default", (0, 0))
     }
 
-    // Component call
+    // Constructor call
     symbol("antenna", name, node, draw: draw, ..params)
 }

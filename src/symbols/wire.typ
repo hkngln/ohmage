@@ -35,7 +35,8 @@
             line(..nodes, name: "line")
         } else if shape == "zigzag" {
             if nodes.len() < 2 { return }
-            zigzag(ctx, nodes, axis, ratio, name: "line")
+            let generated = zigzag(ctx, nodes, axis, ratio)
+            cetz.draw.line(..generated, nodes.last(), name: "line")
         }
 
         // Multi-bits wiring by displaying a slash with a number

@@ -7,14 +7,14 @@
     (end: ((pos: 50%, symbol: symbol, fill: black, anchor: "center", ..end.named()), (pos: 0%, symbol: ">", scale: 0)))
 }
 
-/// Default symbol styling dictionary
+/// Mini lamp symbol
 #let lamp(pos, radius: .5, ..params) = {
     circle(pos, radius: radius, ..params)
     line((rel: (radius: radius, angle: 45deg), to: pos), (rel: (radius: -radius, angle: 45deg), to: pos), ..params)
     line((rel: (radius: radius, angle: -45deg), to: pos), (rel: (radius: -radius, angle: -45deg), to: pos), ..params)
 }
 
-/// Default symbol styling dictionary
+/// Mini arrow displayed on top of resistors/...
 #let adjust-arrow(type, ..params) = {
     scope(ctx => {
         let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named(), root: type)

@@ -1442,9 +1442,12 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 ]
 
 = Custom symbols <custom-symbols>
+
 Zap will take care of styles, positioning and anchors for you. All you need to do is draw the symbol. The symbol in the example below is just a rectangle, you can use it as a starting point to draw your own symbols.
 
 #schema(code: ```typst
+#import "@preview/zap:0.6.0": cetz
+
 #let custom(name, ..params) = {
     let const = (w:2, h:1)
 
