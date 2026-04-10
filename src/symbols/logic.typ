@@ -25,9 +25,10 @@
         circle((style.width / 2 + radius, 0), radius: radius, fill: style.fill, stroke: style.stroke, name: "bubble")
         anchor("out", "bubble.east")
     } else if invert == "wedge" {
-        line((style.width / 2, style.invert-height), (rel: (style.invert-width, -style.invert-height)))
-        line((style.width / 2, 0), (rel: (style.invert-width, 0)))
-        anchor("out", (style.width / 2 + style.invert-width, 0))
+        let invert = ctx.style.zap.invert
+        line((style.width / 2, invert.wedge-height), (rel: (invert.wedge-width, -invert.wedge-height)))
+        line((style.width / 2, 0), (rel: (invert.wedge-width, 0)))
+        anchor("out", (style.width / 2 + invert.wedge-width, 0))
     } else {
         anchor("out", (style.width / 2, 0))
     }
@@ -68,7 +69,7 @@
     
     if invert == true {
         let radius = ctx.style.zap.invert.radius
-        circle((w / 2 + radius, 0), radius: radius, fill: style.fill, stroke: style.stroke, name: "bubble")
+        circle((w / 2 + radius, 0), radius: radius, fill: style.fill, stroke: ctx.style.zap.invert.stroke, name: "bubble")
         anchor("out", "bubble.east")
     } else {
         anchor("out", (w / 2, 0))
