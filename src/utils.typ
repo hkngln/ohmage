@@ -1,13 +1,14 @@
 #import "/src/deps.typ": cetz
 #import cetz.draw: anchor
 
-// Gives the anchor for the label depending on the component orientation in degrees
-#let get-label-anchor(angle-deg) = {
-    let angle = angle-deg.deg()
+/// Gives the label anchor depending on the symbol orientation in degrees
+/// 
+/// - angle (angle): symbol rotation angle
+/// -> str
+#let get-label-anchor(angle) = {
+    let angle = angle.deg()
     let normalized-angle = calc.rem(if angle < 0 { angle + 360 } else { angle }, 360)
-
     let tolerance = 15
-
     if calc.abs(normalized-angle) < tolerance {
         return "south"
     } else if calc.abs(normalized-angle - 90) < tolerance {
@@ -29,7 +30,10 @@
     }
 }
 
-// Gives the opposite anchor
+/// Gives the opposite anchor
+/// 
+/// - anchor (str): original anchor
+/// -> str
 #let opposite-anchor(anchor) = {
     if anchor == "north" {
         "south"
@@ -54,6 +58,13 @@
     }
 }
 
+/// Returns an array of points forming a zigzag path from a list of nodes
+/// 
+/// - ctx (context): current CeTZ context
+/// - nodes (array): list of nodes from which to create the path
+/// - axis ('x' | 'y'): which axis to start and end with
+/// - ratio (ratio): position of turn
+/// -> array
 #let zigzag(ctx, nodes, axis, ratio, ..params) = {
     let generated = ()
     for i in range(nodes.len() - 1) {
@@ -70,5 +81,5 @@
         })
         generated = (..generated, p1, p-mid1, p-mid2)
     }
-    cetz.draw.line(..generated, nodes.last(), ..params)
+    return generated
 }

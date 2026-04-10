@@ -8,8 +8,8 @@
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
 /// - variable (bool): displays a diagonal arrow
-/// - preset (bool): displays an orthogonal arrow
-/// - sensor (bool): displays a diagonal arrow with horizontal end
+/// - preset (bool): displays a diagonal arrow with flat end
+/// - sensor (bool): displays a diagonal arrow with flat line
 /// -> content
 #let inductor(name, node, variable: false, preset: false, sensor: false, ..params) = {
     // Drawing function

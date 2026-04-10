@@ -3,6 +3,16 @@
 #import "/src/mini.typ": adjust-arrow, adjustable-arrow
 #import cetz.draw: anchor, line, rect, set-style
 
+/// Resistor symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - variable (bool): displays a diagonal arrow
+/// - heatable (bool): transform to heater device
+/// - adjustable (bool): display an orthogonal arrow
+/// - preset (bool): display a diagonal arrow with flat tip
+/// - sensor (bool): display a diagonal arrow with flat line
+/// -> content
 #let resistor(name, node, variable: false, heatable: false, adjustable: false, preset: false, sensor: false, ..params) = {
     assert(type(variable) == bool, message: "variable must be of type bool")
     assert(type(adjustable) == bool, message: "adjustable must be of type bool")

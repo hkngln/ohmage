@@ -44,7 +44,7 @@
         }
     }
 
-    // Component call
+    // Constructor call
     symbol("capacitor", name, node, draw: draw, ..params)
 }
 

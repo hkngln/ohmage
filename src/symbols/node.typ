@@ -4,11 +4,9 @@
 
 /// Node symbol to use on a canvas
 ///
-/// - name (str | none): Symbol identifier
-/// - position (coordinate): Center of the symbol
-/// - fill (bool): Switch state
-/// - label (bool): Switch state
-/// - dede (bool): Switch state
+/// - name (str): symbole unique identifier
+/// - position (coordinate): symbol position coordinate
+/// - fill (bool): whether to fill the node circle
 /// -> content
 #let node(name, position, fill: true, label: none, ..params) = {
     assert(type(name) == str, message: "node name must be a string")

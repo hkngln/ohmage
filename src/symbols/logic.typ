@@ -2,6 +2,14 @@
 #import "/src/deps.typ": cetz
 #import cetz.draw: anchor, arc-through, circle, content, line, rect, rotate
 
+/// Logic symbol to use inside a circuit
+///
+/// - name (str): symbole unique identifier
+/// - node (coordinate): symbol position coordinates
+/// - text (content): content displayed inside the rectangle
+/// - invert (bool): display an inverted output
+/// - inputs (int | array): number of inputs or list of input dictionaries
+/// -> content
 #let logic(name, node, text: $"&"$, invert: false, inputs: 2, ..params) = {
     assert(inputs >= 2, message: "logic supports minimum two inputs")
     assert(invert in (true, false, "wedge"), message: "invert should be boolean or 'wedge'")

@@ -36,7 +36,6 @@
     position: 50%,
     angle: 0deg,
     debug: none,
-    label-defaults: (:),
     ..params,
 ) = {
     assert(params.pos().len() in (1, 2), message: "only 1 or 2 nodes are accepted")
@@ -51,7 +50,7 @@
         let keep-style = ctx.style
         let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
         let stroke = style.at("stroke", default: (:))
-        style = (..style, stroke: if stroke != none { cetz.util.resolve-stroke(stroke) } else { none })
+        style = (..style, stroke: if stroke != none { cetz.util.resolve-stroke(stroke) } else { 0pt })
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
         let origin = nodes.first()
         let params-angle = angle

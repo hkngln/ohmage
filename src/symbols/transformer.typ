@@ -28,6 +28,6 @@
         circle((style.distance / 2, 0))
     }
 
-    // Component call
+    // Constructor call
     symbol("transformer", name, node, draw: draw, ..params)
 }

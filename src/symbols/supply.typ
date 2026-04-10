@@ -134,7 +134,7 @@
         anchor("default", (0, 0))
     }
 
-    // Component call
+    // Constructor call
     symbol("rground", name, node, draw: draw, ..params)
 }
 
