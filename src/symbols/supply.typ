@@ -114,14 +114,7 @@
     }
 
     // Constructor call
-    symbol(
-        uid,
-        name,
-        node,
-        draw: draw,
-        label-defaults: if invert { (anchor: "south", align: "north") } else { (:) },
-        ..params,
-    )
+    symbol(uid, name, node, draw: draw, ..params)
 }
 
 /// Rectangular ground symbol to use inside a circuit

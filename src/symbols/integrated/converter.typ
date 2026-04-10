@@ -8,7 +8,7 @@
 /// - node (coordinate): symbol position coordinates
 /// - input ('a' | 'd'): analog/digital input
 /// -> content
-#let adc(name, node, input: "a", label: "ADC", ..params) = {
+#let adc(name, node, input: "a", ..params) = {
     assert(input in ("a", "d"), message: "input can only be d or a")
 
     // Drawing function
@@ -39,18 +39,11 @@
 
         anchor("vcc", (0, style.height / 2))
         anchor("gnd", (0, -style.height / 2))
+        anchor("label", (-0.15 * if input == "d" { -1 } else { 1 }, 0))
     }
 
     // Constructor call
-    symbol(
-        "converter",
-        name,
-        node,
-        draw: draw,
-        label: label,
-        label-defaults: (anchor: (-0.15 * if input == "d" { -1 } else { 1 }, 0)),
-        ..params,
-    )
+    symbol("converter", name, node, draw: draw, ..params)
 }
 
-#let dac(name, node, ..params) = adc(name, node, input: "d", label: "DAC", ..params)
+#let dac(name, node, ..params) = adc(name, node, input: "d", ..params)

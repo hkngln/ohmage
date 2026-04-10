@@ -170,6 +170,11 @@
         sign-stroke: .55pt,
         sign-size: .14,
         sign-delta: .45,
+        label: (
+            anchor: "label",
+            align: "east",
+            distance: 0,
+        ),
     ),
     switch: (
         variant: auto,
@@ -236,6 +241,10 @@
         angle: 35deg,
         radius: .4,
         distance: .6,
+        label: (
+            anchor: "south",
+            align: "north",
+        ),
     ),
     inductor: (
         variant: auto,
@@ -343,6 +352,7 @@
         arrow-width: 0.4,
         label: (
             align: "center",
+            anchor: "label",
         ),
     ),
     mcu: (
