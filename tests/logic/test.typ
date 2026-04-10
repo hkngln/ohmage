@@ -5,20 +5,33 @@
 #test({
     import lib: *
 
-    land("g1", (0, 0), inputs: 5)
-    wstub("g1.in1", label: "A")
-    wstub("g1.in2", label: "B")
-    wstub("g1.in3", label: "C")
-    wstub("g1.in4", label: "D")
-    wstub("g1.in5", label: "E")
-    estub("g1.out", label: "AND")
+    land("g1", (0, 0))
+    lnot("g2", (1.5, 0))
+    lnor("g3", (3, 0))
+    lxor("g4", (4.5, 0))
+    lnand("g5", (6, 0))
+    
+    cetz.draw.set-style(zap: (variant: "ieee"))
+    land("g1", (0, -2))
+    lnot("g2", (1.5, -2))
+    lnor("g3", (3, -2))
+    lxor("g4", (4.5, -2))
+    lnand("g5", (6, -2))
 })
 
 // Check multi-input behavior also works for inverted outputs.
 #test({
     import lib: *
 
-    lnor("g2", (0, 0), inputs: 5)
+    lnor("g1", (0, 0), inputs: 5)
+    wstub("g1.in1", label: "A")
+    wstub("g1.in2", label: "B")
+    wstub("g1.in3", label: "C")
+    wstub("g1.in4", label: "D")
+    wstub("g1.in5", label: "E")
+    estub("g1.out", label: "NOR")
+    
+    lnor("g2", (4, 0), inputs: 5, variant: "ieee")
     wstub("g2.in1", label: "A")
     wstub("g2.in2", label: "B")
     wstub("g2.in3", label: "C")
