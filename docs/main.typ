@@ -389,16 +389,16 @@ Sometimes, you'll just want to add a small wire with a label to show an entry po
 
     mcu("m1", (0, 0), pins: 10, label: "ESP32", fill: green.lighten(80%), stroke: none)
     wstub("m1.pin2", label: "PORTB2") // or stub(..., dir: "west")
-    estub("m1.pin6", label: "PORTC2")
-    estub("m1.pin9", label: "PORTD5", length: 0.5)
+    estub("m1.pin6", label: "PORTC2", invert: true)
+    estub("m1.pin9", label: "PORTD5", invert: "wedge", length: 0.5)
 })
 ```)[
     #zap.circuit({
         import zap: *
         mcu("m1", (0, 0), pins: 10, label: "ESP32", fill: green.lighten(80%), stroke: none)
         wstub("m1.pin2", label: "PORTB2")
-        estub("m1.pin6", label: "PORTC2")
-        estub("m1.pin9", label: "PORTD5", length: 0.5)
+        estub("m1.pin6", label: "PORTC2", invert: true)
+        estub("m1.pin9", label: "PORTD5", invert: "wedge", length: 0.5)
     })
 ]
 

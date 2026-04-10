@@ -47,8 +47,9 @@
 
 // Test circular symbol
 #test({
-    import lib: *
-    let p = (
+    import zap: *
+    
+    let pins = (
         (content: "1", side: "west"),
         (content: "2", side: "west"),
         (content: "3", side: "west"),
@@ -67,7 +68,7 @@
         (content: "9", side: "east"),
     )
 
-    mcu("u1", (0, 0), pins: p, label: [*74LS138*], width: 2)
+    mcu("u1", (0, 0), pins: pins, label: [*74LS138*], width: 2)
     wstub("u1.pin1", label: $A$)
     wstub("u1.pin2", label: $B$)
     wstub("u1.pin3", label: $C$)
@@ -89,9 +90,9 @@
 
 // Test wedge symbol (active-low) in all directions
 #test({
-    import lib: *
+    import zap: *
 
-    let p = (
+    let pins = (
         (content: "1", side: "west"),
         (content: "2", side: "west"),
         (content: "3", side: "west"),
@@ -102,7 +103,7 @@
         (content: "8", side: "east"),
     )
 
-    mcu("u1", (0, 0), pins: p, width: 2)
+    mcu("u1", (0, 0), pins: pins, width: 2)
     wstub("u1.pin1", label: $overline(W)_1$, invert: "wedge")
     wstub("u1.pin2", label: $overline(W)_2$, invert: "wedge")
     wstub("u1.pin3", label: $overline(W)_3$, invert: "wedge")
@@ -113,8 +114,6 @@
     estub("u1.pin7", label: $overline(E)_3$, invert: "wedge")
     estub("u1.pin8", label: $overline(E)_4$, invert: "wedge")
 })
-
-
 
 // Test styling
 #test({

@@ -136,14 +136,15 @@
         fill: red,
     ),
     invert: (
-        radius: .1
+        radius: .09,
+        wedge-width: 0.2,
+        wedge-height: 0.15,
+        stroke: .8pt
     ),
     // Components
     stub: (
         scale: auto,
-        length: .8,
-        invert-width: 0.15,
-        invert-height: 0.12,
+        length: .8
     ),
 
     capacitor: (
@@ -421,8 +422,6 @@
         width: 1.1,
         min-height: 1,
         padding: 0.2,
-        invert-width: 0.3,
-        invert-height: 0.2,
         xor-spacing: 0.13, 
         spacing: .4,
     ),

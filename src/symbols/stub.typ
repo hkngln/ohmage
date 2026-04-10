@@ -28,41 +28,37 @@
     let draw(ctx, position, style) = {
 
         let diff = {
-            let thick = cetz.util.resolve-stroke(ctx.style.zap.wire.stroke).thickness
             if dir == "north" {
-                (thick, style.length)
+                ((0, style.length), (0.0001, style.length))
             } else if dir == "south" {
-                (thick, -style.length)
+                ((0, -style.length), (0.0001, -style.length))
             } else if dir == "east" {
-                (style.length, thick)
+                ((style.length, 0), (style.length, 0.0001))
             } else if dir == "west" {
-                (-style.length, thick)
+                ((-style.length, 0), (-style.length, 0.0001))
             }
         }
 
-        interface((0, 0), diff, io: false)
+        interface((0, 0), diff.at(1), io: false)
 
-        wire((0, 0), diff)
+        wire((0, 0), diff.at(0))
 
         if invert == true {
             let r = ctx.style.zap.invert.radius
             let cx = if dir == "east" { r } else if dir == "west" { -r } else { 0 }
             let cy = if dir == "north" { r } else if dir == "south" { -r } else { 0 }
-            circle((cx, cy), radius: r, fill: white, stroke: style.stroke)
+            circle((cx, cy), radius: r, fill: white, stroke: ctx.style.zap.invert.stroke)
         } else if invert == "wedge" {
+            let invert = ctx.style.zap.invert
+            let (a, b) = (-1, -1)
             if dir == "east" {
-                line((0, style.invert-height), (style.invert-width, 0), stroke: 0.5pt)
-                line((0, 0), (style.invert-width, 0), stroke: 0.5pt)
+                (a, b) = (1, 1)
             } else if dir == "west" {
-                line((0, style.invert-height), (-style.invert-width, 0), stroke: 0.5pt)
-                line((0, 0), (-style.invert-width, 0), stroke: 0.5pt)
+                (a, b) = (1, -1)
             } else if dir == "north" {
-                line((-style.invert-height, 0), (0, style.invert-width), stroke: 0.5pt)
-                line((0, 0), (0, style.invert-width), stroke: 0.5pt)
-            } else {
-                line((-style.invert-height, 0), (0, -style.invert-width), stroke: 0.5pt)
-                line((0, 0), (0, -style.invert-width), stroke: 0.5pt)
+                (a, b) = (-1, 1)
             }
+            line((invert.wedge-width * b, 0), (0, invert.wedge-height * a), stroke: ctx.style.zap.invert.stroke)
         }
     }
 
