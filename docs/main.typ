@@ -840,14 +840,24 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 #zap.circuit({
     import zap: *
 
-    vsource("b1", (0, 0), (3, 0))
-    vsource("b2", (4, 0), (7, 0), variant: "ieee")
+    vsource("s1", (0, 0), (3, 0))
+    vsource("s2", (4, 0), (7, 0), variant: "ieee")
+
+    vsource("s3", (0, -2), (3, -2), current: "sin")
+    vsource("s4", (4, -2), (7, -2), current: "tri")
+    vsource("s5", (8, -2), (11, -2), current: "saw")
+    vsource("s6", (12, -2), (15, -2), current: "rect")
 })
 ```)[
     #zap.circuit({
         import zap: *
         vsource("b1", (0, 0), (3, 0))
         vsource("b2", (4, 0), (7, 0), variant: "ieee")
+
+        vsource("b1", (0, -1.7), (3, -1.7), current: "sin")
+        vsource("b1", (4, -1.7), (7, -1.7), current: "tri")
+        vsource("b1", (8, -1.7), (11, -1.7), current: "saw")
+        vsource("b1", (12, -1.7), (15, -1.7), current: "rect")
     })
 ]
 
@@ -1178,7 +1188,7 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 ```)[
     #zap.circuit({
         import zap: *
-        mosfet("t1", (0, 0))
+        nmosd("t1", (0, 0), bulk: none)
     })
 ]
 

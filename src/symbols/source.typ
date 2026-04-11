@@ -8,11 +8,9 @@
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
 /// - dependent (bool): whether this source depends on some value
-/// - current ('dc' | 'ac'): type of current flowing through
 /// -> content
-#let isource(name, node, dependent: false, current: "dc", ..params) = {
+#let isource(name, node, dependent: false, ..params) = {
     assert(type(dependent) == bool, message: "dependent must be boolean")
-    assert(current in ("dc", "ac"), message: "current must be ac or dc")
 
     // Drawing function
     let draw(ctx, position, style) = {
@@ -50,10 +48,10 @@
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
 /// - dependent (bool): whether this source depends on some value
-/// - current ('dc' | 'ac'): type of current flowing through
+/// - current ('dc' | 'ac' | 'tri' | 'rect' | 'saw' | 'sin'): type of current flowing through
 /// -> content
 #let vsource(name, node, dependent: false, current: "dc", ..params) = {
-    assert(current in ("dc", "ac"), message: "current must be ac or dc")
+    assert(current in ("dc", "ac", "tri", "rect", "saw", "sin"), message: "current must be 'dc', 'ac', 'tri', 'rect', 'saw' or 'sin'")
 
     // Drawing function
     let draw(ctx, position, style) = {
@@ -67,22 +65,16 @@
             circle((0, 0), fill: style.fill, radius: style.radius)
         }
         if style.variant == "iec" {
-            if current == "ac" {
-                content((0, 0), [#cetz.canvas({ ac-sign(size: 2) })])
+            if current != "dc" {
+                ac-sign(waveform: current)
             } else {
                 line((-style.radius * factor, 0), (rel: (2 * style.radius * factor, 0)))
             }
         } else {
-            line((rel: (-style.radius + style.padding, -style.sign-size)), (rel: (0, 2 * style.sign-size)), stroke: style.sign-stroke)
-            line(
-                (
-                    style.radius - style.padding - style.sign-delta,
-                    -style.sign-size,
-                ),
-                (rel: (0, 2 * style.sign-size)),
-                stroke: style.sign-stroke,
-            )
-            line((rel: (style.sign-size, -style.sign-size)), (rel: (-2 * style.sign-size, 0)), stroke: style.sign-stroke)
+            set-style(stroke: ctx.style.zap.sign.stroke)
+            line((rel: (-style.radius + style.padding, -style.sign.size)), (rel: (0, 2 * style.sign.size)))
+            line((style.radius - style.padding - style.sign.delta, -style.sign.size), (rel: (0, 2 * style.sign.size)))
+            line((rel: (style.sign.size, -style.sign.size)), (rel: (-2 * style.sign.size, 0)))
         }
     }
 

@@ -141,6 +141,11 @@
         wedge-height: 0.15,
         stroke: .8pt
     ),
+    sign: (
+        stroke: .65pt,
+        width: 20pt,
+        height: 8pt
+    ),
     // Components
     stub: (
         scale: auto,
@@ -278,9 +283,11 @@
         fill: auto,
         radius: .53,
         padding: .25,
-        sign-stroke: .55pt,
-        sign-size: .14,
-        sign-delta: .07,
+        sign: (
+            stroke: auto,
+            size: .14,
+            delta: .07
+        )
     ),
     isource: (
         variant: auto,
