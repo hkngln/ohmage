@@ -139,14 +139,18 @@
         radius: .09,
         wedge-width: 0.2,
         wedge-height: 0.15,
-        stroke: .8pt
+        stroke: .8pt,
+    ),
+    sign: (
+        stroke: .65pt,
+        width: 20pt,
+        height: 8pt,
     ),
     // Components
     stub: (
         scale: auto,
-        length: .8
+        length: .8,
     ),
-
     capacitor: (
         variant: auto,
         scale: auto,
@@ -278,9 +282,11 @@
         fill: auto,
         radius: .53,
         padding: .25,
-        sign-stroke: .55pt,
-        sign-size: .14,
-        sign-delta: .07,
+        sign: (
+            stroke: auto,
+            size: .14,
+            delta: .07,
+        ),
     ),
     isource: (
         variant: auto,
@@ -422,7 +428,7 @@
         width: 1.1,
         min-height: 1,
         padding: 0.2,
-        xor-spacing: 0.13, 
+        xor-spacing: 0.13,
         spacing: .4,
     ),
     flipflop: (

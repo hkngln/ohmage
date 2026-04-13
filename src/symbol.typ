@@ -5,7 +5,7 @@
 #import "styles.typ": default
 #import "utils.typ": get-label-anchor, opposite-anchor
 #import cetz.styles: merge
-#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, on-layer, scope, move-to
+#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, move-to, on-layer, scope
 
 #let typst-angle = angle
 
@@ -62,6 +62,7 @@
         }
         cetz.draw.set-origin(origin)
         cetz.draw.rotate(params-angle)
+        ctx.insert("rotation", params-angle)
 
         // Symbol
         on-layer(1, {
@@ -138,7 +139,7 @@
             })
         }
     })
-    
+
     // Set previous coordinate
     move-to(params.pos().last())
 }
