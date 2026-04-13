@@ -291,22 +291,23 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 
 == Current <current>
 
-#schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#schema(
+    code: ```typst
+    #zap.circuit({
+        import zap: *
 
-    // simple current
-    isource("v1", (1, 0), (4, 0), i: $i_1$)
+        // simple current
+        isource("v1", (1, 0), (4, 0), i: $i_1$)
 
-    // custom current (only "content" key is required)
-    isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
-})
-```,
+        // custom current (only "content" key is required)
+        isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
+    })
+    ```,
     zap.circuit({
         import zap: *
         isource("v1", (1, 0), (4, 0), i: $i_1$)
         isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
-    })
+    }),
 )
 
 == Voltage <voltage>
@@ -840,13 +841,13 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 #zap.circuit({
     import zap: *
 
-    vsource("s1", (0, 0), (3, 0))
-    vsource("s2", (4, 0), (7, 0), variant: "ieee")
+    vsource("s1", (0, 0), (2, 0))
+    vsource("s2", (3, 0), (5, 0), variant: "ieee")
 
-    vsource("s3", (0, -2), (3, -2), current: "sin")
-    vsource("s4", (4, -2), (7, -2), current: "tri")
-    vsource("s5", (8, -2), (11, -2), current: "saw")
-    vsource("s6", (12, -2), (15, -2), current: "rect")
+    vsource("s3", (0, -2), (2, -2), current: "sin")
+    vsource("s4", (3, -2), (5, -2), current: "tri")
+    vsource("s5", (6, -2), (8, -2), current: "saw")
+    vsource("s6", (9, -2), (11, -2), current: "rect")
 })
 ```)[
     #zap.circuit({
@@ -1250,8 +1251,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 == JFET transistors <jfet>
 
-#schema(code:
-    ```typst
+#schema(
+    code: ```typst
     #zap.circuit({
         import zap: *
 
@@ -1261,7 +1262,7 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     zap.circuit({
         import zap: *
         jfet("t1", (0, 0))
-    })
+    }),
 )
 
 ==== Options

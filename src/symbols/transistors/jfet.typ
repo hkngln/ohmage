@@ -1,4 +1,4 @@
-#import "/src/symbol.typ": symbol, interface
+#import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
 #import "/src/symbols/wire.typ": wire
 #import cetz.draw: anchor, circle, content, floating, hide, line, mark, scale, set-origin, set-style, translate
@@ -12,7 +12,7 @@
 ) = {
     assert(type(envelope) == bool, message: "envelope must be of type bool")
     assert(channel in ("p", "n"), message: "channel must be `p` or `n`")
-    
+
     // Drawing function
     let draw(ctx, position, style) = {
         let (height, width, base-width, base-spacing, radius) = style
@@ -33,8 +33,8 @@
         line((-height / 2, -base-width / 2), (rel: (0, base-width)))
         wire("d", (rel: (0, 0)), (rel: (-height, 0)))
         wire("s", (rel: (0, 0)), (rel: (-height, 0)))
-        wire((rel: (0, -width/2 ), to: center), (rel: (-height, 0)))
-        anchor("g", (rel: (-height, -width/2 ), to: center))
+        wire((rel: (0, -width / 2), to: center), (rel: (-height, 0)))
+        anchor("g", (rel: (-height, -width / 2), to: center))
         mark(
             (-height, -width / 2),
             (rel: (height, 0)),
@@ -42,7 +42,6 @@
             fill: black,
             anchor: "center",
         )
-
     }
 
     // Constructor call
