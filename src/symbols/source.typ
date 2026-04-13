@@ -66,7 +66,10 @@
         }
         if style.variant == "iec" {
             if current != "dc" {
-                ac-sign(ctx, waveform: current)
+                cetz.draw.scope({
+                    cetz.draw.rotate(-ctx.rotation)
+                    ac-sign(ctx, waveform: current)
+                })
             } else {
                 line((-style.radius * factor, 0), (rel: (2 * style.radius * factor, 0)))
             }
