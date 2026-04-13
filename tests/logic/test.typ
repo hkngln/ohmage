@@ -10,7 +10,7 @@
     lnor("g3", (3, 0))
     lxor("g4", (4.5, 0))
     lnand("g5", (6, 0))
-    
+
     cetz.draw.set-style(zap: (variant: "ieee"))
     land("g1", (0, -2))
     lnot("g2", (1.5, -2))
@@ -30,7 +30,7 @@
     wstub("g1.in4", label: "D")
     wstub("g1.in5", label: "E")
     estub("g1.out", label: "NOR")
-    
+
     lnor("g2", (4, 0), inputs: 5, variant: "ieee")
     wstub("g2.in1", label: "A")
     wstub("g2.in2", label: "B")

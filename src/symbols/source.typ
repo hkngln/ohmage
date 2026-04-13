@@ -66,7 +66,7 @@
         }
         if style.variant == "iec" {
             if current != "dc" {
-                ac-sign(waveform: current)
+                ac-sign(ctx, waveform: current)
             } else {
                 line((-style.radius * factor, 0), (rel: (2 * style.radius * factor, 0)))
             }

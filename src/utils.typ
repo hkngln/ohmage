@@ -2,7 +2,7 @@
 #import cetz.draw: anchor
 
 /// Gives the label anchor depending on the symbol orientation in degrees
-/// 
+///
 /// - angle (angle): symbol rotation angle
 /// -> str
 #let get-label-anchor(angle) = {
@@ -31,7 +31,7 @@
 }
 
 /// Gives the opposite anchor
-/// 
+///
 /// - anchor (str): original anchor
 /// -> str
 #let opposite-anchor(anchor) = {
@@ -59,7 +59,7 @@
 }
 
 /// Returns an array of points forming a zigzag path from a list of nodes
-/// 
+///
 /// - ctx (context): current CeTZ context
 /// - nodes (array): list of nodes from which to create the path
 /// - axis ('x' | 'y'): which axis to start and end with
