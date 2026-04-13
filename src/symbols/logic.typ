@@ -1,6 +1,6 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
-#import cetz.draw: anchor, arc-through, circle, content, line, rect, rotate, set-style, merge-path, bezier
+#import cetz.draw: anchor, arc-through, bezier, circle, content, line, merge-path, rect, rotate, set-style
 
 /// IEC (international) variant drawing function
 #let logic-iec(ctx, position, style, text, invert, inputs, ..params) = {
@@ -35,7 +35,7 @@
 }
 
 /// IEEE/ANSI variant drawing function
-#let logic-ieee(ctx, position, style, text, invert, inputs, ..params) = {    
+#let logic-ieee(ctx, position, style, text, invert, inputs, ..params) = {
     let is-or = text in ($>=1$, $=1$)
     let is-xor = text in ($=1$,)
     let is-triangle = text in ($1$,)
@@ -66,7 +66,7 @@
     if is-xor {
         bezier((-w / 2 - style.xor-spacing, h), (-w / 2 - style.xor-spacing, -h), (-w / 4 - style.xor-spacing, h / 2), (-w / 4 - style.xor-spacing, -h / 2))
     }
-    
+
     if invert == true {
         let radius = ctx.style.zap.invert.radius
         circle((w / 2 + radius, 0), radius: radius, fill: style.fill, stroke: ctx.style.zap.invert.stroke, name: "bubble")

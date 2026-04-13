@@ -48,7 +48,7 @@
 // Test circular symbol
 #test({
     import zap: *
-    
+
     let pins = (
         (content: "1", side: "west"),
         (content: "2", side: "west"),

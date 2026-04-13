@@ -26,7 +26,6 @@
 
     // Drawing function
     let draw(ctx, position, style) = {
-
         let diff = {
             if dir == "north" {
                 ((0, style.length), (0.0001, style.length))

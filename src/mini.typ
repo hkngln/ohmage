@@ -110,29 +110,62 @@
 
 /// Default symbol styling dictionary
 #let dc-sign() = {
-    let width = 10pt
-    let spacing = 1.5pt
-    let vspace = 3pt
-    let symbol-stroke = 0.55pt
-    let tick-width = (width - 2 * spacing) / 3
+    cetz.draw.get-ctx(ctx => {
+        let width = 10pt
+        let spacing = 1.5pt
+        let vspace = 3pt
+        let symbol-stroke = 0.55pt
+        let tick-width = (width - 2 * spacing) / 3
 
-    set-style(stroke: symbol-stroke)
+        set-style(stroke: ctx.style.zap.sign.stroke)
 
-    line((-width / 2, 0), (width / 2, 0))
-    line((-width / 2, -vspace), (-width / 2 + tick-width, -vspace))
-    line((-tick-width / 2, -vspace), (tick-width / 2, -vspace))
-    line((width / 2, -vspace), (width / 2 - tick-width, -vspace))
+        line((-width / 2, 0), (width / 2, 0))
+        line((-width / 2, -vspace), (-width / 2 + tick-width, -vspace))
+        line((-tick-width / 2, -vspace), (tick-width / 2, -vspace))
+        line((width / 2, -vspace), (width / 2 - tick-width, -vspace))
+    })
 }
 
-/// Default symbol styling dictionary
-#let ac-sign(size: 1) = {
-    let width = 10pt * size
-    let height = 4pt * size
-    let symbol-stroke = 0.55pt
+/// AC sign with different waveforms
+#let ac-sign(ctx, waveform: "ac") = {
+    let width = ctx.style.zap.sign.width
+    let height = ctx.style.zap.sign.height
 
-    set-style(stroke: symbol-stroke)
+    set-style(stroke: ctx.style.zap.sign.stroke)
 
-    hobby((-width / 2, 0), (-width / 4, height / 2), (width / 4, -height / 2), (width / 2, 0))
+    if waveform == "rect" {
+        height *= 1.3
+        width *= 0.8
+        line(
+            (-width / 2, 0),
+            (rel: (0, height / 2)),
+            (rel: (width / 2, 0)),
+            (rel: (0, -height)),
+            (rel: (width / 2, 0)),
+            (rel: (0, height / 2)),
+        )
+    } else if waveform == "tri" {
+        line(
+            (-width / 2, -height / 2),
+            (rel: (width / 3, height)),
+            (rel: (width / 3, -height)),
+            (rel: (width / 3, height)),
+        )
+    } else if waveform == "saw" {
+        line(
+            (-width / 2, -height / 2),
+            (rel: (width / 2, height)),
+            (rel: (0, -height)),
+            (rel: (width / 2, height)),
+        )
+    } else {
+        hobby(
+            (-width / 2, 0),
+            (-width / 4, height / 2),
+            (width / 4, -height / 2),
+            (width / 2, 0),
+        )
+    }
 }
 
 /// Default symbol styling dictionary
