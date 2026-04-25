@@ -297,6 +297,15 @@
         padding: .25,
         arrow-scale: 1,
     ),
+    battery: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        fill: auto,
+        plus-width: 1,
+        minus-width: .5,
+        distance: .18,
+    ),
     acmotor: (
         variant: auto,
         scale: auto,
