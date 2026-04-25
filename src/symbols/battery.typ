@@ -8,7 +8,9 @@
 /// - node (coordinate): symbol position coordinates
 /// - cells (int): number of battery cells
 /// -> content
-#let battery(name, node, cells: 1, ..params) = {
+#let battery(name, node, cells: 1, show-polarity: false, ..params) = {
+    assert(cells >= 1, message: "cells must be at least 1")
+
     // Drawing function
     let draw(ctx, position, style) = {
         let width = style.distance * (cells * 2 - 1)
@@ -18,6 +20,12 @@
         for i in range(cells * 2, step: 2) {
             line((-width / 2 + style.distance * i, -style.plus-width / 2), (rel: (0, style.plus-width)))
             line((-width / 2 + style.distance * (i + 1), -style.minus-width / 2), (rel: (0, style.minus-width)))
+        }
+        if show-polarity {
+            set-style(stroke: ctx.style.zap.sign.stroke)
+            line((-width / 2 - style.padding.at(0) - style.sign.size, style.plus-width / 2 + style.padding.at(1)), (rel: (0, 2 * style.sign.size)))
+            line((rel: (style.sign.size, -style.sign.size)), (rel: (-2 * style.sign.size, 0)))
+            line((width / 2 + style.padding.at(0), style.plus-width / 2 + style.padding.at(1) + style.sign.size), (rel: (2 * style.sign.size, 0)))
         }
     }
 
