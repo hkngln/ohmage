@@ -305,6 +305,12 @@
         plus-width: 1,
         minus-width: .5,
         distance: .18,
+        padding: (.3, .1),
+        sign: (
+            stroke: auto,
+            size: .14,
+            delta: .07,
+        ),
     ),
     acmotor: (
         variant: auto,
