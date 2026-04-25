@@ -302,10 +302,19 @@
         scale: auto,
         stroke: auto,
         fill: auto,
-        plus-width: 1,
-        minus-width: .5,
         distance: .18,
-        padding: (.3, .1),
+        plus: (
+            stroke: auto,
+            width: 1,
+        ),
+        minus: (
+            stroke: auto,
+            width: .5,
+        ),
+        polarity: (
+            padding: (.3, .1),
+            side: 1,
+        ),
         sign: (
             stroke: auto,
             size: .14,
