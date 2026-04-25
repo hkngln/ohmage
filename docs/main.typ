@@ -935,13 +935,13 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     import zap: *
 
     battery("b1", (0, 0), (3, 0))
-    battery("b2", (4, 0), (7, 0), multicell: true)
+    battery("b2", (4, 0), (7, 0), cells: "multi")
 })
 ```)[
     #zap.circuit({
         import zap: *
         battery("b1", (0, 0), (3, 0))
-        battery("b2", (4, 0), (7, 0), multicell: true)
+        battery("b2", (4, 0), (7, 0), cells: "multi")
     })
 ]
 
@@ -960,8 +960,17 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
             battery("b1", (0, 0), (3, 0), show-polarity: true)
         }),
     ),
-    `multicell`,
-    `false`,
+    `cells`,
+    `2`,
+    none,
+    html.frame(
+        zap.circuit({
+            import zap: *
+            battery("b1", (0, 0), (3, 0))
+        }),
+    ),
+    `cells: "multi"`,
+    none,
     `multicell`,
     html.frame(
         zap.circuit({
