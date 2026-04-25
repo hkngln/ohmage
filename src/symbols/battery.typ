@@ -6,7 +6,7 @@
 ///
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
-/// - cells (int): number of battery cells
+/// - cells (int | 'multi'): number of battery cells
 /// - show-polarity (bool): displays polarity
 /// -> content
 #let battery(name, node, cells: 2, show-polarity: false, ..params) = {
