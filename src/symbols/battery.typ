@@ -1,6 +1,6 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
-#import cetz.draw: set-style, line
+#import cetz.draw: set-style, line, rect, on-layer
 
 /// Battery symbol to use inside a circuit
 ///
@@ -16,7 +16,6 @@
         let width
         if multicell {
             width = style.distance * 2 + style.multi.distance
-            interface((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), io: position.len() < 2)
 
             line((-width / 2, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.plus.stroke)
             line((-width / 2 + style.distance, -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.minus.stroke)
@@ -29,13 +28,17 @@
             line((width / 2, -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.minus.stroke)
         } else {
             width = style.distance * (cells * 2 - 1)
-            interface((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), io: position.len() < 2)
 
             for i in range(cells * 2, step: 2) {
                 line((-width / 2 + style.distance * i, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.plus.stroke)
                 line((-width / 2 + style.distance * (i + 1), -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.minus.stroke)
             }
         }
+        interface((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), io: position.len() < 2)
+        on-layer(-1, {
+            rect((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), fill: style.fill, stroke: none)
+        })
+
         if show-polarity {
             set-style(stroke: ctx.style.zap.sign.stroke)
             line((-width / 2 - style.polarity.padding.at(0) - style.sign.size, (style.plus.width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (rel: (0, 2 * style.sign.size)))

@@ -3,6 +3,7 @@
     variant: "iec",
     scale: (x: 1.0, y: 1.0),
     stroke: .8pt,
+    fill: none,
     background: white,
     foreground: black,
     label: (
