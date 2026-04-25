@@ -320,6 +320,10 @@
             size: .14,
             delta: .07,
         ),
+        multi: (
+            distance: 0.7,
+            number: 5,
+        ),
     ),
     acmotor: (
         variant: auto,
