@@ -29,7 +29,7 @@
 #import "symbols/logic.typ": land, lnand, lnor, lnot, lor, lxnor, lxor
 #import "symbols/resistor.typ": heater, potentiometer, resistor, rheostat
 #import "symbols/source.typ": acvsource, disource, dvsource, isource, vsource
-#import "symbols/battery.typ": battery, cell
+#import "symbols/battery.typ": battery, cell, multicell
 #import "symbols/motor.typ": acmotor, dcmotor
 #import "symbols/transistors/bjt.typ": bjt, npn, pnp
 #import "symbols/transistors/mosfet.typ": mosfet, nmos, nmosd, pmos, pmosd
