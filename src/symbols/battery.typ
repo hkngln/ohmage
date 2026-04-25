@@ -7,14 +7,15 @@
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
 /// - cells (int): number of battery cells
+/// - show-polarity (bool): displays polarity
 /// -> content
-#let battery(name, node, cells: 2, show-polarity: false, multicell: false, ..params) = {
-    assert(cells >= 1, message: "cells must be at least 1")
+#let battery(name, node, cells: 2, show-polarity: false, ..params) = {
+    assert(type(cells) == str and cells == "multi" or type(cells) == int and cells >= 1, message: "cells must be 'multi' or at least 1 number")
 
     // Drawing function
     let draw(ctx, position, style) = {
         let width
-        if multicell {
+        if cells == "multi" {
             width = style.distance * 2 + style.multi.distance
 
             line((-width / 2, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.plus.stroke)
@@ -52,4 +53,4 @@
 }
 
 #let cell(name, node, ..params) = battery(name, node, ..params, cells: 1)
-#let multicell(name, node, ..params) = battery(name, node, ..params, multicell: true)
+#let multicell(name, node, ..params) = battery(name, node, ..params, cells: "multi")
