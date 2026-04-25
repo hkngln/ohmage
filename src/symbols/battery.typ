@@ -36,9 +36,11 @@
             }
         }
         interface((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), io: position.len() < 2)
-        on-layer(-1, {
-            rect((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), fill: style.fill, stroke: none)
-        })
+        if style.fill != none {
+            on-layer(-1, {
+                rect((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), fill: style.fill, stroke: none)
+            })
+        }
 
         if show-polarity {
             set-style(stroke: ctx.style.zap.sign.stroke)
