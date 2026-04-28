@@ -19,12 +19,12 @@
 // Test polarity
 #test({
     import zap: *
-    battery("b1", (0, 0), (2, 0), show-polarity: true)
-    multicell("b1", (0, -1.5), (2, -1.5), show-polarity: true)
+    battery("b1", (0, 0), (2, 0), polarity: true)
+    multicell("b1", (0, -1.5), (2, -1.5), polarity: true)
 })
 
 // Test styling
 #test({
     import zap: *
-    battery("b1", (0, 0), (2, 0), fill: red.lighten(50%), stroke: red, distance: 0.2, plus: (width: 1.5), minus: (stroke: 1.5pt))
+    battery("b1", (0, 0), (2, 0), stroke: red, distance: 0.2, plus: (width: 1.5), minus: (stroke: 1.5pt))
 })
