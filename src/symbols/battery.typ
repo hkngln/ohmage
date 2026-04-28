@@ -39,9 +39,9 @@
 
         if polarity {
             set-style(stroke: ctx.style.zap.sign.stroke)
-            line((-width / 2 - style.polarity.padding.at(0) - style.sign.size, (style.plus.width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (rel: (0, 2 * style.sign.size)))
-            line((rel: (style.sign.size, -style.sign.size)), (rel: (-2 * style.sign.size, 0)))
-            line((width / 2 + style.polarity.padding.at(0), (style.plus.width / 2 + style.polarity.padding.at(1) + style.sign.size) * style.polarity.side), (rel: (2 * style.sign.size, 0)))
+            line((-width / 2 - style.polarity.padding.at(0) - ctx.style.zap.sign.size, (style.plus.width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (rel: (0, 2 * ctx.style.zap.sign.size)))
+            line((rel: (ctx.style.zap.sign.size, -ctx.style.zap.sign.size)), (rel: (-2 * ctx.style.zap.sign.size, 0)))
+            line((width / 2 + style.polarity.padding.at(0), (style.plus.width / 2 + style.polarity.padding.at(1) + ctx.style.zap.sign.size) * style.polarity.side), (rel: (2 * ctx.style.zap.sign.size, 0)))
         }
     }
 
