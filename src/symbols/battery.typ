@@ -9,7 +9,7 @@
 /// - cells (int | 'multi'): number of battery cells
 /// - show-polarity (bool): displays polarity
 /// -> content
-#let battery(name, node, cells: 2, show-polarity: false, ..params) = {
+#let battery(name, node, cells: 2, polarity: false, ..params) = {
     assert(type(cells) == str and cells == "multi" or type(cells) == int and cells >= 1, message: "cells must be 'multi' or at least 1 number")
 
     // Drawing function
@@ -42,7 +42,7 @@
             })
         }
 
-        if show-polarity {
+        if polarity {
             set-style(stroke: ctx.style.zap.sign.stroke)
             line((-width / 2 - style.polarity.padding.at(0) - style.sign.size, (style.plus.width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (rel: (0, 2 * style.sign.size)))
             line((rel: (style.sign.size, -style.sign.size)), (rel: (-2 * style.sign.size, 0)))
