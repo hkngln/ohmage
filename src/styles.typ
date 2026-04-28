@@ -302,7 +302,6 @@
         variant: auto,
         scale: auto,
         stroke: auto,
-        fill: auto,
         distance: .18,
         plus: (
             stroke: auto,
