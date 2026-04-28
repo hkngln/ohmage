@@ -146,6 +146,7 @@
         stroke: .65pt,
         width: 20pt,
         height: 8pt,
+        size: .14,
     ),
     // Components
     stub: (
@@ -314,11 +315,6 @@
         polarity: (
             padding: (.3, .1),
             side: 1,
-        ),
-        sign: (
-            stroke: auto,
-            size: .14,
-            delta: .07,
         ),
         multi: (
             distance: 0.7,
