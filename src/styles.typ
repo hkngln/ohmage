@@ -313,7 +313,7 @@
             width: .5,
         ),
         polarity: (
-            padding: (.3, .1),
+            padding: (.15, .1),
             side: 1,
         ),
         multi: (
