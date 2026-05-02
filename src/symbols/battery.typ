@@ -18,30 +18,30 @@
         if cells == "multi" {
             width = style.distance * 2 + style.multi.distance
 
-            line((-width / 2, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.plus.stroke)
-            line((-width / 2 + style.distance, -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.minus.stroke)
+            line((-width / 2, -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.plus.stroke)
+            line((-width / 2 + style.distance, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.minus.stroke)
 
             let step = style.multi.distance / style.multi.number / cetz.util.resolve-number(ctx, 1pt) * 1pt
             set-style(stroke: style.stroke)
             line((-width / 2 + style.distance, 0), (rel: (style.multi.distance, 0)), stroke: (dash: (step, step)))
 
-            line((width / 2 - style.distance, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.plus.stroke)
-            line((width / 2, -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.minus.stroke)
+            line((width / 2 - style.distance, -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.plus.stroke)
+            line((width / 2, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.minus.stroke)
         } else {
             width = style.distance * (cells * 2 - 1)
 
             for i in range(cells * 2, step: 2) {
-                line((-width / 2 + style.distance * i, -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.plus.stroke)
-                line((-width / 2 + style.distance * (i + 1), -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.minus.stroke)
+                line((-width / 2 + style.distance * i, -style.minus.width / 2), (rel: (0, style.minus.width)), stroke: style.plus.stroke)
+                line((-width / 2 + style.distance * (i + 1), -style.plus.width / 2), (rel: (0, style.plus.width)), stroke: style.minus.stroke)
             }
         }
         interface((-width / 2, -style.plus.width / 2), (width / 2, style.plus.width / 2), io: position.len() < 2)
 
         if polarity {
             set-style(stroke: ctx.style.zap.sign.stroke)
-            line((-width / 2 - style.polarity.padding.at(0) - ctx.style.zap.sign.size, (style.plus.width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (rel: (0, 2 * ctx.style.zap.sign.size)))
+            line((-width / 2 - style.polarity.padding.at(0), (style.plus.width / 2 + style.polarity.padding.at(1) + ctx.style.zap.sign.size) * style.polarity.side), (rel: (-2 * ctx.style.zap.sign.size, 0)))
+            line((width / 2 + style.polarity.padding.at(0) + ctx.style.zap.sign.size, (style.plus.width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (rel: (0, 2 * ctx.style.zap.sign.size)))
             line((rel: (ctx.style.zap.sign.size, -ctx.style.zap.sign.size)), (rel: (-2 * ctx.style.zap.sign.size, 0)))
-            line((width / 2 + style.polarity.padding.at(0), (style.plus.width / 2 + style.polarity.padding.at(1) + ctx.style.zap.sign.size) * style.polarity.side), (rel: (2 * ctx.style.zap.sign.size, 0)))
         }
     }
 
