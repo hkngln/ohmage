@@ -22,7 +22,6 @@
     style.position = resolve-directions(style.anchor)
     style.side = if style.position.y == "north" { 1 } else { -1 }
     style.label-distance = style.at("label-distance", default: (0.1 + style.size.last()) * style.side)
-    style.style = style.at("style", default: "straight")
 
     return style
 }
