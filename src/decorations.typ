@@ -16,6 +16,7 @@
 
 #let resolve-decoration(ctx, deco, decor-type) = {
     if type(deco) == dictionary and deco.at("content", default: none) == none { panic("decoration dictionary needs at least the 'content' key") }
+
     let style = cetz.styles.resolve(ctx.style.zap.decoration, merge: if type(deco) == dictionary { deco } else { (content: deco) }, root: decor-type)
     style.size = cetz.util.measure(ctx, style.content)
     style.position = resolve-directions(style.anchor)
@@ -88,34 +89,32 @@
         let (a-start, a-end) = if style.position.x == "west" { (a-end, a-start) } else { (a-start, a-end) }
         content((rel: (0, style.label-distance), to: a-center), style.content)
         if (style.style == "curved") {
-          hobby(
-              a-start,
-              a-center,
-              a-end,
-              mark: (
-                  (if style.invert { "start" } else { "end" }): style.symbol,
-                  stroke: 0pt,
-                  fill: cetz.util.resolve-stroke(style.stroke).paint,
-                  scale: style.scale,
-              ),
-              stroke: style.stroke,
-          )
-        }
-        else if (style.style == "straight") {
-          line(
-              a-start,
-              a-end,
-              mark: (
-                  (if style.invert { "start" } else { "end" }): style.symbol,
-                  stroke: 0pt,
-                  fill: cetz.util.resolve-stroke(style.stroke).paint,
-                  scale: style.scale,
-              ),
-              stroke: style.stroke,
-          )
-        }
-        else {
-          panic("Only 'curved' and 'straight' styles are supported for voltage arrows")
+            hobby(
+                a-start,
+                a-center,
+                a-end,
+                mark: (
+                    (if style.invert { "start" } else { "end" }): style.symbol,
+                    stroke: 0pt,
+                    fill: cetz.util.resolve-stroke(style.stroke).paint,
+                    scale: style.scale,
+                ),
+                stroke: style.stroke,
+            )
+        } else if (style.style == "straight") {
+            line(
+                a-start,
+                a-end,
+                mark: (
+                    (if style.invert { "start" } else { "end" }): style.symbol,
+                    stroke: 0pt,
+                    fill: cetz.util.resolve-stroke(style.stroke).paint,
+                    scale: style.scale,
+                ),
+                stroke: style.stroke,
+            )
+        } else {
+            panic("Only 'curved' and 'straight' styles are supported for voltage arrows")
         }
     })
 }
