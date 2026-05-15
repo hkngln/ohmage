@@ -297,6 +297,15 @@
         padding: .25,
         arrow-scale: 1,
     ),
+    gyrator: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        fill: auto,
+        width: 1.59,
+        height: 3.18,
+        padding: 1.00,
+    ),
     acmotor: (
         variant: auto,
         scale: auto,
