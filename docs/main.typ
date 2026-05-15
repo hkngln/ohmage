@@ -1131,6 +1131,22 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     })
 ]
 
+== Gyrator <gyrator>
+
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
+
+    gyrator("g1", (0, 0))
+})
+```)[
+    #zap.circuit({
+        import zap: *
+
+        gyrator("g1", (0, 0))
+    })
+]
+
 == BJT transistors <bjt>
 
 #schema(code: ```typst
