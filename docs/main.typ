@@ -1,4 +1,4 @@
-#import "@preview/manifesto:0.1.1": info, schema, template, warning
+#import "@preview/manifesto:0.2.0": info, schema, template, warning
 #import "/src/lib.typ" as zap
 #import "/examples/example2.typ": canvas as ex
 #import "/src/deps.typ": cetz
