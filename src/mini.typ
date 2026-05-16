@@ -120,7 +120,7 @@
                 stroke: 0pt,
                 (if reversed { "start" } else { "end" }): style.symbol,
                 scale: style.scale,
-                fill: cetz.util.resolve-stroke(style.stroke).paint
+                fill: cetz.util.resolve-stroke(style.stroke).paint,
             ),
             stroke: style.stroke,
         )
