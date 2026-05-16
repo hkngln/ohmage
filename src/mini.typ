@@ -108,6 +108,25 @@
     anchor("tip", "tip")
 }
 
+// Generic horiozontal arrow
+#let generic-arrow(node, reversed: false, ..params) = {
+    scope(ctx => {
+        let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named())
+
+        line(
+            (to: node, rel: (-style.length / 2, 0)),
+            (to: node, rel: (style.length / 2, 0)),
+            mark: (
+                stroke: 0pt,
+                (if reversed { "start" } else { "end" }): style.symbol,
+                scale: style.scale,
+                fill: cetz.util.resolve-stroke(style.stroke).paint
+            ),
+            stroke: style.stroke,
+        )
+    })
+}
+
 /// Default symbol styling dictionary
 #let dc-sign() = {
     cetz.draw.get-ctx(ctx => {
