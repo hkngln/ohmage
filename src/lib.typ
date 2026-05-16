@@ -30,7 +30,7 @@
 #import "symbols/resistor.typ": heater, potentiometer, resistor, rheostat
 #import "symbols/source.typ": acvsource, disource, dvsource, isource, vsource
 #import "symbols/motor.typ": acmotor, dcmotor
-#import "symbols/gyrator.typ": gyrator
+#import "symbols/gyrator.typ": gyrator, gyrator-ideal
 #import "symbols/transistors/bjt.typ": bjt, npn, pnp
 #import "symbols/transistors/mosfet.typ": mosfet, nmos, nmosd, pmos, pmosd
 #import "symbols/transistors/jfet.typ": jfet, njfet, pjfet

@@ -297,14 +297,26 @@
         padding: .25,
         arrow-scale: 1,
     ),
-    gyrator: (
+    gyrator-ideal: (
         variant: auto,
         scale: auto,
         stroke: auto,
         fill: auto,
         width: 1.59,
         height: 3.18,
-        padding: 1.00,
+        label: (
+            align: "south",
+            anchor: "label",
+            distance: 4pt,
+        ),
+    ),
+    gyrator: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        fill: auto,
+        width: .98,
+        height: .98,
     ),
     acmotor: (
         variant: auto,
