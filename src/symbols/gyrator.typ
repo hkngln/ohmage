@@ -1,6 +1,6 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
-#import cetz.draw: anchor, arc, rect, line, content, set-style
+#import cetz.draw: anchor, arc, content, line, rect, set-style
 #import "/src/symbols/wire.typ": wire
 #import "/src/mini.typ": generic-arrow
 
