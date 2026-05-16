@@ -15,6 +15,6 @@ jobs:
               run: typst compile docs/main.typ docs/index.html --format html --features html --root .
             - uses: actions/git-pages@v2
               with:
-                  site: https://grangelouis.codeberg.page/zap/
+                  site: https://zap.grangelouis.ch/
                   token: ${{ forge.token }}
                   source: docs
