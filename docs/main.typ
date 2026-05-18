@@ -1137,15 +1137,71 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 #zap.circuit({
     import zap: *
 
-    gyrator("g1", (0, 0))
+    gyrator("g1", (0, 0), (3, 0))
 })
 ```)[
     #zap.circuit({
         import zap: *
 
-        gyrator("g1", (0, 0))
+        gyrator("g1", (0, 0), (3, 0))
     })
 ]
+
+=== Options
+
+#table(
+    columns: (auto, auto, auto, auto),
+    align: left + top,
+    table.header([*Name*], [*Default value*], [*Type*], [*Image*]),
+    // invert
+    `invert`,
+    `false`,
+    [`bool`],
+    html.frame(
+        zap.circuit({
+            import zap: *
+
+            gyrator("t1", (0, 0), (3, 0), invert: true)
+        }),
+    ),
+)
+
+== Ideal Gyrator <gyrator>
+
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
+
+    igyrator("g1", (0, 0))
+    igyrator("g2", (3, 0), label: $ R_d $)
+})
+```)[
+    #zap.circuit({
+        import zap: *
+
+        igyrator("g1", (0, 0))
+        igyrator("g2", (3, 0), label: $ R_d $)
+    })
+]
+
+=== Options
+
+#table(
+    columns: (auto, auto, auto, auto),
+    align: left + top,
+    table.header([*Name*], [*Default value*], [*Type*], [*Image*]),
+    // invert
+    `invert`,
+    `false`,
+    [`bool`],
+    html.frame(
+        zap.circuit({
+            import zap: *
+
+            igyrator("g1", (0, 0), invert: true, label: $ R_d $)
+        }),
+    ),
+)
 
 == BJT transistors <bjt>
 
