@@ -1,4 +1,4 @@
-#import "@preview/manifesto:0.1.1": info, schema, template, warning
+#import "@preview/manifesto:0.2.0": info, schema, template, warning
 #import "/src/lib.typ" as zap
 #import "/examples/example2.typ": canvas as ex
 #import "/src/deps.typ": cetz
@@ -936,12 +936,14 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
     diode("b1", (0, 0), (3, 0))
     diode("b2", (4, 0), (7, 0), variant: "ieee")
+    diode("b3", (8, 0), (11, 0), variant: "alt")
 })
 ```)[
     #zap.circuit({
         import zap: *
         diode("b1", (0, 0), (3, 0))
         diode("b2", (4, 0), (7, 0), variant: "ieee")
+        diode("b3", (8, 0), (11, 0), variant: "alt")
     })
 ]
 
@@ -1017,6 +1019,7 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     earth("s3", (4, 0))
     frame("s4", (6, 0))
     ground("s5", (8, 0))
+    rground("s6", (10, 0))
 })
 ```)[
     #zap.circuit({
