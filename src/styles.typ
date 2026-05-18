@@ -297,7 +297,7 @@
         padding: .25,
         arrow-scale: 1,
     ),
-    gyrator-ideal: (
+    igyrator: (
         variant: auto,
         scale: auto,
         stroke: auto,
