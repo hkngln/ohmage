@@ -42,9 +42,11 @@
 ///
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
+/// - invert (bool): reverses the direction of the arrows
 /// -> content
-#let gyrator-ideal(name, node, ..params) = {
-    assert(params.pos().len() == 0, message: "ideal gyrator supports only one node")
+#let igyrator(name, node, invert: false, ..params) = {
+    assert(type(invert) == bool, message: "invert must be of type bool")
+    assert(params.pos().len() == 0, message: "igyrator supports only one node")
 
     // Drawing function
     let draw(ctx, position, style) = {
@@ -65,10 +67,10 @@
         arc((style.width / 2, 0), radius: style.height / 6, start: 90deg, stop: 270deg, anchor: "chord-center", fill: style.fill)
 
         if "label" in params.named() {
-            generic-arrow("label")
+            generic-arrow("label", reversed: invert)
         }
     }
 
     // Constructor call
-    symbol("gyrator-ideal", name, node, draw: draw, ..params)
+    symbol("igyrator", name, node, draw: draw, ..params)
 }
