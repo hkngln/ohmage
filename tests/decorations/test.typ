@@ -10,3 +10,10 @@
     flow((3, 0), (4, 0))
 })*/
 
+// Test variants
+#test({
+    import zap: *
+    resistor("v1", (0, 0), (2, 0), u: (content: $u_1$, variant: "straight"))
+    resistor("v2", (0, 2), (2, 2), u: (content: $u_2$, variant: "curved"))
+})
+
