@@ -87,7 +87,7 @@
 
         let (a-start, a-end) = if style.position.x == "west" { (a-end, a-start) } else { (a-start, a-end) }
         content((rel: (0, style.label-distance), to: a-center), style.content)
-        if (style.style == "curved") {
+        if (style.variant == "curved") {
             hobby(
                 a-start,
                 a-center,
@@ -100,7 +100,7 @@
                 ),
                 stroke: style.stroke,
             )
-        } else if (style.style == "straight") {
+        } else if (style.variant == "straight") {
             line(
                 a-start,
                 a-end,
@@ -113,7 +113,7 @@
                 stroke: style.stroke,
             )
         } else {
-            panic("Only 'curved' and 'straight' styles are supported for voltage arrows")
+            panic("Only 'curved' and 'straight' variants are supported for voltage arrows")
         }
     })
 }
