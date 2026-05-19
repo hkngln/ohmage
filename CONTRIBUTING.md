@@ -5,7 +5,7 @@
 > While referencing these standards is encouraged to ensure relevance, the documents themselves are protected by strict copyright laws. Posting images or text extracted from them constitutes a copyright violation and exposes the project to legal risks.
 > These comments / documents will be removed without further notice.
 > 
-> However, you are free to draw your own version by hand or using free software like [TLdraw](https://www.tldraw.com).
+> However, you are free to use Wikipedia, any other unlicensed sources and even draw your own symbol using free software like [TLdraw](https://www.tldraw.com).
 
 - Format your code using `typstyle -l 180 -t 4 -i src` before submitting
 - Limit each PR and issues to a **single** fix, feature or symbol request
