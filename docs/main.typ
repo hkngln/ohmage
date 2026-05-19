@@ -1315,6 +1315,23 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     })
 ]
 
+== Motor <motor>
+
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
+
+    dcmotor("m1", (0, 0), (3, 0))
+    acmotor("m2", (4, 0), (7, 0))
+})
+```)[
+    #zap.circuit({
+        import zap: *
+        dcmotor("m1", (0, 0), (3, 0))
+        acmotor("m2", (4, 0), (7, 0))
+    })
+]
+
 == Instruments <instruments>
 
 #schema(code: ```typst
