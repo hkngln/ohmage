@@ -15,6 +15,13 @@
     isource("i1", (0, 0), (2, 0), label: $V_1$, u: $u_1$, i: $i_1$, f: $f_1$)
 })
 
+// Test scaling
+#test({
+    import zap: *
+    isource("i1", (0, 0), (2, 0), scale: 0.5, variant: "ieee")
+    isource("i1", (3, 0), (5, 0), scale: (y: 2.0))
+})
+
 // Test styling
 #test({
     import zap: *
