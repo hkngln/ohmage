@@ -304,14 +304,8 @@
         scale: auto,
         stroke: auto,
         distance: .18,
-        plus: (
-            stroke: auto,
-            width: 1,
-        ),
-        minus: (
-            stroke: auto,
-            width: .5,
-        ),
+        plus-width: 1,
+        minus-width: .5,
         polarity: (
             padding: (.15, .1),
             side: 1,

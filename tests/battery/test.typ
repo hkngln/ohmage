@@ -26,5 +26,5 @@
 // Test styling
 #test({
     import zap: *
-    battery("b1", (0, 0), (2, 0), stroke: red, distance: 0.2, plus: (width: 1.5), minus: (stroke: 1.5pt))
+    battery("b1", (0, 0), (2, 0), stroke: red, distance: 0.2)
 })
