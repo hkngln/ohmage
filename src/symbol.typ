@@ -73,7 +73,7 @@
                 cetz.draw.scale(..scale)
 
                 // Symbol's draw function
-                draw(ctx, nodes, style)
+                draw(ctx, nodes, (..style, scale: scale))
                 copy-anchors("bounds")
             })
         })
