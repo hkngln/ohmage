@@ -187,6 +187,13 @@
             distance: 0,
         ),
     ),
+    lamp: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        fill: auto,
+        radius: 9pt,
+    ),
     switch: (
         variant: auto,
         scale: auto,

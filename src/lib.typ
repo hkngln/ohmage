@@ -26,6 +26,7 @@
 #import "symbols/fuse.typ": afuse, fuse
 #import "symbols/supply.typ": earth, frame, ground, rground, vcc, vee
 #import "symbols/inductor.typ": inductor
+#import "symbols/lamp.typ": lamp
 #import "symbols/logic.typ": land, lnand, lnor, lnot, lor, lxnor, lxor
 #import "symbols/resistor.typ": heater, potentiometer, resistor, rheostat
 #import "symbols/source.typ": acvsource, disource, dvsource, isource, vsource
