@@ -1,4 +1,4 @@
-#import "@preview/manifesto:0.2.0": info, schema, template, warning
+#import "@preview/manifesto:0.2.0": info, example, schema, template, warning
 #import "/src/lib.typ" as zap
 #import "/examples/example2.typ": canvas as ex
 #import "/src/deps.typ": cetz
@@ -7,7 +7,23 @@
 
 #show: it => template(it, toml: toml("/typst.toml"))
 
-#warning[This is the new documentation for the v0.6 version of Zap, which entered its release phase. ]
+#example(title: "0.6.0 release")[
+After almost a year, *Zap 0.6.0 is finally on Typst Universe*! It comes with new stunning symbols, bug fixes, a new documentation website and a very robust styling and coordinate system.
+
+==== New symbols
+
+#schema(zap.circuit({
+    import zap: *
+    vsource("s4", (0, 0), (3, 0), current: "tri")
+    lnor("l3", (4, 0), variant: "ieee")
+}))
+
+==== License change
+
+The project has also changed from LGPL-v3.0 to EUPL-1.2 to better align with my jurisdiction (Europe). This *doesn't change anything for you*, except if you're creating commercial products built directly on Zap's codebase.
+
+There is so much more!  For a complete list please check the #link("https://codeberg.org/grangelouis/zap/releases")[release notes]. Thank you to all the contributors ♥
+]
 
 = Introduction <introduction>
 
@@ -228,7 +244,7 @@ In the example below, we want to point `r2` to the `out` anchor of `r1`, but a l
 
 Finally, you can also reference the latest used coordinate you declared using `()`.
 
-```
+```typst
 #zap.circuit({
     import zap: *
     resistor("r1", (1, 0), (rel: (3, 0)))
