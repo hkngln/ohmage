@@ -1035,6 +1035,22 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     })
 ]
 
+== Lamp <lamp>
+
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
+
+    lamp("l1", (0, 0), (3, 0))
+})
+```)[
+    #zap.circuit({
+        import zap: *
+
+        lamp("l1", (0, 0), (3, 0))
+    })
+]
+
 == Fuse <fuse>
 
 #schema(code: ```typst
