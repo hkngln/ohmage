@@ -44,4 +44,4 @@ I highly welcome contributions 🌱! Creating and maintaining Zap takes time and
 
 ## Legal disclaimer
 
-This project is an independent, open-source library licensed under [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/) with symbols generated algorithmically from scratch. While inspired by international conventions (IEC, IEEE) for compatibility, Zap is **not affiliated with or certified by** any standards body. These are stylistic approximations for illustration. For safety-critical or regulatory compliance, please consult official standards and [create custom symbols](https://zap.grangelouis.ch/#custom).
+This project is an independent, open-source library licensed under [EUPL-1.2](https://eupl.eu/1.2/fr/) with symbols generated algorithmically from scratch. While inspired by international conventions (IEC, IEEE) for compatibility, Zap is **not affiliated with or certified by** any standards body. These are stylistic approximations for illustration. For safety-critical or regulatory compliance, please consult official standards and [create custom symbols](https://zap.grangelouis.ch/#custom).
