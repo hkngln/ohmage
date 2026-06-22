@@ -26,7 +26,7 @@
     return style
 }
 
-/// Standalone current decoration
+/// Symbol current decoration
 ///
 /// - label (content | dict): label content
 /// -> content
@@ -45,7 +45,7 @@
     })
 }
 
-/// Standalone flow decoration
+/// Symbol flow decoration
 ///
 /// - label (content | dict): label content
 /// -> content
@@ -72,7 +72,7 @@
     })
 }
 
-/// Standalone voltage decoration
+/// Symbol voltage decoration
 ///
 /// - label (content | dict): label content
 /// -> content
