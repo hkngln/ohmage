@@ -36,8 +36,12 @@ You can find the full list of examples [here](https://codeberg.org/grangelouis/z
 
 ## Online documentation
 
-You can find the full documentation 📚 [available online](https://zap.grangelouis.ch). It provides comprehensive guides, a detailed list of components, styling options and example codes to get you started easily.
+You can find the full documentation 📚 [available online](https://zap.grangelouis.ch). It provides comprehensive guides, a detailed list of components, styling options, and example codes to get you started easily.
 
 ## Contributing
 
 I highly welcome contributions 🌱! Creating and maintaining Zap takes time and love. If you'd like to help, check out the [contribution procedure](https://codeberg.org/grangelouis/zap/src/branch/main/CONTRIBUTING.md) and join the journey 🤩!
+
+## Legal disclaimer
+
+This project is an independent, open-source library licensed under [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/) with symbols generated algorithmically from scratch. While inspired by international conventions (IEC, IEEE) for compatibility, Zap is **not affiliated with or certified by** any standards body. These are stylistic approximations for illustration. For safety-critical or regulatory compliance, please consult official standards and [create custom symbols](https://zap.grangelouis.ch/#custom).

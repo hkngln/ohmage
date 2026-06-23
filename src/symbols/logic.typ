@@ -2,7 +2,7 @@
 #import "/src/deps.typ": cetz
 #import cetz.draw: anchor, arc-through, bezier, circle, content, line, merge-path, rect, rotate, set-style
 
-/// IEC (international) variant drawing function
+/// IEC (international)-inspired variant drawing function
 #let logic-iec(ctx, position, style, text, invert, inputs, ..params) = {
     let height = calc.max(style.min-height, (inputs - 1) * style.spacing + 2 * style.padding)
     let inner-height = height - 2 * style.padding
@@ -34,7 +34,7 @@
     }
 }
 
-/// IEEE/ANSI variant drawing function
+/// IEEE/ANSI-inspired variant drawing function
 #let logic-ieee(ctx, position, style, text, invert, inputs, ..params) = {
     let is-or = text in ($>=1$, $=1$)
     let is-xor = text in ($=1$,)
