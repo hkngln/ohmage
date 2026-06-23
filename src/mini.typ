@@ -108,26 +108,23 @@
     anchor("tip", "tip")
 }
 
-/// Default symbol styling dictionary
-#let dc-sign() = {
-    cetz.draw.get-ctx(ctx => {
-        let width = 10pt
-        let spacing = 1.5pt
-        let vspace = 3pt
-        let symbol-stroke = 0.55pt
-        let tick-width = (width - 2 * spacing) / 3
+/// DC sign
+#let dc-sign(ctx) = {
+    let width = ctx.style.zap.sign.width
+    let spacing = 1.5pt
+    let vspace = 3pt
+    let tick-width = (width - 2 * spacing) / 3
 
-        set-style(stroke: ctx.style.zap.sign.stroke)
+    set-style(stroke: ctx.style.zap.sign.stroke)
 
-        line((-width / 2, 0), (width / 2, 0))
-        line((-width / 2, -vspace), (-width / 2 + tick-width, -vspace))
-        line((-tick-width / 2, -vspace), (tick-width / 2, -vspace))
-        line((width / 2, -vspace), (width / 2 - tick-width, -vspace))
-    })
+    line((-width / 2, 0), (width / 2, 0))
+    line((-width / 2, -vspace), (-width / 2 + tick-width, -vspace))
+    line((-tick-width / 2, -vspace), (tick-width / 2, -vspace))
+    line((width / 2, -vspace), (width / 2 - tick-width, -vspace))
 }
 
 /// AC sign with different waveforms
-#let ac-sign(ctx, waveform: "ac") = {
+#let ac-sign(ctx, waveform: "default") = {
     let width = ctx.style.zap.sign.width
     let height = ctx.style.zap.sign.height
 
