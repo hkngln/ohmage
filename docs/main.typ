@@ -15,8 +15,9 @@ After almost a year, *Zap 0.6.0 is finally on Typst Universe*! It comes with new
 #schema(zap.circuit({
     import zap: *
     vsource("v1", (0, 0), (3, 0), current: "tri")
-    lnor("l1", (4, 0), variant: "ieee")
-    lamp("l2", (6, 0), (9, 0))
+    lamp("l2", (3, 0), (5, 0))
+    lamp("l2", (3, 0), (5, 0))
+    lnor("l1", (6, 0), variant: "ieee")
 }))
 
 ==== License change
