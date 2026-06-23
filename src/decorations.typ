@@ -87,7 +87,7 @@
 
         let (a-start, a-end) = if style.position.x == "west" { (a-end, a-start) } else { (a-start, a-end) }
         content((rel: (0, style.label-distance), to: a-center), style.content)
-        if (style.variant == "curved") {
+        if (style.shape == "curved") {
             hobby(
                 a-start,
                 a-center,
@@ -100,7 +100,7 @@
                 ),
                 stroke: style.stroke,
             )
-        } else if (style.variant == "straight") {
+        } else if (style.shape == "straight") {
             line(
                 a-start,
                 a-end,
