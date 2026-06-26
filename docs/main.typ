@@ -928,6 +928,58 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     ),
 )
 
+== Battery <battery>
+
+#schema(code: ```typst
+#zap.circuit({
+    import zap: *
+
+    battery("b1", (0, 0), (3, 0))
+    battery("b2", (4, 0), (7, 0), cells: "multi")
+})
+```)[
+    #zap.circuit({
+        import zap: *
+        battery("b1", (0, 0), (3, 0))
+        battery("b2", (4, 0), (7, 0), cells: "multi")
+    })
+]
+
+=== Options
+
+#table(
+    columns: (auto, auto, auto, auto),
+    align: left + top,
+    table.header([*Name*], [*Default value*], [*Alias*], [*Image*]),
+    `polarity`,
+    `false`,
+    none,
+    html.frame(
+        zap.circuit({
+            import zap: *
+            battery("b1", (0, 0), (3, 0), polarity: true)
+        }),
+    ),
+    `cells`,
+    `2`,
+    none,
+    html.frame(
+        zap.circuit({
+            import zap: *
+            battery("b1", (0, 0), (3, 0))
+        }),
+    ),
+    `cells: "multi"`,
+    none,
+    `multicell`,
+    html.frame(
+        zap.circuit({
+            import zap: *
+            multicell("b1", (0, 0), (3, 0))
+        }),
+    ),
+)
+
 == Diode <diode>
 
 #schema(code: ```typst

@@ -3,6 +3,7 @@
     variant: "iec",
     scale: (x: 1.0, y: 1.0),
     stroke: .8pt,
+    fill: none,
     background: white,
     foreground: black,
     label: (
@@ -146,6 +147,7 @@
         stroke: .65pt,
         width: 20pt,
         height: 8pt,
+        size: .14,
     ),
     // Components
     stub: (
@@ -304,6 +306,22 @@
         radius: .53,
         padding: .25,
         arrow-scale: 1,
+    ),
+    battery: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        distance: .18,
+        plus-width: 1,
+        minus-width: .5,
+        polarity: (
+            padding: (.15, .1),
+            side: 1,
+        ),
+        multi: (
+            distance: 0.7,
+            number: 5,
+        ),
     ),
     acmotor: (
         variant: auto,
