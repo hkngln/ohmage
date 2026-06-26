@@ -87,17 +87,33 @@
 
         let (a-start, a-end) = if style.position.x == "west" { (a-end, a-start) } else { (a-start, a-end) }
         content((rel: (0, style.label-distance), to: a-center), style.content)
-        hobby(
-            a-start,
-            a-center,
-            a-end,
-            mark: (
-                (if style.invert { "start" } else { "end" }): style.symbol,
-                stroke: 0pt,
-                fill: cetz.util.resolve-stroke(style.stroke).paint,
-                scale: style.scale,
-            ),
-            stroke: style.stroke,
-        )
+        if (style.shape == "curved") {
+            hobby(
+                a-start,
+                a-center,
+                a-end,
+                mark: (
+                    (if style.invert { "start" } else { "end" }): style.symbol,
+                    stroke: 0pt,
+                    fill: cetz.util.resolve-stroke(style.stroke).paint,
+                    scale: style.scale,
+                ),
+                stroke: style.stroke,
+            )
+        } else if (style.shape == "straight") {
+            line(
+                a-start,
+                a-end,
+                mark: (
+                    (if style.invert { "start" } else { "end" }): style.symbol,
+                    stroke: 0pt,
+                    fill: cetz.util.resolve-stroke(style.stroke).paint,
+                    scale: style.scale,
+                ),
+                stroke: style.stroke,
+            )
+        } else {
+            panic("Only 'curved' and 'straight' variants are supported for voltage arrows")
+        }
     })
 }
