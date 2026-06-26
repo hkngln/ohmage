@@ -124,6 +124,7 @@
             start: (-.4, .1),
             end: (.4, .1),
             center: (0, .3),
+            shape: "curved",
         ),
     ),
     debug: (
