@@ -1,4 +1,4 @@
-#import "@preview/manifesto:0.2.0": info, example, schema, template, warning
+#import "@preview/manifesto:0.2.0": example, info, schema, template, warning
 #import "/src/lib.typ" as zap
 #import "/examples/example2.typ": canvas as ex
 #import "/src/deps.typ": cetz
@@ -8,20 +8,20 @@
 #show: it => template(it, toml: toml("/typst.toml"))
 
 #example(title: "0.6.0 release")[
-After almost a year, *Zap 0.6.0 is finally on Typst Universe*! It comes with new stunning symbols, bug fixes, a new documentation website and a very robust styling and coordinate system.
+    After almost a year, *Zap 0.6.0 is finally on Typst Universe*! It comes with new stunning symbols, bug fixes, a new documentation website and a very robust styling and coordinate system.
 
-==== New symbols
+    ==== New symbols
 
-#schema(zap.circuit({
-    import zap: *
-    vsource("v1", (0, 0), (2, 0), current: "tri", label: [vsource])
-    lamp("l2", (), (rel: (2, 0)), label: [lamp])
-    lnor("l1", (rel: (1, 0)), variant: "ieee", label: [lnor (IEEE)])
-    battery("l1", (rel: (1, 0)), (rel: (2, 0)), label: [battery])
-    piezo("l1", (rel: (1, 0)), (rel: (2, 0)), label: [piezo])
-}))
+    #schema(zap.circuit({
+        import zap: *
+        vsource("v1", (0, 0), (2, 0), current: "tri", label: [vsource])
+        lamp("l2", (), (rel: (2, 0)), label: [lamp])
+        lnor("l1", (rel: (1, 0)), variant: "ieee", label: [lnor (IEEE)])
+        battery("l1", (rel: (1, 0)), (rel: (2, 0)), label: [battery])
+        piezo("l1", (rel: (1, 0)), (rel: (2, 0)), label: [piezo])
+    }))
 
-There is so much more!  For a complete list please check the #link("https://codeberg.org/grangelouis/zap/releases")[release notes]. Thank you to all the contributors ♥
+    There is so much more!  For a complete list please check the #link("https://codeberg.org/grangelouis/zap/releases")[release notes]. Thank you to all the contributors ♥
 ]
 
 = Introduction <introduction>
@@ -668,13 +668,13 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     import zap: *
 
     inductor("i1", (0, 0), (3, 0))
-    inductor("i2", (4, 0), (7, 0), variant: "alt")
+    inductor("i2", (4, 0), (7, 0), variant: "ieee")
 })
 ```)[
     #zap.circuit({
         import zap: *
         inductor("i1", (0, 0), (3, 0))
-        inductor("i2", (4, 0), (7, 0), variant: "alt")
+        inductor("i2", (4, 0), (7, 0), variant: "ieee")
     })
 ]
 
@@ -980,6 +980,7 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
             battery("b1", (0, 0), (3, 0), polarity: true)
         }),
     ),
+
     `cells`,
     `2`,
     none,

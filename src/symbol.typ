@@ -5,7 +5,7 @@
 #import "styles.typ": default
 #import "utils.typ": get-label-anchor, opposite-anchor
 #import cetz.styles: merge
-#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, move-to, on-layer, scope, rect, hide
+#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, hide, move-to, on-layer, rect, scope
 
 #let typst-angle = angle
 
@@ -145,7 +145,7 @@
 }
 
 // TODO: update this to more modern and resilient function (with "wirein" and "wireout" anchors)
-/// Low-level function for creating circuit symbols. Used internally for all built-in symbols and can also be used to create custom ones.
+/// Low-level symbol interface to automate wiring and positioning. Will be replaced in the future.
 #let interface(node1, node2, ..params, io: false) = {
     hide(rect(node1, node2, name: "bounds"))
     if io {

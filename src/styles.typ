@@ -328,14 +328,14 @@
         scale: auto,
         stroke: auto,
         fill: auto,
-        radius: .58
+        radius: .58,
     ),
     dcmotor: (
         variant: auto,
         scale: auto,
         stroke: auto,
         fill: auto,
-        radius: .58
+        radius: .58,
     ),
     bjt: (
         variant: auto,
