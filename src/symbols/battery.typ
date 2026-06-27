@@ -1,6 +1,6 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
-#import cetz.draw: set-style, line, rect, on-layer
+#import cetz.draw: line, on-layer, rect, set-style
 
 /// Battery symbol to use inside a circuit
 ///
@@ -40,8 +40,12 @@
 
         if polarity {
             set-style(stroke: ctx.style.zap.sign.stroke)
-            line((-width / 2 - style.polarity.padding.at(0), (style.plus-width / 2 + style.polarity.padding.at(1) + ctx.style.zap.sign.size) * style.polarity.side), (rel: (-2 * ctx.style.zap.sign.size, 0)))
-            line((width / 2 + style.polarity.padding.at(0) + ctx.style.zap.sign.size, (style.plus-width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (rel: (0, 2 * ctx.style.zap.sign.size)))
+            line((-width / 2 - style.polarity.padding.at(0), (style.plus-width / 2 + style.polarity.padding.at(1) + ctx.style.zap.sign.size) * style.polarity.side), (
+                rel: (-2 * ctx.style.zap.sign.size, 0),
+            ))
+            line((width / 2 + style.polarity.padding.at(0) + ctx.style.zap.sign.size, (style.plus-width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (
+                rel: (0, 2 * ctx.style.zap.sign.size),
+            ))
             line((rel: (ctx.style.zap.sign.size, -ctx.style.zap.sign.size)), (rel: (-2 * ctx.style.zap.sign.size, 0)))
         }
     }

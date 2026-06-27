@@ -57,11 +57,11 @@
             wire((-height, 0), (rel: (height, 0)))
             mark(((-height, 0), 50%, (rel: (height, 0))), (-height, 0), symbol: if (channel == "n") { ">" } else { "<" }, fill: black, anchor: "center")
             wire("gl", (rel: (0, -width)), (rel: (-height / 4, 0)))
-            anchor("g", (rel: (-height, -width/2 ), to: center))
+            anchor("g", (rel: (-height, -width / 2), to: center))
         } else {
             wire("gl", (rel: (0, -width / 2)), (rel: (0, -width / 2)))
             wire((rel: (0, -width / 2)), (rel: (-height / 2, 0)))
-            anchor("g", (rel: (-height / 2,-width / 2)))
+            anchor("g", (rel: (-height / 2, -width / 2)))
 
             mark(
                 (

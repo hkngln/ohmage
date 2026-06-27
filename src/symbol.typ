@@ -5,7 +5,7 @@
 #import "styles.typ": default
 #import "utils.typ": get-label-anchor, opposite-anchor
 #import cetz.styles: merge
-#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, move-to, on-layer, scope
+#import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, hide, move-to, on-layer, rect, scope
 
 #let typst-angle = angle
 
@@ -49,8 +49,10 @@
     group(name: name, ctx => {
         let keep-style = ctx.style
         let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
-        let stroke = style.at("stroke", default: (:))
-        style = (..style, stroke: if stroke != none { cetz.util.resolve-stroke(stroke) } else { 0pt })
+        let stroke = style.at("stroke", default: default.stroke)
+        style.stroke = cetz.util.resolve-stroke(if stroke != none { stroke } else { 0pt })
+        style.scale = style.at("scale", default: default.scale)
+        if type(style.scale) in (float, int) { style.scale = (x: style.scale, y: style.scale) }
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
         let origin = nodes.first()
         let params-angle = angle
@@ -68,9 +70,7 @@
         on-layer(1, {
             group(name: "symbol", {
                 // Scaling
-                let scale = style.at("scale", default: default.scale)
-                if type(scale) == float { scale = (x: scale, y: scale) }
-                cetz.draw.scale(..scale)
+                cetz.draw.scale(..style.scale)
 
                 // Symbol's draw function
                 draw(ctx, nodes, style)
@@ -145,9 +145,8 @@
 }
 
 // TODO: update this to more modern and resilient function (with "wirein" and "wireout" anchors)
+/// Low-level symbol interface to automate wiring and positioning. Will be replaced in the future.
 #let interface(node1, node2, ..params, io: false) = {
-    import cetz.draw: *
-
     hide(rect(node1, node2, name: "bounds"))
     if io {
         let (node3, node4) = (0, 0)

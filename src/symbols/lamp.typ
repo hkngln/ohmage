@@ -1,7 +1,7 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
 #import "/src/mini.typ": adjust-arrow
-#import cetz.draw: anchor, arc, line, merge-path, rect, set-style, circle
+#import cetz.draw: anchor, arc, circle, line, merge-path, rect, set-style
 
 /// Lamp symbol to use inside a circuit
 ///

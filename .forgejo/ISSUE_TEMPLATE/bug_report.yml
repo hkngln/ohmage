@@ -30,7 +30,7 @@ body:
     - type: dropdown
       id: package_version
       attributes:
-          label: Zap Version
+          label: Zap version
           description: The version of Zap you are using.
           options:
               - Development
@@ -48,11 +48,12 @@ body:
     - type: dropdown
       id: typst_compiler_version
       attributes:
-          label: Typst Version
+          label: Typst version
           description: Select the Typst version you are using.
           options:
               - Development
-              - 0.14.2 (default)
+              - 0.15.0 (default)
+              - 0.14.2
               - 0.14.1
               - 0.14.0
               - 0.13.1
@@ -68,7 +69,7 @@ body:
     - type: textarea
       id: additional
       attributes:
-          label: Additional Context
+          label: Additional context
           description: Add any other context about the problem here.
           placeholder: Screenshots, error messages, etc.
       validations:
