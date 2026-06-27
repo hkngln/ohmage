@@ -23,9 +23,9 @@
     assert(shape in ("direct", "zigzag", "dodge"), message: "shape must be 'direct', 'zigzag' or 'dodge'")
 
     group(name: name, ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap, root: "wire")
+        let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: "wire")
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
-        cetz.draw.set-style(stroke: style.stroke)
+        cetz.draw.stroke(style.stroke)
 
         // Drawing the wire using the shape parameter
         anchor("in", nodes.first())
