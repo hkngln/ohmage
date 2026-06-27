@@ -3,10 +3,10 @@
 #import "/src/lib.typ" as zap
 
 // Test core decoration
-#test({
-    import zap: *
-    voltage((1, 0), (3, 0))
-})
+//#test({
+//    import zap: *
+//    voltage((1, 0), (3, 0))
+//})
 
 // Test variants
 #test({

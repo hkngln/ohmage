@@ -49,8 +49,10 @@
     group(name: name, ctx => {
         let keep-style = ctx.style
         let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
-        let stroke = style.at("stroke", default: (:))
-        style = (..style, stroke: if stroke != none { cetz.util.resolve-stroke(stroke) } else { 0pt })
+        let stroke = style.at("stroke", default: default.stroke)
+        style.stroke = cetz.util.resolve-stroke(if stroke != none { stroke } else { 0pt })
+        style.scale = style.at("scale", default: default.scale)
+        if type(style.scale) in (float, int) { style.scale = (x: style.scale, y: style.scale) }
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
         let origin = nodes.first()
         let params-angle = angle
@@ -68,12 +70,10 @@
         on-layer(1, {
             group(name: "symbol", {
                 // Scaling
-                let scale = style.at("scale", default: default.scale)
-                if type(scale) == float { scale = (x: scale, y: scale) }
-                cetz.draw.scale(..scale)
+                cetz.draw.scale(..style.scale)
 
                 // Symbol's draw function
-                draw(ctx, nodes, (..style, scale: scale))
+                draw(ctx, nodes, style)
                 copy-anchors("bounds")
             })
         })
