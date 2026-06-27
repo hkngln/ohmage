@@ -12,14 +12,24 @@
 
     ==== New symbols
 
+    New variants of voltage sources, lamps, IEEE-styled logic gates, battery cells and piezoelectric devices.
+
     #schema(zap.circuit({
         import zap: *
         vsource("v1", (0, 0), (2, 0), current: "tri", label: [vsource])
-        lamp("l2", (), (rel: (2, 0)), label: [lamp])
-        lnor("l1", (rel: (1, 0)), variant: "ieee", label: [lnor (IEEE)])
-        battery("l1", (rel: (1, 0)), (rel: (2, 0)), label: [battery])
-        piezo("l1", (rel: (1, 0)), (rel: (2, 0)), label: [piezo])
+        lamp("l1", (), (rel: (2, 0)), label: [lamp])
+        lnor("l2", (rel: (1, 0)), variant: "ieee", label: [lnor (IEEE)])
+        battery("b1", (rel: (1, 0)), (rel: (2, 0)), label: [battery])
+        piezo("p1", (rel: (1, 0)), (rel: (2, 0)), label: [piezo])
+        rground("s6", "p1.out")
+        swire("l1.out", "l2.in1", axis: "y")
+        swire("l1.out", "l2.in2", axis: "y")
+        swire("l2.out", "b1.in", axis: "y")
     }))
+
+    ==== What's next
+
+    The next priorities are robust decorations (incl. standalone) and symbol anchors.
 
     There is so much more!  For a complete list please check the #link("https://codeberg.org/grangelouis/zap/releases")[release notes]. Thank you to all the contributors ♥
 ]
