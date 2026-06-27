@@ -14,15 +14,12 @@ After almost a year, *Zap 0.6.0 is finally on Typst Universe*! It comes with new
 
 #schema(zap.circuit({
     import zap: *
-    vsource("v1", (0, 0), (3, 0), current: "tri")
-    lamp("l2", (3, 0), (5, 0))
-    lamp("l2", (3, 0), (5, 0))
-    lnor("l1", (6, 0), variant: "ieee")
+    vsource("v1", (0, 0), (2, 0), current: "tri", label: [vsource])
+    lamp("l2", (), (rel: (2, 0)), label: [lamp])
+    lnor("l1", (rel: (1, 0)), variant: "ieee", label: [lnor (IEEE)])
+    battery("l1", (rel: (1, 0)), (rel: (2, 0)), label: [battery])
+    piezo("l1", (rel: (1, 0)), (rel: (2, 0)), label: [piezo])
 }))
-
-==== License change
-
-The project has also changed from LGPL-v3.0 to EUPL-1.2 to better align with my jurisdiction (Europe). This *doesn't change anything for you*, except if you're creating commercial products built directly on Zap's codebase.
 
 There is so much more!  For a complete list please check the #link("https://codeberg.org/grangelouis/zap/releases")[release notes]. Thank you to all the contributors ♥
 ]
@@ -71,6 +68,9 @@ After this quick introduction, let's get started! You can start using Zap simply
 })
 ```
 
+#info(
+    title: "Development version testing",
+)[If you need features or symbols only available in a future release, you can try the development version by downloading the `main` branch of the #link("https://codeberg.org/grangelouis/zap")[repository] and following the #link("https://github.com/typst/packages#local-packages")[`local` namespace setup].]
 = Positioning <positioning>
 
 The most important part of this library is to know how to position your symbols within your circuit, as it can make your experience a lot more pleasant.
@@ -373,7 +373,7 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also directly draw shapes on it.
 
 #schema(code: ```typst
-#import "@preview/cetz:0.4.2": draw
+#import "@preview/cetz:0.5.2": draw
 
 #zap.circuit({
     import zap: *
@@ -471,7 +471,7 @@ If you wish to change the default appearance of *all symbols of a specific type*
 As industries have become more interconnected through globalization, numerous standards have emerged. Many of these have since been replaced by a smaller set of conventions that have gained wider global acceptance.
 
 - *IEC 60617* (default) — The leading international standard, widely adopted.
-- *IEEE/ANSI 315-1975* — The North-American standard for electrical and electronics symbols.
+- *IEEE/ANSI 315-1975* — The United States standard for electrical and electronics symbols, getting closer to IEC.
 - *JIS C 0617* — The official Japanese standard, largely harmonized with the international IEC series.
 - *GB/T 4728* — The official Chinese national standard, also closely aligned with IEC guidelines.
 
