@@ -1,4 +1,4 @@
-#import "@preview/manifesto:0.2.0": info, schema, template, warning
+#import "@preview/manifesto:0.2.0": example, info, schema, template, warning
 #import "/src/lib.typ" as zap
 #import "/examples/example2.typ": canvas as ex
 #import "/src/deps.typ": cetz
@@ -7,7 +7,32 @@
 
 #show: it => template(it, toml: toml("/typst.toml"))
 
-#warning[This is the new documentation for the v0.6 version of Zap, which entered its release phase. ]
+#example(title: "0.6.0 release")[
+    After almost a year, *Zap 0.6.0 is finally on Typst Universe*! It comes with new stunning symbols, bug fixes, a new documentation website and a very robust styling and coordinate system.
+
+    ==== New symbols
+
+    New variants of voltage sources, lamps, IEEE-styled logic gates, battery cells and piezoelectric devices.
+
+    #schema(zap.circuit({
+        import zap: *
+        vsource("v1", (0, 0), (2, 0), current: "tri", label: [vsource])
+        lamp("l1", (), (rel: (2, 0)), label: [lamp])
+        lnor("l2", (rel: (1, 0)), variant: "ieee", label: [lnor (IEEE)])
+        battery("b1", (rel: (1, 0)), (rel: (2, 0)), label: [battery])
+        piezo("p1", (rel: (1, 0)), (rel: (2, 0)), label: [piezo])
+        rground("s6", "p1.out")
+        swire("l1.out", "l2.in1", axis: "y")
+        swire("l1.out", "l2.in2", axis: "y")
+        swire("l2.out", "b1.in", axis: "y")
+    }))
+
+    ==== What's next
+
+    The next priorities are robust decorations (incl. standalone) and symbol anchors.
+
+    There is so much more!  For a complete list please check the #link("https://codeberg.org/grangelouis/zap/releases")[release notes]. Thank you to all the contributors ♥
+]
 
 = Introduction <introduction>
 
@@ -53,6 +78,9 @@ After this quick introduction, let's get started! You can start using Zap simply
 })
 ```
 
+#info(
+    title: "Development version testing",
+)[If you need features or symbols only available in a future release, you can try the development version by downloading the `main` branch of the #link("https://codeberg.org/grangelouis/zap")[repository] and following the #link("https://github.com/typst/packages#local-packages")[`local` namespace setup].]
 = Positioning <positioning>
 
 The most important part of this library is to know how to position your symbols within your circuit, as it can make your experience a lot more pleasant.
@@ -228,7 +256,7 @@ In the example below, we want to point `r2` to the `out` anchor of `r1`, but a l
 
 Finally, you can also reference the latest used coordinate you declared using `()`.
 
-```
+```typst
 #zap.circuit({
     import zap: *
     resistor("r1", (1, 0), (rel: (3, 0)))
@@ -355,7 +383,7 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also directly draw shapes on it.
 
 #schema(code: ```typst
-#import "@preview/cetz:0.4.2": draw
+#import "@preview/cetz:0.5.2": draw
 
 #zap.circuit({
     import zap: *
@@ -453,7 +481,7 @@ If you wish to change the default appearance of *all symbols of a specific type*
 As industries have become more interconnected through globalization, numerous standards have emerged. Many of these have since been replaced by a smaller set of conventions that have gained wider global acceptance.
 
 - *IEC 60617* (default) — The leading international standard, widely adopted.
-- *IEEE/ANSI 315-1975* — The North-American standard for electrical and electronics symbols.
+- *IEEE/ANSI 315-1975* — The United States standard for electrical and electronics symbols, getting closer to IEC.
 - *JIS C 0617* — The official Japanese standard, largely harmonized with the international IEC series.
 - *GB/T 4728* — The official Chinese national standard, also closely aligned with IEC guidelines.
 
@@ -650,13 +678,13 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     import zap: *
 
     inductor("i1", (0, 0), (3, 0))
-    inductor("i2", (4, 0), (7, 0), variant: "alt")
+    inductor("i2", (4, 0), (7, 0), variant: "ieee")
 })
 ```)[
     #zap.circuit({
         import zap: *
         inductor("i1", (0, 0), (3, 0))
-        inductor("i2", (4, 0), (7, 0), variant: "alt")
+        inductor("i2", (4, 0), (7, 0), variant: "ieee")
     })
 ]
 
@@ -936,12 +964,14 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
     battery("b1", (0, 0), (3, 0))
     battery("b2", (4, 0), (7, 0), cells: "multi")
+    cell("b3", (8, 0), (11, 0))
 })
 ```)[
     #zap.circuit({
         import zap: *
         battery("b1", (0, 0), (3, 0))
         battery("b2", (4, 0), (7, 0), cells: "multi")
+        battery("b3", (8, 0), (11, 0), cells: 1)
     })
 ]
 
@@ -960,6 +990,7 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
             battery("b1", (0, 0), (3, 0), polarity: true)
         }),
     ),
+
     `cells`,
     `2`,
     none,
@@ -967,15 +998,6 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
         zap.circuit({
             import zap: *
             battery("b1", (0, 0), (3, 0))
-        }),
-    ),
-    `cells: "multi"`,
-    none,
-    `multicell`,
-    html.frame(
-        zap.circuit({
-            import zap: *
-            multicell("b1", (0, 0), (3, 0))
         }),
     ),
 )

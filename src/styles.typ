@@ -195,7 +195,7 @@
         scale: auto,
         stroke: auto,
         fill: auto,
-        radius: 9pt,
+        radius: 8pt,
     ),
     switch: (
         variant: auto,
@@ -328,14 +328,14 @@
         scale: auto,
         stroke: auto,
         fill: auto,
-        radius: .58
+        radius: .58,
     ),
     dcmotor: (
         variant: auto,
         scale: auto,
         stroke: auto,
         fill: auto,
-        radius: .58
+        radius: .58,
     ),
     bjt: (
         variant: auto,
@@ -442,13 +442,22 @@
         radius: 0.53,
         arrow-radius: 0.35,
     ),
+    piezo: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        fill: auto,
+        width: 0.4,
+        height: 0.7,
+        spacing: 0.15,
+    ),
     logic: (
         variant: auto,
         scale: auto,
         stroke: auto,
         fill: auto,
-        width: 1.1,
-        min-height: 1,
+        width: 0.95,
+        min-height: 0.85,
         padding: 0.2,
         xor-spacing: 0.13,
         spacing: .4,

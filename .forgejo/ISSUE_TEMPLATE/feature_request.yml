@@ -16,7 +16,7 @@ body:
       id: references
       attributes:
           label: References or images
-          description: If you're requesting a new symbol or variant, please include an image of it.
+          description: If you're requesting a new symbol or variant, please include an image of it. Be sure to not infringe any standards' copyrights.
           placeholder: Schema, links, datasheets, sketches, etc.
       validations:
           required: true
