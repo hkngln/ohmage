@@ -11,7 +11,7 @@
 /// - type ('emitting' | 'receiving' | 'tunnel' | 'zener' | 'schottky'): subvariants of diode
 /// -> content
 #let diode(name, node, type: none, ..params) = {
-    assert((type in ("emitting", "receiving", "tunnel", "zener", "schottky") or type == none), message: "type must be tunnel, zener, schottky, ...")
+    assert((type in ("emitting", "receiving", "tunnel", "zener", "schottky", "cc") or type == none), message: "type must be tunnel, zener, schottky, cc, ...")
 
     // Drawing function
     let draw(ctx, position, style) = {
@@ -25,28 +25,29 @@
         }
 
         // Diode specific lines - horizontal lines orthogonal to cathode
-        if (type in ("tunnel", "zener", "schottky")) {
-            // Calculate extension to account for cathode line thickness
-            merge-path({
-                // Shottky specific line
-                if (type == "schottky") {
-                    line((style.radius + style.tunnel-length, style.width), (style.radius + style.tunnel-length, style.width - style.tunnel-length))
-                }
-                if (type == "tunnel") {
+        if (type in ("tunnel", "zener", "schottky", "cc")) {
+            merge-path(close: false, {
+                // Top lines
+                if type == "schottky" {
+                    line((style.radius + style.tunnel-length, style.width - style.tunnel-length), (rel: (0, style.tunnel-length)), (rel: (-style.tunnel-length, 0)))
+                } else if type == "tunnel" {
                     line((style.radius - style.tunnel-length, style.width), (style.radius, style.width))
-                } else {
-                    line((style.radius + style.tunnel-length, style.width), (style.radius, style.width))
+                } else if type == "cc" {
+                    line((style.radius - style.tunnel-length * 0.7, style.width), (rel: (1.4 * style.tunnel-length, 0)))
                 }
 
                 // Main cathode line (vertical)
                 line((style.radius, style.width), (style.radius, -style.width))
 
-                // Lower line toward anode
-                line((style.radius, -style.width), (style.radius - style.tunnel-length, -style.width))
-
-                // Shottky specific line
-                if (type == "schottky") {
-                    line((style.radius - style.tunnel-length, -style.width), (style.radius - style.tunnel-length, -style.width + style.tunnel-length))
+                // Bottom lines
+                if type == "zener" {
+                    line((style.radius - style.tunnel-length, -style.width), (style.radius, -style.width))
+                } else if type == "schottky" {
+                    line((style.radius, -style.width), (style.radius - style.tunnel-length, -style.width), (rel: (0, style.tunnel-length)))
+                } else if type == "tunnel" {
+                    line((style.radius - style.tunnel-length, -style.width), (style.radius, -style.width))
+                } else if type == "cc" {
+                    line((style.radius - style.tunnel-length * 0.7, -style.width), (rel: (1.4 * style.tunnel-length, 0)))
                 }
             })
         } else {
@@ -54,9 +55,9 @@
             line((style.radius, style.width), (style.radius, -style.width))
         }
 
-        if (type in ("emitting", "receiving")) {
+        if type in ("emitting", "receiving") {
             let reversed = (type == "receiving")
-            radiation-arrows((to: (0, 0), rel: (0.25, 0.65)), reversed: reversed)
+            radiation-arrows((to: (0, 0), rel: (0.25, 0.72)), reversed: reversed)
         }
     }
 
@@ -69,3 +70,4 @@
 #let tunnel(name, node, ..params) = diode(name, node, ..params, type: "tunnel")
 #let zener(name, node, ..params) = diode(name, node, ..params, type: "zener")
 #let schottky(name, node, ..params) = diode(name, node, ..params, type: "schottky")
+#let ccdiode(name, node, ..params) = diode(name, node, ..params, type: "cc")
