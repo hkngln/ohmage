@@ -11,6 +11,7 @@
     tunnel("d4", (0, -4.5), (2, -4.5))
     zener("d5", (0, -6), (2, -6))
     schottky("d6", (0, -7.5), (2, -7.5))
+    ccdiode("d7", (0, -9), (2, -9))
 
     // IEEE variants
     cetz.draw.set-style(zap: (variant: "ieee"))
@@ -20,6 +21,7 @@
     tunnel("d4_ieee", (3, -4.5), (5, -4.5))
     zener("d5_ieee", (3, -6), (5, -6))
     schottky("d6_ieee", (3, -7.5), (5, -7.5))
+    ccdiode("d7_ieee", (3, -9), (5, -9))
 })
 
 // Test styling
