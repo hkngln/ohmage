@@ -1010,14 +1010,12 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 
     diode("b1", (0, 0), (3, 0))
     diode("b2", (4, 0), (7, 0), variant: "ieee")
-    diode("b3", (8, 0), (11, 0), variant: "alt")
 })
 ```)[
     #zap.circuit({
         import zap: *
         diode("b1", (0, 0), (3, 0))
         diode("b2", (4, 0), (7, 0), variant: "ieee")
-        diode("b3", (8, 0), (11, 0), variant: "alt")
     })
 ]
 
@@ -1057,6 +1055,16 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
             import zap: *
 
             schottky("b1", (0, 0), (3, 0))
+        }),
+    ),
+    // constant-current
+    `ccdiode`,
+    `ccdiode`,
+    html.frame(
+        zap.circuit({
+            import zap: *
+
+            ccdiode("b1", (0, 0), (3, 0))
         }),
     ),
     // led
@@ -1166,7 +1174,6 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     import zap: *
 
     opamp("o1", (0, 0))
-    opamp("o2", (5, 0), variant: "ieee")
 })
 ```)[
     #zap.circuit({
@@ -1174,12 +1181,6 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
         import cetz.draw: *
         opamp("o1", (0, 0))
         set-style(zap: (stub: (length: 0.4)))
-        opamp("o2", (5, 0), variant: "ieee")
-        wstub("o2.minus", label: "minus")
-        wstub("o2.plus", label: "plus")
-        nstub("o2.v", label: "v")
-        sstub("o2.g", label: "g")
-        estub("o2.out", label: "out")
         wstub("o1.minus", label: "minus")
         wstub("o1.plus", label: "plus")
         nstub("o1.v", label: "v")
