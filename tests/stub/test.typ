@@ -6,8 +6,8 @@
 #test({
     import zap: *
     cetz.draw.circle((0, 0), name: "c", stroke: red, radius: .2)
-    nstub("c.north", label: $alpha_n$)
-    wstub("c.west", label: $alpha_w$)
-    sstub("c.south", label: $alpha_s$)
-    estub("c.east", label: $alpha_e$)
+    nstub("c.north", label: $alpha_n$, n: "o-*")
+    wstub("c.west", label: $alpha_w$, n: "o-*")
+    sstub("c.south", label: $alpha_s$, n: "o-*")
+    estub("c.east", label: $alpha_e$, n: "o-*")
 })
