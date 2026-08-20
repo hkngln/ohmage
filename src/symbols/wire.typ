@@ -1,3 +1,4 @@
+#import "node.typ": node
 #import "/src/deps.typ": cetz
 #import "/src/utils.typ": zigzag
 #import "/src/decorations.typ": current
@@ -14,9 +15,11 @@
 /// - ratio (ratio): position of wire segments
 /// - axis (str): axis of the shape
 /// - i (str | dict): current decoration
+/// - n (str): ends nodes types
 /// - name (str): symbol identifier
 /// -> content
-#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, name: none, ..params) = {
+#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, n: "", name: none, ..params) = {
+    assert(type(n) == str, message: "n must be a string")
     assert(type(bits) == int, message: "bits must be an int")
     assert(params.pos().len() >= 2, message: "wires need at least two nodes")
     assert(type(ratio) in (typst-ratio, int, float, length), message: "ratio must be a ratio, a number or a length")
@@ -37,6 +40,18 @@
             if nodes.len() < 2 { return }
             let generated = zigzag(ctx, nodes, axis, ratio)
             cetz.draw.line(..generated, nodes.last(), name: "line")
+        }
+
+        // Decorative nodes at the ends
+        if "*-" in n {
+            node(none, nodes.first())
+        } else if "o-" in n {
+            node(none, nodes.first(), fill: false)
+        }
+        if "-*" in n {
+            node(none, nodes.last())
+        } else if "-o" in n {
+            node(none, nodes.last(), fill: false)
         }
 
         // Multi-bits wiring by displaying a slash with a number
