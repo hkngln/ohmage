@@ -18,10 +18,10 @@
 /// - n (str): ends nodes types
 /// - name (str): symbol identifier
 /// -> content
-#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, n: "", name: none, ..params) = {
-    assert(type(n) == str, message: "n must be a string")
+#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, n: none, name: none, ..params) = {
     assert(type(bits) == int, message: "bits must be an int")
     assert(params.pos().len() >= 2, message: "wires need at least two nodes")
+    assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
     assert(type(ratio) in (typst-ratio, int, float, length), message: "ratio must be a ratio, a number or a length")
     assert(shape in ("direct", "zigzag", "dodge"), message: "shape must be 'direct', 'zigzag' or 'dodge'")
 
@@ -43,15 +43,17 @@
         }
 
         // Decorative nodes at the ends
-        if "*-" in n {
-            node(none, nodes.first())
-        } else if "o-" in n {
-            node(none, nodes.first(), fill: false)
-        }
-        if "-*" in n {
-            node(none, nodes.last())
-        } else if "-o" in n {
-            node(none, nodes.last(), fill: false)
+        if n != none {
+            if "*-" in n {
+                node(none, nodes.first())
+            } else if "o-" in n {
+                node(none, nodes.first(), fill: false)
+            }
+            if "-*" in n {
+                node(none, nodes.last())
+            } else if "-o" in n {
+                node(none, nodes.last(), fill: false)
+            }
         }
 
         // Multi-bits wiring by displaying a slash with a number
