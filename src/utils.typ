@@ -83,3 +83,12 @@
     }
     return generated
 }
+
+/// Sets global style of zap components.
+/// Behaves similar to `cetz.draw.set-style`, but only applies to zap.
+///
+/// Warning: name is subject to change!
+#let set-zap-style(..styles) = {
+  assert(styles.pos() == (), message: "Only named arguments are supported")
+  cetz.draw.set-style(zap: styles.named())
+}
