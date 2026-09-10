@@ -380,12 +380,12 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 
 = Annotations <annotations>
 
-As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also directly draw shapes on it.
+As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also directly draw shapes on it. Be sure to use the CeTZ version provided by zap to avoid version conflicts.
 
 #schema(code: ```typst
-#import "@preview/cetz:0.5.2": draw
 
 #zap.circuit({
+    // exports the correct version of cetz
     import zap: *
 
     // classic circuit
@@ -393,9 +393,9 @@ As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also direc
     resistor("r1", "v1.out", (rel: (3, 0)), i: $i_1$)
 
     // annotations
-    draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
-    draw.content("rect.north", text(fill: red)[This is a rectangle], anchor: "south")
-    draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
+    cetz.draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
+    cetz.draw.content("rect.north", text(fill: red)[This is a rectangle], anchor: "south")
+    cetz.draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
 })
 ```)[
     #zap.circuit({
@@ -462,7 +462,7 @@ If you wish to change the default appearance of *all symbols of a specific type*
 #zap.circuit({
     import zap: *
 
-    set-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
+    set-zap-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
 
     resistor("r1", (0, 0), (3, 0))
     heater("r2", (3, 0), (6, 0))
@@ -470,7 +470,8 @@ If you wish to change the default appearance of *all symbols of a specific type*
 ```)[
     #zap.circuit({
         import zap: *
-        cetz.draw.set-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
+        set-zap-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
+
         resistor("r1", (0, 0), (3, 0))
         heater("r2", (3, 0), (6, 0))
     })
