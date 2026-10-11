@@ -1,5 +1,12 @@
 # Zap for Typst
 
+>[!WARNING]
+>**This package is no longer maintained.**
+>
+>Sadly, I don't have enough time to do all the things I wanted to explore with bone...
+>
+>Feel free to fork it, but please don't forget to mention it along with all the contributors that helped building it so far!
+
 **Zap** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike LaTeX packages, its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
 
 [Documentation](https://zap.grangelouis.ch) – [Examples](https://codeberg.org/grangelouis/zap/src/branch/main/examples)
