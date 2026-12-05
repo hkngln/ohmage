@@ -7,7 +7,7 @@
 
 **Ohmage** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike LaTeX packages, its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
 
-[Documentation](https://github.com/hkngln/ohmage) – [Examples](https://github.com/hkngln/ohmage/blob/main/examples)
+[Documentation](https://github.com/hkngln/ohmage) – [Symbol catalog](SYMBOLS.md) – [Examples](https://github.com/hkngln/ohmage/blob/main/examples)
 
 ## Examples
 
