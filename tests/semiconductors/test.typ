@@ -10,6 +10,7 @@
     tvs("t2", (0, -3), (2, -3), bidirectional: true)
     diac("d1", (0, -4.5), (2, -4.5))
     triac("q1", (0, -6), (2, -6))
+    scr("s1", (0, -9), (2, -9))
     pvcell("p1", (0, -7.5), (2, -7.5))
 
     cetz.draw.set-style(ohmage: (variant: "ieee"))
@@ -18,6 +19,7 @@
     tvs("t4", (3, -3), (5, -3), bidirectional: true)
     diac("d2", (3, -4.5), (5, -4.5))
     triac("q2", (3, -6), (5, -6))
+    scr("s2", (3, -9), (5, -9))
     pvcell("p2", (3, -7.5), (5, -7.5), variant: "ansi")
 })
 

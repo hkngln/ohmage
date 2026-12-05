@@ -130,6 +130,27 @@
     symbol("diode", name, node, draw: draw, ..params)
 }
 
+/// SCR (thyristor): diode with a gate lead leaving the cathode side
+///
+/// - name (str): symbol unique identifier
+/// - node (coordinate): symbol position coordinates
+/// -> content
+#let scr(name, node, ..params) = {
+    let draw(ctx, position, style) = {
+        let r = style.radius
+        translate((-r / 4, 0))
+        interface((-r / 2, -r), (r, r), io: position.len() < 2)
+        set-style(stroke: style.stroke)
+        diode-triangle((0, 0), style)
+        if style.variant == "iec" { line((-r / 2, 0), (r, 0)) }
+        line((r, style.width), (r, -style.width))
+        anchor("gate", (r + 0.35, -style.width - 0.35))
+        anchor("g", "gate")
+        line((r, -style.width), "gate")
+    }
+    symbol("diode", name, node, draw: draw, ..params)
+}
+
 // Bar half-spacing `a` and triangle half-height `h` of the antiparallel pair
 #let antiparallel-dims(style) = (0.75 * style.radius, calc.sqrt(3) / 2 * style.radius)
 
