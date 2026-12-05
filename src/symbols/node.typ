@@ -4,12 +4,12 @@
 
 /// Node symbol to use on a canvas
 ///
-/// - name (str): symbole unique identifier
+/// - name (str | none): symbole unique identifier
 /// - position (coordinate): symbol position coordinate
 /// - fill (bool): whether to fill the node circle
 /// -> content
 #let node(name, position, fill: true, label: none, ..params) = {
-    assert(type(name) == str, message: "node name must be a string")
+    assert(name == none or type(name) == str, message: "node name must be a string or none")
 
     on-layer(1, ctx => {
         let style = cetz.styles.resolve(ctx.style.ohmage, root: "node")

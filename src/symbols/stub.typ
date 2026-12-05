@@ -9,9 +9,10 @@
 ///
 /// - node (coordinate): stub position coordinates
 /// - dir ('north' | 'east' | 'south' | 'west'): direction of the stub
+/// - n (str): ends nodes types
 /// - invert (bool | 'wedge'): displays a bubble/wedge at the origin
 /// -> content
-#let stub(node, dir: "north", invert: false, ..params) = {
+#let stub(node, dir: "north", n: none, invert: false, ..params) = {
     assert(params.pos().len() == 0, message: "stub must have exactly one node")
     assert(invert in (true, false, "wedge"), message: "invert should be boolean or 'wedge'")
 
@@ -40,7 +41,7 @@
 
         interface((0, 0), diff.at(1), io: false)
 
-        wire((0, 0), diff.at(0))
+        wire((0, 0), diff.at(0), n: n)
 
         if invert == true {
             let r = ctx.style.ohmage.invert.radius
