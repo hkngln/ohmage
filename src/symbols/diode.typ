@@ -144,9 +144,11 @@
         diode-triangle((0, 0), style)
         if style.variant == "iec" { line((-r / 2, 0), (r, 0)) }
         line((r, style.width), (r, -style.width))
-        anchor("gate", (r + 0.35, -style.width - 0.35))
+        // Gate leaves the cathode where the triangle tip meets the bar, then runs perpendicular to the axis
+        let knee = (r + 0.3, -0.3)
+        anchor("gate", (r + 0.3, -0.75))
         anchor("g", "gate")
-        line((r, -style.width), "gate")
+        line((r, 0), knee, "gate")
     }
     symbol("diode", name, node, draw: draw, ..params)
 }
@@ -188,9 +190,11 @@
         set-style(stroke: style.stroke)
         antiparallel(position, style)
         let (a, h) = antiparallel-dims(style)
-        anchor("gate", (a + 2 * h, -4 * h))
+        // Gate leaves the MT1 side at the axis, like the SCR gate, then runs perpendicular to it
+        let knee = (a + 0.3, -0.3)
+        anchor("gate", (a + 0.3, -2 * h - 0.3))
         anchor("g", "gate")
-        line((a, -2 * h), "gate")
+        line((a, 0), knee, "gate")
     }
     symbol("diode", name, node, draw: draw, ..params)
 }
