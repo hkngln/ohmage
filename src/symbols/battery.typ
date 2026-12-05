@@ -1,5 +1,6 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
+#import "/src/mini.typ": radiation-arrows
 #import cetz.draw: line, on-layer, rect, set-style
 
 /// Battery symbol to use inside a circuit
@@ -56,3 +57,20 @@
 
 #let cell(name, node, ..params) = battery(name, node, ..params, cells: 1)
 #let multicell(name, node, ..params) = battery(name, node, ..params, cells: "multi")
+
+/// Photovoltaic (solar) cell: a single cell with incoming light arrows
+///
+/// - name (str): symbol unique identifier
+/// - node (coordinate): symbol position coordinates
+/// -> content
+#let pvcell(name, node, ..params) = {
+    let draw(ctx, position, style) = {
+        set-style(stroke: style.stroke)
+        let width = style.distance
+        line((-width / 2, -style.minus-width / 2), (rel: (0, style.minus-width)))
+        line((width / 2, -style.plus-width / 2), (rel: (0, style.plus-width)))
+        interface((-width / 2, -style.plus-width / 2), (width / 2, style.plus-width / 2), io: position.len() < 2)
+        radiation-arrows((-0.05, style.plus-width / 2 + 0.05), reversed: true)
+    }
+    symbol("battery", name, node, draw: draw, ..params)
+}
