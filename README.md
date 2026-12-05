@@ -1,6 +1,5 @@
 # Ohmage
 
-> [!NOTE]
 > **Ohmage is a fork of [Zap](https://codeberg.org/grangelouis/zap)** by [Louis Grange](https://codeberg.org/grangelouis). Zap is no longer maintained, so I picked it up to keep it going.
 >
 > The original design and symbols are the work of Louis Grange and the [Zap contributors](https://codeberg.org/grangelouis/zap/activity/contributors). Ohmage starts from Zap 0.6.0 and keeps its full commit history.
@@ -48,4 +47,4 @@ Contributions are welcome, whether it's a new symbol, a fix or a better example.
 
 ## Legal
 
-Ohmage is licensed under [MIT](https://github.com/hkngln/ohmage/blob/main/LICENSE). The symbols are drawn from scratch. They follow IEC and IEEE conventions for familiarity, but Ohmage is not affiliated with or certified by any standards body, so check the official standards when your work has to comply with them.
+Ohmage is licensed under [MIT](LICENSE). The symbols are drawn from scratch. They follow IEC and IEEE conventions for familiarity, but Ohmage is not affiliated with or certified by any standards body, so check the official standards when your work has to comply with them.
