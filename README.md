@@ -1,52 +1,51 @@
-# Ohmage for Typst
+# Ohmage
 
->[!NOTE]
->**Ohmage is a fork of [Zap](https://codeberg.org/grangelouis/zap)** by [Louis Grange](https://codeberg.org/grangelouis), continued after the original project stopped being maintained.
+> [!NOTE]
+> **Ohmage is a fork of [Zap](https://codeberg.org/grangelouis/zap)** by [Louis Grange](https://codeberg.org/grangelouis). Zap is no longer maintained, so I picked it up to keep it going.
 >
->All credit for the original design and symbols goes to Louis Grange and the [Zap contributors](https://codeberg.org/grangelouis/zap/activity/contributors). Ohmage starts from Zap 0.6.0 and keeps its full commit history.
+> The original design and symbols are the work of Louis Grange and the [Zap contributors](https://codeberg.org/grangelouis/zap/activity/contributors). Ohmage starts from Zap 0.6.0 and keeps its full commit history.
 
-**Ohmage** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike LaTeX packages, its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
+Ohmage draws electronic circuit diagrams in Typst. The symbols follow IEC and IEEE/ANSI conventions, and the syntax stays out of your way: you place a component between two points, name it, and connect the next one to its pins.
 
-[Documentation](https://github.com/hkngln/ohmage) – [Symbol catalog](SYMBOLS.md) – [Examples](https://github.com/hkngln/ohmage/blob/main/examples)
+[Symbol catalog](https://github.com/hkngln/ohmage/blob/main/SYMBOLS.md) · [Examples](https://github.com/hkngln/ohmage/tree/main/examples) · [Changelog](https://github.com/hkngln/ohmage/releases)
 
-## Examples
-
-You can find the full list of examples [here](https://github.com/hkngln/ohmage/blob/main/examples).
-
-### Operational amplifier
-
-![Operational amplifier example](https://github.com/hkngln/ohmage/raw/main/examples/example1.svg)
-
-### MicroController Unit
- 
-![MicroController Unit example](https://github.com/hkngln/ohmage/raw/main/examples/example2.svg)
-
-### Logic circuit
-
-![Logic circuit example](https://github.com/hkngln/ohmage/raw/main/examples/example3.svg)
-
-## Quick usage
+## Quick start
 
 ```typst
 #import "@preview/ohmage:26.12.0"
 
 #ohmage.circuit({
     import ohmage: *
-    
-    // Here is a minimalist example
+
     node("B", (0, 0))
     resistor("r1", "B", (rel: (0, 4)), i: $i_1$)
 })
 ```
 
-## Online documentation
+Every symbol takes a name and one or two points. Two-point symbols such as resistors and diodes expose `in` and `out`; one-point symbols such as transistors and op-amps expose their pins, for example `"q1.b"` for a transistor's base. Pass `variant: "ieee"` to switch a symbol, or the whole circuit, from the default IEC style.
 
-You can find the full documentation 📚 [available online](https://github.com/hkngln/ohmage). It provides comprehensive guides, a detailed list of components, styling options, and example codes to get you started easily.
+## Examples
+
+### Operational amplifier
+
+![Operational amplifier example](https://github.com/hkngln/ohmage/raw/main/examples/example1.svg)
+
+### Microcontroller
+
+![Microcontroller example](https://github.com/hkngln/ohmage/raw/main/examples/example2.svg)
+
+### Logic circuit
+
+![Logic circuit example](https://github.com/hkngln/ohmage/raw/main/examples/example3.svg)
+
+## What's in it
+
+Around 90 symbols: passives, diodes and thyristors, BJTs, MOSFETs and JFETs, sources and grounds, op-amps, ADCs and DACs, flip-flops, logic gates, meters and switches. The [symbol catalog](https://github.com/hkngln/ohmage/blob/main/SYMBOLS.md) shows each one in IEC and IEEE style next to the code that draws it. If something is missing, you can build your own symbol with `symbol` and `interface`, the same way the built-in ones are made in [`src/symbols`](https://github.com/hkngln/ohmage/tree/main/src/symbols).
 
 ## Contributing
 
-I highly welcome contributions 🌱! Creating and maintaining Ohmage takes time and love. If you'd like to help, check out the [contribution procedure](https://github.com/hkngln/ohmage/blob/main/CONTRIBUTING.md) and join the journey 🤩!
+Contributions are welcome, whether it's a new symbol, a fix or a better example. Please read the [contribution guide](https://github.com/hkngln/ohmage/blob/main/CONTRIBUTING.md) first; it explains the branch flow and how the symbol catalog is generated.
 
-## Legal disclaimer
+## Legal
 
-This project is an independent, open-source library licensed under [MIT](https://github.com/hkngln/ohmage/blob/main/LICENSE) with symbols generated algorithmically from scratch. While inspired by international conventions (IEC, IEEE) for compatibility, Ohmage is **not affiliated with or certified by** any standards body. These are stylistic approximations for illustration. For safety-critical or regulatory compliance, please consult official standards and [create custom symbols](https://github.com/hkngln/ohmage#custom).
+Ohmage is licensed under [MIT](https://github.com/hkngln/ohmage/blob/main/LICENSE). The symbols are drawn from scratch. They follow IEC and IEEE conventions for familiarity, but Ohmage is not affiliated with or certified by any standards body, so check the official standards when your work has to comply with them.
