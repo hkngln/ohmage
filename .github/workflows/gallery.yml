@@ -4,7 +4,7 @@ name: Symbol gallery
 # and commits the result back so the catalog never drifts from the code.
 on:
   push:
-    branches: [main]
+    branches: [dev]
     paths:
       - "src/**"
       - "docs/gallery/**"
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # Pinned: SVG output changes between Typst releases and would churn the diff
-      - uses: typst-community/setup-typst@v4
+      - uses: typst-community/setup-typst@48aeee7543d37f01afd1ffb27307dc277387ba13 # v4.3.1
         with:
           typst-version: "0.15.1"
 

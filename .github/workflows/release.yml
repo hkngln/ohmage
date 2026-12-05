@@ -1,0 +1,58 @@
+name: Release
+
+# Every merge of dev into main is a release. The version is CalVer YY.M.N
+# (N counts releases within the month, from 0). Typst requires semver-shaped
+# versions without leading zeros, so the month is not zero-padded.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute version
+        id: version
+        run: |
+          year=$(date -u +%y)
+          month=$(date -u +%-m)
+          count=$(git tag -l "v$year.$month.*" | wc -l | tr -d ' ')
+          echo "value=$year.$month.$count" >> "$GITHUB_OUTPUT"
+
+      - name: Bump version references
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          sed -i -E "s/^version = \".*\"/version = \"$VERSION\"/" typst.toml
+          sed -i -E "s/@preview\/ohmage:[0-9]+\.[0-9]+\.[0-9]+/@preview\/ohmage:$VERSION/g" README.md docs/main.typ
+
+      - name: Commit, tag and publish
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: release v$VERSION"
+          git tag "v$VERSION"
+          git push origin main "v$VERSION"
+          gh release create "v$VERSION" --title "v$VERSION" --generate-notes
+
+      # Bring the version bump back so dev never conflicts with main on typst.toml
+      - name: Merge main back into dev
+        run: |
+          git checkout dev
+          git merge --no-edit main
+          git push origin dev
