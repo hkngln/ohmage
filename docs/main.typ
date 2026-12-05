@@ -1,21 +1,21 @@
 #import "@preview/manifesto:0.2.0": example, info, schema, template, warning
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 #import "/examples/example2.typ": canvas as ex
 #import "/src/deps.typ": cetz
 
-#set document(title: [Zap – circuit diagrams for Typst], description: [])
+#set document(title: [Ohmage – circuit diagrams for Typst], description: [])
 
 #show: it => template(it, toml: toml("/typst.toml"))
 
-#example(title: "0.6.0 release")[
-    After almost a year, *Zap 0.6.0 is finally on Typst Universe*! It comes with new stunning symbols, bug fixes, a new documentation website and a very robust styling and coordinate system.
+#example(title: "Ohmage, a fork of Zap")[
+    *Ohmage* continues #link("https://codeberg.org/grangelouis/zap")[Zap] by Louis Grange and its contributors, starting from Zap 0.6.0. Zap 0.6.0 brought new stunning symbols, bug fixes, a new documentation website and a very robust styling and coordinate system.
 
     ==== New symbols
 
     New variants of voltage sources, lamps, IEEE-styled logic gates, battery cells and piezoelectric devices.
 
-    #schema(zap.circuit({
-        import zap: *
+    #schema(ohmage.circuit({
+        import ohmage: *
         vsource("v1", (0, 0), (2, 0), current: "tri", label: [vsource])
         lamp("l1", (), (rel: (2, 0)), label: [lamp])
         lnor("l2", (rel: (1, 0)), variant: "ieee", label: [lnor (IEEE)])
@@ -31,48 +31,48 @@
 
     The next priorities are robust decorations (incl. standalone) and symbol anchors.
 
-    There is so much more!  For a complete list please check the #link("https://codeberg.org/grangelouis/zap/releases")[release notes]. Thank you to all the contributors ♥
+    There is so much more!  For a complete list please check the #link("https://github.com/hkngln/ohmage/releases")[release notes]. Thank you to all the contributors ♥
 ]
 
 = Introduction <introduction>
 
 == About the project <about>
 
-I initiated Zap in 2025 during my microengineering studies at #link("https://epfl.ch/en")[EPFL] (Federal Institute of Technology, Lausanne) in Switzerland 🇨🇭. I aim to leverage my engineering background to create a tool that is both powerful and a pleasure to use.
+I initiated Ohmage in 2025 during my microengineering studies at #link("https://epfl.ch/en")[EPFL] (Federal Institute of Technology, Lausanne) in Switzerland 🇨🇭. I aim to leverage my engineering background to create a tool that is both powerful and a pleasure to use.
 
 #schema(
     leftnote: [Example by #link("https://codeberg.org/grangelouis")[\@grangelouis\@codeberg.org]],
     rightnote: link(
-        "https://codeberg.org/grangelouis/zap/src/branch/main/examples/example2.typ",
+        "https://github.com/hkngln/ohmage/blob/main/examples/example2.typ",
     )[Source code],
     ex,
 )
 
 == Philosophy <philosophy>
 
-This project tries to establish *a new foundation*. Zap is built around two core principles:
+This project tries to establish *a new foundation*. Ohmage is built around two core principles:
 1. *Keep functions clean and intuitive*. This ensures the library is easy to use, requiring minimal code while remaining highly customizable. Users can take advantage of Typst's modernity, avoiding the need to input overly complex symbols or lengthy commands.
-2. *Always rely on standard-inspired symbols when possible*. With Zap, you get direct access to symbols inspired by international standards used in industry.
+2. *Always rely on standard-inspired symbols when possible*. With Ohmage, you get direct access to symbols inspired by international standards used in industry.
 
-    Purely aesthetic symbol variations are therefore excluded, as this project is focusing on making the standard symbols visually excellent. This ensures your circuits will be understandable by anyone, anywhere. Of course, I know this might be a constraint, so Zap will always give you the freedom to create your own #link("#custom-symbols")[custom symbols].
+    Purely aesthetic symbol variations are therefore excluded, as this project is focusing on making the standard symbols visually excellent. This ensures your circuits will be understandable by anyone, anywhere. Of course, I know this might be a constraint, so Ohmage will always give you the freedom to create your own #link("#custom-symbols")[custom symbols].
 
 == Contributors <contributors>
 
-Special thanks to all the #link("https://codeberg.org/grangelouis/zap/activity/contributors")[contributors] who bring amazing features and bug fixes.
+Special thanks to all the #link("https://github.com/hkngln/ohmage/graphs/contributors")[contributors] who bring amazing features and bug fixes.
 
 #info(
     title: "How to contribute?",
-)[Contributions are very welcome, and it's very easy to set up. You can find more information on how to start on the dedicated #link("https://codeberg.org/grangelouis/zap/src/branch/main/CONTRIBUTING.md")[contribution guidelines].]
+)[Contributions are very welcome, and it's very easy to set up. You can find more information on how to start on the dedicated #link("https://github.com/hkngln/ohmage/blob/main/CONTRIBUTING.md")[contribution guidelines].]
 
 = Getting started <getting-started>
 
-After this quick introduction, let's get started! You can start using Zap simply by adding the following import at the top of your Typst file. It will automatically install the library from Typst Universe.
+After this quick introduction, let's get started! You can start using Ohmage simply by adding the following import at the top of your Typst file. It will automatically install the library from Typst Universe.
 
 ```typst
-#import "@preview/zap:0.6.0"
+#import "@preview/ohmage:0.1.0"
 
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     isource("i1", (0, 0), (5, 0))
 })
@@ -80,7 +80,7 @@ After this quick introduction, let's get started! You can start using Zap simply
 
 #info(
     title: "Development version testing",
-)[If you need features or symbols only available in a future release, you can try the development version by downloading the `main` branch of the #link("https://codeberg.org/grangelouis/zap")[repository] and following the #link("https://github.com/typst/packages#local-packages")[`local` namespace setup].]
+)[If you need features or symbols only available in a future release, you can try the development version by downloading the `main` branch of the #link("https://github.com/hkngln/ohmage")[repository] and following the #link("https://github.com/typst/packages#local-packages")[`local` namespace setup].]
 = Positioning <positioning>
 
 The most important part of this library is to know how to position your symbols within your circuit, as it can make your experience a lot more pleasant.
@@ -88,8 +88,8 @@ The most important part of this library is to know how to position your symbols 
 You can choose to either attach your symbols to a single node, or place them between two nodes. If you choose the latest option, wires will be automatically placed between the nodes, like below.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     // using one node ...
     resistor("r1", (-2, 0))
@@ -98,8 +98,8 @@ You can choose to either attach your symbols to a single node, or place them bet
     resistor("r2", (1, 0), (4, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (-2, 0))
         resistor("r2", (1, 0), (4, 0))
     })
@@ -111,14 +111,14 @@ You can also customize the position of the symbol alongside the wire using the `
 
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     resistor("r1", (0, 0), (3, 0), position: 70%)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (0, 0), (3, 0), position: 70%)
     })
 ]
@@ -130,15 +130,15 @@ The `position` parameter also accepts a distance, which is always relative to th
 If you would like to display your component upside-down (vertically and/or horizontally), it is possible to mirror it using the `scale` parameter.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     nobutton("b1", (0, 0), (3, 0))
     nobutton("b2", (3, 0), (6, 0), scale: (y: -1))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         nobutton("b1", (0, 0), (3, 0))
         nobutton("b2", (3, 0), (6, 0), scale: (y: -1))
     })
@@ -151,15 +151,15 @@ Sometimes, you just want to connect one symbol to another without worrying about
 The name provided as the first argument acts as an identifier for the symbol. If we draw a `resistor` identified as `r1`, we can attach a voltage source to its `out` anchor like below.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     resistor("r1", (0, 0), (3, 0))
     vsource("v1", "r1.out", (3, 3))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (0, 0), (3, 0))
         vsource("v1", "r1.out", (3, 3))
     })
@@ -172,14 +172,14 @@ A list of available named anchors is available on each #link(<resistor>)[symbols
 You can also use the `node` symbol instead of anchors. They work pretty much the same, but nodes are visible on the circuit.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     node("n1", (0, 0), label: "MyNode")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         node("n1", (0, 0), label: "MyNode")
     })
 ]
@@ -187,14 +187,14 @@ You can also use the `node` symbol instead of anchors. They work pretty much the
 It's also possible to display nodes directly when calling your symbol, and they will represent the `in` and `out` anchors.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     resistor("r1", (1, 0), (4, 0), n: "*-*")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (1, 0), (4, 0), n: "*-*")
     })
 ]
@@ -210,8 +210,8 @@ Coordinates are fully managed by CeTZ, and you'll find a very extensive list of 
 You can easily define a new coordinate with the perpendicular position between 2 other coordinates.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     node("n0", (0, 0), label: "O")
     node("n1", (3, -1), label: "A")
@@ -220,8 +220,8 @@ You can easily define a new coordinate with the perpendicular position between 2
     node("n2", ((0, 0), "-|", "n1"), label: "P")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         node("n0", (0, 0), label: "O")
         node("n1", (3, -1), label: "A")
         node("n2", ((0, 0), "-|", "n1"), label: "P")
@@ -235,8 +235,8 @@ You can also define the new coordinate using a previously defined anchor.
 In the example below, we want to point `r2` to the `out` anchor of `r1`, but a little bit on the right.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     // relative to the previous coordinate, here (1, 0)
     resistor("r1", (1, 0), (rel: (3, 0)))
@@ -245,8 +245,8 @@ In the example below, we want to point `r2` to the `out` anchor of `r1`, but a l
     resistor("r2", (5, -3), (rel: (1, 0), to: "r1.out"))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (1, 0), (rel: (3, 0)))
         resistor("r2", (5, -3), (rel: (1, 0), to: "r1.out"))
     })
@@ -257,8 +257,8 @@ In the example below, we want to point `r2` to the `out` anchor of `r1`, but a l
 Finally, you can also reference the latest used coordinate you declared using `()`.
 
 ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
     resistor("r1", (1, 0), (rel: (3, 0)))
     resistor("r2", (), (rel: (3, 0)))
 })
@@ -271,14 +271,14 @@ Note that `(rel: (3, 0))` is in fact a shortcut for `(rel: (3, 0), to: ())`.
 You can name your symbols by giving them a label using the `label` parameter.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     heater("h1", (1, 0), (4, 0), label: $R$)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         heater("h1", (1, 0), (4, 0), label: $R$)
     })
 ]
@@ -286,15 +286,15 @@ You can name your symbols by giving them a label using the `label` parameter.
 Sometimes, the label is not displayed where you want (like in the middle of another symbol). In that case, you can just give a dictionary to customize this behavior.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     heater("h1", (1, 0), (4, 0), label: $R$)
     heater("h2", (5, 0), (8, 0), label: (content: $R$, anchor: "south", distance: 0pt))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         heater("h1", (1, 0), (4, 0), label: $R$)
         heater("h2", (5, 0), (8, 0), label: (content: $R$, anchor: "south", distance: 0pt))
     })
@@ -305,14 +305,14 @@ Sometimes, the label is not displayed where you want (like in the middle of anot
 You can add labels for current, voltage, or generic flow to your symbols using the `i` (current), `u` (voltage), or `f` (flow) parameters, which accept either a string for a simple label or a dictionary for more detailed customization.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     vsource("v1", (1, 0), (5, 0), u: $u_1$, i: $i_1$)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         vsource("v1", (1, 0), (5, 0), u: $u_1$, i: $i_1$)
     })
 ]
@@ -321,8 +321,8 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 
 #schema(
     code: ```typst
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
 
         // simple current
         isource("v1", (1, 0), (4, 0), i: $i_1$)
@@ -331,8 +331,8 @@ You can add labels for current, voltage, or generic flow to your symbols using t
         isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
     })
     ```,
-    zap.circuit({
-        import zap: *
+    ohmage.circuit({
+        import ohmage: *
         isource("v1", (1, 0), (4, 0), i: $i_1$)
         isource("v1", (5, 0), (8, 0), i: (content: $i_1$, anchor: "west", invert: true, distance: 17pt, label-distance: 15pt))
     }),
@@ -341,8 +341,8 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 == Voltage <voltage>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     // simple voltage
     vsource("v1", (1, 0), (4, 0), u: $u_1$)
@@ -351,8 +351,8 @@ You can add labels for current, voltage, or generic flow to your symbols using t
     vsource("v1", (5, 0), (8, 0), u: (content: $u_1$, anchor: "south-west", label-distance: 8pt, distance: 17pt))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         vsource("v1", (1, 0), (4, 0), u: $u_1$)
         vsource("v1", (5, 0), (8, 0), u: (content: $u_1$, anchor: "south-west", label-distance: 8pt, distance: 17pt))
     })
@@ -361,8 +361,8 @@ You can add labels for current, voltage, or generic flow to your symbols using t
 == Flow <flow>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     // simple flow
     vsource("v1", (1, 0), (4, 0), f: $f_1$)
@@ -371,8 +371,8 @@ You can add labels for current, voltage, or generic flow to your symbols using t
     vsource("v1", (5, 0), (8, 0), f: (content: $f_1$, anchor: "south-west", label-distance: -20pt, distance: 17pt))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         vsource("v1", (1, 0), (4, 0), f: $f_1$)
         vsource("v1", (5, 0), (8, 0), f: (content: $f_1$, anchor: "south-west", label-distance: -20pt, distance: 17pt))
     })
@@ -385,8 +385,8 @@ As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also direc
 #schema(code: ```typst
 #import "@preview/cetz:0.5.2": draw
 
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     // classic circuit
     vsource("v1", (1, 0), (1, 3), u: $u_1$)
@@ -398,8 +398,8 @@ As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also direc
     draw.line((2, 2), (4, 0), mark: (end: ">", fill: purple), stroke: purple + .8pt)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         vsource("v1", (1, 0), (1, 3), u: $u_1$)
         resistor("r1", "v1.out", (rel: (3, 0)), i: $i_1$)
         cetz.draw.rect((0.7, 2.5), (4, 4), stroke: (dash: "dashed", thickness: .8pt, paint: red), name: "rect")
@@ -413,8 +413,8 @@ As the `circuit` is just a boosted version of CeTZ' `canvas`, you can also direc
 Sometimes, you'll just want to add a small wire with a label to show an entry point. Stubs do just that, in any *vertical or horizontal* direction you want.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     mcu("m1", (0, 0), pins: 10, label: "ESP32", fill: green.lighten(80%), stroke: none)
     wstub("m1.pin2", label: "PORTB2") // or stub(..., dir: "west")
@@ -422,8 +422,8 @@ Sometimes, you'll just want to add a small wire with a label to show an entry po
     estub("m1.pin9", label: "PORTD5", invert: "wedge", length: 0.5)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         mcu("m1", (0, 0), pins: 10, label: "ESP32", fill: green.lighten(80%), stroke: none)
         wstub("m1.pin2", label: "PORTB2")
         estub("m1.pin6", label: "PORTC2", invert: true)
@@ -438,29 +438,29 @@ To simplify your code, you can use `nstub`, `sstub`, `estub`, and `wstub` for qu
 If you want to customize the appearance of a *single symbol* instance, rather than all, simply use the various `params` optional arguments.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     resistor("r1", (0, 0), (3, 0))
     resistor("r2", (3, 0), (6, 0), variant: "ieee", stroke: 1pt + red)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (0, 0), (3, 0))
         resistor("r2", (3, 0), (6, 0), variant: "ieee", stroke: 1pt + red)
     })
 ]
 
-#info[As the list of available styles for each component is too long, it is only available in the #link("https://codeberg.org/grangelouis/zap/src/branch/main/src/styles.typ")[source code].]
+#info[As the list of available styles for each component is too long, it is only available in the #link("https://github.com/hkngln/ohmage/blob/main/src/styles.typ")[source code].]
 
 == Global <styling-global>
 
-If you wish to change the default appearance of *all symbols of a specific type* throughout the same circuit, Zap supports the `set-style` method from CeTZ.
+If you wish to change the default appearance of *all symbols of a specific type* throughout the same circuit, Ohmage supports the `set-style` method from CeTZ.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     set-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
 
@@ -468,8 +468,8 @@ If you wish to change the default appearance of *all symbols of a specific type*
     heater("r2", (3, 0), (6, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         cetz.draw.set-style(resistor: (stroke: red, scale: (x: 0.5, y: 1.5)))
         resistor("r1", (0, 0), (3, 0))
         heater("r2", (3, 0), (6, 0))
@@ -485,11 +485,11 @@ As industries have become more interconnected through globalization, numerous st
 - *JIS C 0617* — The official Japanese standard, largely harmonized with the international IEC series.
 - *GB/T 4728* — The official Chinese national standard, also closely aligned with IEC guidelines.
 
-Zap currently supports either `iec` (default) or `ieee` in the `variant` styling parameter.
+Ohmage currently supports either `iec` (default) or `ieee` in the `variant` styling parameter.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     // remember you can use global styling
     // set-style(variant: "ieee")
@@ -498,8 +498,8 @@ Zap currently supports either `iec` (default) or `ieee` in the `variant` styling
     resistor("r2", (3, 0), (6, 0), variant: "ieee")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (0, 0), (3, 0))
         resistor("r2", (3, 0), (6, 0), variant: "ieee")
     })
@@ -510,16 +510,16 @@ Zap currently supports either `iec` (default) or `ieee` in the `variant` styling
 You can choose between squared, zigzag or straight wires using `swire`, `zwire` or `wire`.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     wire((0, 0), (1, 0))
     zwire((2, 0), (4, 2), stroke: blue)
     swire((5, 2), (6, -1), stroke: red)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         wire((0, 0), (1, 0))
         zwire((2, 0), (4, 2), stroke: blue)
         swire((5, 2), (6, -1), stroke: red)
@@ -531,16 +531,16 @@ You can choose between squared, zigzag or straight wires using `swire`, `zwire` 
 The position and axis of the wire can also be altered using the `axis` and `ratio` parameters.
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     wire((0, 0), (1, 0)) // N/A
     zwire((2, 0), (4, 2), stroke: blue, axis: "y", ratio: 80%)
     swire((5, 2), (6, -1), stroke: red, axis: "y")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         wire((0, 0), (1, 0))
         zwire((2, 0), (4, 2), stroke: blue, axis: "y", ratio: 80%)
         swire((5, 2), (6, -1), stroke: red, axis: "y")
@@ -560,14 +560,14 @@ The position and axis of the wire can also be altered using the `axis` and `rati
 If you want to know all the anchors available in a symbol, you can either activate the `debug` mode on a single symbol...
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     resistor("r1", (0, 0), (3, 0), debug: true)
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (0, 0), (3, 0), debug: true)
     })
 ]
@@ -575,34 +575,34 @@ If you want to know all the anchors available in a symbol, you can either activa
 ...or on the whole circuit.
 
 #schema(code: ```typst
-#zap.circuit(debug: true, {
-    import zap: *
+#ohmage.circuit(debug: true, {
+    import ohmage: *
 
     resistor("r1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit(debug: true, {
-        import zap: *
+    #ohmage.circuit(debug: true, {
+        import ohmage: *
         resistor("r1", (0, 0), (3, 0))
     })
 ]
 
 = Available symbols <symbols>
 
-As there is a lot of symbols available in Zap, they have been grouped by their original version. If you're not finding yours here, and think it should be included in the library, please #link("https://codeberg.org/grangelouis/zap/issues/new/choose")[open an issue].
+As there is a lot of symbols available in Ohmage, they have been grouped by their original version. If you're not finding yours here, and think it should be included in the library, please #link("https://github.com/hkngln/ohmage/issues/new")[open an issue].
 
 == Resistor <resistor>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     resistor("r1", (0, 0), (3, 0))
     resistor("r2", (4, 0), (7, 0), variant: "ieee")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         resistor("r1", (0, 0), (3, 0))
         resistor("r2", (4, 0), (7, 0), variant: "ieee")
     })
@@ -619,8 +619,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `heater`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             resistor("r1", (0, 0), (3, 0), heatable: true)
         }),
@@ -630,8 +630,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `potentiometer`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             resistor("r1", (0, 0), (3, 0), adjustable: true)
         }),
@@ -641,8 +641,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `rheostat`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             resistor("r1", (0, 0), (3, 0), variable: true)
         }),
@@ -652,8 +652,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             resistor("r1", (0, 0), (3, 0), sensor: true)
         }),
@@ -663,8 +663,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             resistor("r1", (0, 0), (3, 0), preset: true)
         }),
@@ -674,15 +674,15 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 == Inductor <inductor>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     inductor("i1", (0, 0), (3, 0))
     inductor("i2", (4, 0), (7, 0), variant: "ieee")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         inductor("i1", (0, 0), (3, 0))
         inductor("i2", (4, 0), (7, 0), variant: "ieee")
     })
@@ -699,8 +699,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             inductor("i1", (0, 0), (3, 0), variable: true)
         }),
@@ -710,8 +710,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             inductor("i1", (0, 0), (3, 0), preset: true)
         }),
@@ -721,8 +721,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             inductor("i1", (0, 0), (3, 0), sensor: true)
         }),
@@ -732,14 +732,14 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 == Capacitor <capacitor>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     capacitor("c1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         capacitor("c1", (0, 0), (3, 0))
     })
 ]
@@ -755,8 +755,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             capacitor("c1", (0, 0), (3, 0), variable: true)
         }),
@@ -766,8 +766,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             capacitor("c1", (0, 0), (3, 0), preset: true)
         }),
@@ -777,8 +777,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             capacitor("c1", (0, 0), (3, 0), sensor: true)
         }),
@@ -788,8 +788,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `pcapacitor`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             capacitor("c1", (0, 0), (3, 0), polarized: true)
         }),
@@ -799,14 +799,14 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 == Button <button>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     button("b1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         button("b1", (0, 0), (3, 0))
     })
 ]
@@ -822,8 +822,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `ncbutton`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             button("b1", (0, 0), (3, 0), nc: true)
         }),
@@ -833,8 +833,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `noibutton`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             button("b1", (0, 0), (3, 0), illuminated: true)
         }),
@@ -844,8 +844,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `"standard"`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             button("b1", (0, 0), (3, 0), head: "mushroom")
         }),
@@ -855,8 +855,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             button("b1", (0, 0), (3, 0), latching: true)
         }),
@@ -866,8 +866,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 == Voltage source <vsource>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     vsource("s1", (0, 0), (2, 0))
     vsource("s2", (3, 0), (5, 0), variant: "ieee")
@@ -878,8 +878,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     vsource("s6", (9, -2), (11, -2), current: "rect")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         vsource("b1", (0, 0), (3, 0))
         vsource("b2", (4, 0), (7, 0), variant: "ieee")
 
@@ -901,8 +901,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `dvsource`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             vsource("b1", (0, 0), (3, 0), dependent: true)
         }),
@@ -912,8 +912,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `"dc"`,
     `acvsource`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             vsource("b1", (0, 0), (3, 0), current: "ac")
         }),
@@ -923,15 +923,15 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 == Current source <isource>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     isource("b1", (0, 0), (3, 0))
     isource("b2", (4, 0), (7, 0), variant: "ieee")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         isource("b1", (0, 0), (3, 0))
         isource("b2", (4, 0), (7, 0), variant: "ieee")
     })
@@ -948,8 +948,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     `disource`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             isource("b1", (0, 0), (3, 0), dependent: true)
         }),
@@ -959,16 +959,16 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 == Battery <battery>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     battery("b1", (0, 0), (3, 0))
     battery("b2", (4, 0), (7, 0), cells: "multi")
     cell("b3", (8, 0), (11, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         battery("b1", (0, 0), (3, 0))
         battery("b2", (4, 0), (7, 0), cells: "multi")
         battery("b3", (8, 0), (11, 0), cells: 1)
@@ -985,8 +985,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
             battery("b1", (0, 0), (3, 0), polarity: true)
         }),
     ),
@@ -995,8 +995,8 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
     `2`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
             battery("b1", (0, 0), (3, 0))
         }),
     ),
@@ -1005,15 +1005,15 @@ As there is a lot of symbols available in Zap, they have been grouped by their o
 == Diode <diode>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     diode("b1", (0, 0), (3, 0))
     diode("b2", (4, 0), (7, 0), variant: "ieee")
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         diode("b1", (0, 0), (3, 0))
         diode("b2", (4, 0), (7, 0), variant: "ieee")
     })
@@ -1031,8 +1031,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `zener`,
     `zener`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             zener("b1", (0, 0), (3, 0))
         }),
@@ -1041,8 +1041,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `tunnel`,
     `tunnel`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             tunnel("b1", (0, 0), (3, 0))
         }),
@@ -1051,8 +1051,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `schottky`,
     `schottky`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             schottky("b1", (0, 0), (3, 0))
         }),
@@ -1061,8 +1061,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `ccdiode`,
     `ccdiode`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             ccdiode("b1", (0, 0), (3, 0))
         }),
@@ -1071,8 +1071,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `emitting`,
     `led`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             led("b1", (0, 0), (3, 0))
         }),
@@ -1081,8 +1081,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `recieving`,
     `photodiode`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             photodiode("b1", (0, 0), (3, 0))
         }),
@@ -1092,8 +1092,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Supply <supply>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     wire((0, 0), (8, 0))
     vcc("s1", (0, 0))
@@ -1104,8 +1104,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     rground("s6", (10, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
 
         wire((0, 0), (10, 0))
         vcc("s1", (0, 0))
@@ -1120,14 +1120,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Lamp <lamp>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     lamp("l1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
 
         lamp("l1", (0, 0), (3, 0))
     })
@@ -1136,14 +1136,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Fuse <fuse>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     fuse("f1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         fuse("f1", (0, 0), (3, 0))
     })
 ]
@@ -1159,8 +1159,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `false`,
     `afuse`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             fuse("b1", (0, 0), (3, 0), asymmetric: true)
         }),
@@ -1170,17 +1170,17 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Operational amplifier <opamp>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     opamp("o1", (0, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         import cetz.draw: *
         opamp("o1", (0, 0))
-        set-style(zap: (stub: (length: 0.4)))
+        set-style(ohmage: (stub: (length: 0.4)))
         wstub("o1.minus", label: "minus")
         wstub("o1.plus", label: "plus")
         nstub("o1.v", label: "v")
@@ -1200,8 +1200,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `false`,
     `iopamp`,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             opamp("o1", (0, 0), invert: true)
         }),
@@ -1211,15 +1211,15 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Converter <converter>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     adc("c1", (0, 0), (3, 0))
     dac("c2", (4, 0), (7, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         adc("c1", (0, 0), (3, 0))
         dac("c2", (4, 0), (7, 0))
     })
@@ -1228,14 +1228,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == BJT transistors <bjt>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     bjt("t1", (0, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         bjt("t1", (0, 0))
     })
 ]
@@ -1252,8 +1252,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     [`"npn"` / `"pnp"`],
     [`npn` / `pnp`],
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             bjt("t1", (0, 0), polarisation: "pnp")
         }),
@@ -1264,8 +1264,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `bool`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             bjt("t1", (0, 0), envelope: true)
         }),
@@ -1275,14 +1275,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == MOSFET transistors <mosfet>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     mosfet("t1", (0, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         nmosd("t1", (0, 0), bulk: none)
     })
 ]
@@ -1299,8 +1299,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     [`"n"` / `"p"`],
     [`pmos` / `nmos`],
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             mosfet("t1", (0, 0), channel: "p")
         }),
@@ -1311,8 +1311,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     [`bool`],
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             mosfet("t1", (0, 0), envelope: true)
         }),
@@ -1323,8 +1323,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     [`"enhancement"` / `"depletion"`],
     [`nmosd` / `pmosd`],
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             mosfet("t1", (0, 0), mode: "depletion")
         }),
@@ -1335,8 +1335,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     [`"internal"` / `"external"` / `none`],
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             mosfet("t1", (0, 0), bulk: none)
         }),
@@ -1347,14 +1347,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 
 #schema(
     code: ```typst
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
 
         jfet("t1", (0, 0))
     })
     ```,
-    zap.circuit({
-        import zap: *
+    ohmage.circuit({
+        import ohmage: *
         jfet("t1", (0, 0))
     }),
 )
@@ -1371,8 +1371,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     [`"n"` / `"p"`],
     [`pjfet` / `njfet`],
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             jfet("t1", (0, 0), channel: "p")
         }),
@@ -1383,8 +1383,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     [`bool`],
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             jfet("t1", (0, 0), envelope: true)
         }),
@@ -1394,14 +1394,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Transformer <transformer>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     transformer("t1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         transformer("t1", (0, 0), (3, 0))
     })
 ]
@@ -1409,15 +1409,15 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Motor <motor>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     dcmotor("m1", (0, 0), (3, 0))
     acmotor("m2", (4, 0), (7, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         dcmotor("m1", (0, 0), (3, 0))
         acmotor("m2", (4, 0), (7, 0))
     })
@@ -1426,8 +1426,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Instruments <instruments>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     voltmeter("i1", (0, 0), (3, 0))
     ammeter("i2", (4, 0), (7, 0))
@@ -1435,8 +1435,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     wattmeter("i4", (12, 0), (15, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         voltmeter("i1", (0, 0), (3, 0))
         ammeter("i2", (4, 0), (7, 0))
         ohmmeter("i3", (8, 0), (11, 0))
@@ -1447,14 +1447,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Switch <switch>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     switch("s1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         switch("s1", (0, 0), (3, 0))
     })
 ]
@@ -1470,8 +1470,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `false`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             switch("s1", (0, 0), (3, 0), closed: true)
         }),
@@ -1481,15 +1481,15 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Antenna <antenna>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     wire((0, 0), (2, 0))
     antenna("a1", (1, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         wire((0, 0), (2, 0))
         antenna("a1", (1, 0))
     })
@@ -1498,14 +1498,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Circulator <circulator>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     circulator("c1", (0, 0), (3, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         circulator("c1", (0, 0), (3, 0))
     })
 ]
@@ -1513,28 +1513,28 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
 == Logic <logic>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     lnot("l1", (0, 0))
     land("l2", (2, 0))
     lor("l3", (4, 0))
     lxor("l4", (6, 0))
 
-    cetz.draw.set-style(zap: (variant: "ieee"))
+    cetz.draw.set-style(ohmage: (variant: "ieee"))
     lnot("l1", (0, -1.5))
     land("l2", (2, -1.5))
     lor("l3", (4, -1.5))
     lxor("l4", (6, -1.5))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         lnot("l1", (0, 0))
         land("l2", (2, 0))
         lor("l3", (4, 0))
         lxor("l4", (6, 0))
-        cetz.draw.set-style(zap: (variant: "ieee"))
+        cetz.draw.set-style(ohmage: (variant: "ieee"))
         lnot("l1", (0, -1.5))
         land("l2", (2, -1.5))
         lor("l3", (4, -1.5))
@@ -1553,8 +1553,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `false`,
     [`lnand` / `lnor` / `lxnor`],
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             land("b1", (0, 0), invert: true)
         }),
@@ -1564,8 +1564,8 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     `2`,
     none,
     html.frame(
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
 
             land("b1", (0, 0), inputs: 5)
         }),
@@ -1591,8 +1591,8 @@ The `invert` option also accepts `"wedge"` as a value for specific use cases. Th
     // ...
 )
 
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     mcu("mcu", (3, 0), pins: pins)
 })
@@ -1606,8 +1606,8 @@ The `invert` option also accepts `"wedge"` as a value for specific use cases. Th
             (content: "PD0", side: "west"),
             (content: "PD1", side: "west"),
         )
-        zap.circuit({
-            import zap: *
+        ohmage.circuit({
+            import ohmage: *
             mcu("mcu", (3, 0), pins: pins)
         })
     }
@@ -1621,8 +1621,8 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 == Flipflop <flipflop>
 
 #schema(code: ```typst
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
 
     srlatch("f1", (0, 0))
     flipflop("f2", (3, 0))
@@ -1630,8 +1630,8 @@ You have to provide either a number of pins or a complete list of dictionaries. 
     jkflipflop("f4", (9, 0))
 })
 ```)[
-    #zap.circuit({
-        import zap: *
+    #ohmage.circuit({
+        import ohmage: *
         srlatch("f1", (0, 0))
         flipflop("f2", (3, 0))
         dflipflop("f3", (6, 0))
@@ -1641,10 +1641,10 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 
 = Custom symbols <custom-symbols>
 
-Zap will take care of styles, positioning and anchors for you. All you need to do is draw the symbol. The symbol in the example below is just a rectangle, you can use it as a starting point to draw your own symbols.
+Ohmage will take care of styles, positioning and anchors for you. All you need to do is draw the symbol. The symbol in the example below is just a rectangle, you can use it as a starting point to draw your own symbols.
 
 #schema(code: ```typst
-#import "@preview/zap:0.6.0": cetz
+#import "@preview/ohmage:0.1.0": cetz
 
 #let custom(name, ..params) = {
     let const = (w:2, h:1)
@@ -1663,7 +1663,7 @@ Zap will take care of styles, positioning and anchors for you. All you need to d
     symbol("my-custom-component", name, draw: draw, ..params)
 }
 
-#zap.circuit({
+#ohmage.circuit({
     custom("c1", (0, 0), (5, 0))
 })
 ```)[
@@ -1671,17 +1671,17 @@ Zap will take care of styles, positioning and anchors for you. All you need to d
         let custom(name, ..params) = {
             let const = (w: 2, h: 1)
             let draw(ctx, position, style) = {
-                zap.interface(
+                ohmage.interface(
                     (-const.w / 2, -const.h / 2),
                     (const.w / 2, const.h / 2),
                     io: position.len() < 2,
                 )
                 cetz.draw.rect("bounds.north-east", "bounds.south-west", ..style)
             }
-            zap.symbol("my-custom-component", name, draw: draw, ..params)
+            ohmage.symbol("my-custom-component", name, draw: draw, ..params)
         }
 
-        zap.circuit({
+        ohmage.circuit({
             custom("c1", (0, 0), (5, 0))
         })
     }

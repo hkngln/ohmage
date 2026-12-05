@@ -11,7 +11,7 @@
     lxor("g4", (4.5, 0))
     lnand("g5", (6, 0))
 
-    cetz.draw.set-style(zap: (variant: "ieee"))
+    cetz.draw.set-style(ohmage: (variant: "ieee"))
     land("g1", (0, -2))
     lnot("g2", (1.5, -2))
     lnor("g3", (3, -2))

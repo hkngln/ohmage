@@ -1,8 +1,8 @@
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 #set page(width: auto, height: auto, margin: 5pt, fill: white)
 
 #let example1 = {
-    import zap: *
+    import ohmage: *
 
     resistor("r1", (2, 0), (4, 2))
     resistor("r2", (6, 0), (4, 2))
@@ -28,6 +28,6 @@
     swire("o1.plus", "g1")
 }
 
-#let canvas = zap.circuit(example1)
+#let canvas = ohmage.circuit(example1)
 
 #canvas

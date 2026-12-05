@@ -1,39 +1,37 @@
-# Zap for Typst
+# Ohmage for Typst
 
->[!WARNING]
->**This package is no longer maintained.**
+>[!NOTE]
+>**Ohmage is a fork of [Zap](https://codeberg.org/grangelouis/zap)** by [Louis Grange](https://codeberg.org/grangelouis), continued after the original project stopped being maintained.
 >
->Sadly, I don't have enough time to do all the things I wanted to explore with bone...
->
->Feel free to fork it, but please don't forget to mention it along with all the contributors that helped building it so far!
+>All credit for the original design and symbols goes to Louis Grange and the [Zap contributors](https://codeberg.org/grangelouis/zap/activity/contributors). Ohmage starts from Zap 0.6.0 and keeps its full commit history.
 
-**Zap** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike LaTeX packages, its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
+**Ohmage** ⚡ is a Typst package that makes drawing electronic circuits simple and intuitive 💥. It's the first circuit library inspired by widely recognized standards 🧷 like **IEC** and **IEEE/ANSI**. Unlike LaTeX packages, its design philosophy balances ease of use with powerful customization, avoiding any awkward syntax.
 
-[Documentation](https://zap.grangelouis.ch) – [Examples](https://codeberg.org/grangelouis/zap/src/branch/main/examples)
+[Documentation](https://github.com/hkngln/ohmage) – [Examples](https://github.com/hkngln/ohmage/blob/main/examples)
 
 ## Examples
 
-You can find the full list of examples [here](https://codeberg.org/grangelouis/zap/src/branch/main/examples).
+You can find the full list of examples [here](https://github.com/hkngln/ohmage/blob/main/examples).
 
 ### Operational amplifier
 
-![Operational amplifier example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example1.svg)
+![Operational amplifier example](https://github.com/hkngln/ohmage/raw/main/examples/example1.svg)
 
 ### MicroController Unit
  
-![MicroController Unit example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example2.svg)
+![MicroController Unit example](https://github.com/hkngln/ohmage/raw/main/examples/example2.svg)
 
 ### Logic circuit
 
-![Logic circuit example](https://codeberg.org/grangelouis/zap/raw/branch/main/examples/example3.svg)
+![Logic circuit example](https://github.com/hkngln/ohmage/raw/main/examples/example3.svg)
 
 ## Quick usage
 
 ```typst
-#import "@preview/zap:0.6.0"
+#import "@preview/ohmage:0.1.0"
 
-#zap.circuit({
-    import zap: *
+#ohmage.circuit({
+    import ohmage: *
     
     // Here is a minimalist example
     node("B", (0, 0))
@@ -43,12 +41,12 @@ You can find the full list of examples [here](https://codeberg.org/grangelouis/z
 
 ## Online documentation
 
-You can find the full documentation 📚 [available online](https://zap.grangelouis.ch). It provides comprehensive guides, a detailed list of components, styling options, and example codes to get you started easily.
+You can find the full documentation 📚 [available online](https://github.com/hkngln/ohmage). It provides comprehensive guides, a detailed list of components, styling options, and example codes to get you started easily.
 
 ## Contributing
 
-I highly welcome contributions 🌱! Creating and maintaining Zap takes time and love. If you'd like to help, check out the [contribution procedure](https://codeberg.org/grangelouis/zap/src/branch/main/CONTRIBUTING.md) and join the journey 🤩!
+I highly welcome contributions 🌱! Creating and maintaining Ohmage takes time and love. If you'd like to help, check out the [contribution procedure](https://github.com/hkngln/ohmage/blob/main/CONTRIBUTING.md) and join the journey 🤩!
 
 ## Legal disclaimer
 
-This project is an independent, open-source library licensed under [MIT](https://codeberg.org/grangelouis/zap/src/branch/main/LICENSE) with symbols generated algorithmically from scratch. While inspired by international conventions (IEC, IEEE) for compatibility, Zap is **not affiliated with or certified by** any standards body. These are stylistic approximations for illustration. For safety-critical or regulatory compliance, please consult official standards and [create custom symbols](https://zap.grangelouis.ch/#custom).
+This project is an independent, open-source library licensed under [MIT](https://github.com/hkngln/ohmage/blob/main/LICENSE) with symbols generated algorithmically from scratch. While inspired by international conventions (IEC, IEEE) for compatibility, Ohmage is **not affiliated with or certified by** any standards body. These are stylistic approximations for illustration. For safety-critical or regulatory compliance, please consult official standards and [create custom symbols](https://github.com/hkngln/ohmage#custom).

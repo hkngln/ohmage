@@ -23,7 +23,7 @@
     assert(shape in ("direct", "zigzag", "dodge"), message: "shape must be 'direct', 'zigzag' or 'dodge'")
 
     group(name: name, ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: "wire")
+        let style = cetz.styles.resolve(ctx.style.ohmage, merge: params.named(), root: "wire")
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
         cetz.draw.stroke(style.stroke)
 
@@ -46,7 +46,7 @@
         }
 
         // Current decoration
-        cetz.draw.set-style(zap: (decoration: (current: (distance: 0pt))))
+        cetz.draw.set-style(ohmage: (decoration: (current: (distance: 0pt))))
         cetz.draw.hide(cetz.draw.rect("line.50%", "line.51%", name: "symbol"))
         if i != none { current(i) }
     })

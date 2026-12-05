@@ -1,4 +1,4 @@
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 
 /// Generates a test circuit with a small margin for test canvas
 ///
@@ -7,5 +7,5 @@
 #let test(body) = {
     set page(margin: 4pt, width: auto, height: auto)
     pagebreak(weak: true)
-    zap.circuit(body)
+    ohmage.circuit(body)
 }

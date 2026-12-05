@@ -12,7 +12,7 @@
     assert(type(name) == str, message: "node name must be a string")
 
     on-layer(1, ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap, root: "node")
+        let style = cetz.styles.resolve(ctx.style.ohmage, root: "node")
         circle(position, radius: style.radius, fill: if fill { style.fill } else { style.nofill }, name: name, stroke: style.stroke, ..params)
     })
 
@@ -20,7 +20,7 @@
     on-layer(0, ctx => {
         if label != none {
             if type(label) == dictionary and label.at("content", default: none) == none { panic("label dictionary needs at least content key") }
-            let label-style = ctx.style.zap.label
+            let label-style = ctx.style.ohmage.label
             label-style = cetz.styles.merge(label-style, if type(label) == dictionary { label } else { (content: label) })
             content(
                 if type(label-style.anchor) == str { name + "." + label-style.anchor } else { label-style.anchor },

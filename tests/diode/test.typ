@@ -1,10 +1,10 @@
 #import "/tests/utils.typ": test
 #import "/src/deps.typ": cetz
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 
 // Test symbols
 #test({
-    import zap: *
+    import ohmage: *
     diode("d1", (0, 0), (2, 0))
     led("d2", (0, -1.5), (2, -1.5))
     photodiode("d3", (0, -3), (2, -3))
@@ -14,7 +14,7 @@
     ccdiode("d7", (0, -9), (2, -9))
 
     // IEEE variants
-    cetz.draw.set-style(zap: (variant: "ieee"))
+    cetz.draw.set-style(ohmage: (variant: "ieee"))
     diode("d1_ieee", (3, 0), (5, 0))
     led("d2_ieee", (3, -1.5), (5, -1.5))
     photodiode("d3_ieee", (3, -3), (5, -3))
@@ -26,10 +26,10 @@
 
 // Test styling
 #test({
-    import zap: *
+    import ohmage: *
     diode("d1", (0, 0), (2, 0), fill: red.lighten(50%), stroke: red + 1.3pt)
 
-    cetz.draw.set-style(zap: (variant: "ieee"))
+    cetz.draw.set-style(ohmage: (variant: "ieee"))
     diode("d1_ieee", (3, 0), (5, 0), fill: red.lighten(50%), stroke: red + 1.3pt)
 })
 

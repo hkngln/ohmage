@@ -1,9 +1,9 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 
 // Test symbols
 #test({
-    import zap: *
+    import ohmage: *
     voltmeter("m1", (0, 0), (3, 0))
     ammeter("m2", (0, -1.5), (3, -1.5))
     ohmmeter("m3", (0, -3), (3, -3))

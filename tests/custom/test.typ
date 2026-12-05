@@ -22,7 +22,7 @@
 
 // Test global styling
 #test({
-    cetz.draw.set-style(zap: (my-custom-component: (stroke: red)))
+    cetz.draw.set-style(ohmage: (my-custom-component: (stroke: red)))
     custom("custom", (0, 0), (5, 0))
 })
 

@@ -1,9 +1,9 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 
 // Test symbols
 #test({
-    import zap: *
+    import ohmage: *
     vcc("vcc", (0, 0))
     vee("vee", (1, 0))
     ground("gnd", (2, 0))
@@ -14,14 +14,14 @@
 
 // Test label position
 #test({
-    import zap: *
+    import ohmage: *
     vcc("vcc", (0, 0), label: "VCC")
     vee("vee", (1, 0), label: "VEE")
 })
 
 // Test default anchor
 #test({
-    import zap: *
+    import ohmage: *
     vcc("vcc", (0, 0))
     vee("vee", (1, 0))
     ground("gnd", (2, 0))
@@ -33,6 +33,6 @@
 
 // Test styling
 #test({
-    import zap: *
+    import ohmage: *
     vcc("v1", (0, 0), stroke: 1pt + red)
 })

@@ -30,8 +30,8 @@
                 (-style.radius + style.padding, 0),
                 (rel: (2 * style.radius - 1.85 * style.padding, 0)),
                 mark: (end: ">", scale: style.arrow-scale * style.scale.at("x", default: 1.0)),
-                fill: cetz.util.resolve-stroke(ctx.style.zap.arrow.stroke).paint,
-                stroke: ctx.style.zap.arrow.stroke,
+                fill: cetz.util.resolve-stroke(ctx.style.ohmage.arrow.stroke).paint,
+                stroke: ctx.style.ohmage.arrow.stroke,
             )
         }
     }
@@ -74,7 +74,7 @@
                 line((-style.radius * factor, 0), (rel: (2 * style.radius * factor, 0)))
             }
         } else {
-            set-style(stroke: ctx.style.zap.sign.stroke)
+            set-style(stroke: ctx.style.ohmage.sign.stroke)
             line((rel: (-style.radius + style.padding, -style.sign.size)), (rel: (0, 2 * style.sign.size)))
             line((style.radius - style.padding - style.sign.delta, -style.sign.size), (rel: (0, 2 * style.sign.size)))
             line((rel: (style.sign.size, -style.sign.size)), (rel: (-2 * style.sign.size, 0)))

@@ -11,7 +11,7 @@
 
 /// Low-level function for creating circuit symbols. Used internally for all built-in symbols and can also be used to create custom ones.
 ///
-/// https://zap.grangelouis.ch/#custom
+/// https://github.com/hkngln/ohmage#custom
 ///
 /// - draw (func): drawing function
 /// - label (content | dict): label content
@@ -48,7 +48,7 @@
 
     group(name: name, ctx => {
         let keep-style = ctx.style
-        let style = cetz.styles.resolve(ctx.style.zap, merge: params.named(), root: uid)
+        let style = cetz.styles.resolve(ctx.style.ohmage, merge: params.named(), root: uid)
         let stroke = style.at("stroke", default: default.stroke)
         style.stroke = cetz.util.resolve-stroke(if stroke != none { stroke } else { 0pt })
         style.scale = style.at("scale", default: default.scale)
@@ -84,8 +84,8 @@
         on-layer(0, {
             if label != none {
                 let label-style = cetz.styles.resolve(
-                    ctx.style.zap.at(uid, default: (label: (:))),
-                    base: ctx.style.zap.label,
+                    ctx.style.ohmage.at(uid, default: (label: (:))),
+                    base: ctx.style.ohmage.label,
                     merge: if type(label) == dictionary { label } else { (content: label) },
                     root: "label",
                 )
@@ -128,10 +128,10 @@
 
     // Show symbol anchors in debug mode
     get-ctx(ctx => {
-        let debug = if debug == none { ctx.style.zap.debug.enabled } else { debug }
+        let debug = if debug == none { ctx.style.ohmage.debug.enabled } else { debug }
         if (debug) {
             on-layer(1, ctx => {
-                let style = ctx.style.zap.debug
+                let style = ctx.style.ohmage.debug
                 for-each-anchor(name, exclude: ("start", "end", "mid", "symbol", "line", "bounds", "gl", "0", "1"), name => {
                     circle((), radius: style.radius, stroke: style.stroke)
                     cetz.draw.content((rel: (0, style.shift)), box(inset: style.inset, text(style.font, name, fill: style.fill)), angle: style.angle)
