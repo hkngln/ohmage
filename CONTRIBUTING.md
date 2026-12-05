@@ -28,7 +28,11 @@ Thanks for taking the time to help. New symbols, fixes, better examples and bug 
 
 ## Using AI tools
 
-There are no restrictions on using AI tools.
+There are no restrictions on using AI tools. Whatever tools you use, make sure that:
+
+- You understand every line you submit and can explain it in review.
+- You have compiled it and looked at the rendered result yourself; for symbols, check them against a reliable reference rather than trusting the generated geometry.
+- You don't submit anything you aren't allowed to distribute under the MIT license.
 
 ## Credits
 
