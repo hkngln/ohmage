@@ -69,7 +69,7 @@ Special thanks to all the #link("https://github.com/hkngln/ohmage/graphs/contrib
 After this quick introduction, let's get started! You can start using Ohmage simply by adding the following import at the top of your Typst file. It will automatically install the library from Typst Universe.
 
 ```typst
-#import "@preview/ohmage:0.1.0"
+#import "@preview/ohmage:26.12.0"
 
 #ohmage.circuit({
     import ohmage: *
@@ -1717,7 +1717,7 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 Ohmage will take care of styles, positioning and anchors for you. All you need to do is draw the symbol. The symbol in the example below is just a rectangle, you can use it as a starting point to draw your own symbols.
 
 #schema(code: ```typst
-#import "@preview/ohmage:0.1.0": cetz
+#import "@preview/ohmage:26.12.0": cetz
 
 #let custom(name, ..params) = {
     let const = (w:2, h:1)

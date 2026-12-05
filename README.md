@@ -28,7 +28,7 @@ You can find the full list of examples [here](https://github.com/hkngln/ohmage/b
 ## Quick usage
 
 ```typst
-#import "@preview/ohmage:0.1.0"
+#import "@preview/ohmage:26.12.0"
 
 #ohmage.circuit({
     import ohmage: *
