@@ -10,6 +10,9 @@
     lnor("g3", (3, 0))
     lxor("g4", (4.5, 0))
     lnand("g5", (6, 0))
+    // buffer, both spellings (#250)
+    lbuf("g6", (7.5, 0))
+    lnot("g7", (9, 0), invert: false)
 
     cetz.draw.set-style(ohmage: (variant: "ieee"))
     land("g1", (0, -2))

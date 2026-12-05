@@ -14,6 +14,9 @@
 #test({
     import ohmage: *
     wire((0, 0), (3, 2), i: (content: $i_1$, anchor: "south-east"))
+    // horizontal and vertical wires with current (#222)
+    wire((0, -1), (3, -1), i: $i_2$)
+    wire((4, -1), (4, 2), i: $i_3$)
 })
 
 // Test global styling

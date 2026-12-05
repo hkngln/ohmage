@@ -114,7 +114,8 @@
     symbol("logic", name, node, draw: draw, ..params)
 }
 
-#let lnot(name, node, ..params) = logic(name, node, inputs: 1, ..params, text: $1$, invert: true)
+#let lnot(name, node, ..params) = logic(name, node, inputs: 1, invert: true, ..params, text: $1$)
+#let lbuf(name, node, ..params) = logic(name, node, inputs: 1, ..params, text: $1$)
 #let land(name, node, ..params) = logic(name, node, ..params, text: $"&"$)
 #let lnand(name, node, ..params) = logic(name, node, ..params, text: $"&"$, invert: true)
 #let lor(name, node, ..params) = logic(name, node, ..params, text: $>=1$)
