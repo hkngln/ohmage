@@ -20,8 +20,8 @@ body:
           placeholder: |
               ```
               // For example, if the resistor was causing a bug
-              #zap.circuit({
-                  import zap: *
+              #ohmage.circuit({
+                  import ohmage: *
                   resistor("r1", (0, 0), (0, 2))
               })
               ```
@@ -30,8 +30,8 @@ body:
     - type: dropdown
       id: package_version
       attributes:
-          label: Zap version
-          description: The version of Zap you are using.
+          label: Ohmage version
+          description: The version of Ohmage you are using.
           options:
               - Development
               - 0.6.0 (default)

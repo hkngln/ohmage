@@ -17,7 +17,7 @@
 /// Mini arrow displayed on top of resistors/...
 #let adjust-arrow(type, ..params) = {
     scope(ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named(), root: type)
+        let style = cetz.styles.resolve(ctx.style.ohmage.arrow, merge: params.named(), root: type)
 
         let origin = (
             -style.ratio.at(0) * calc.cos(style.angle) * style.length,
@@ -69,7 +69,7 @@
 /// Default symbol styling dictionary
 #let radiation-arrows(origin, ..params) = {
     scope(ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named(), root: "radiation")
+        let style = cetz.styles.resolve(ctx.style.ohmage.arrow, merge: params.named(), root: "radiation")
 
         set-origin(origin)
         rotate(style.angle)
@@ -91,7 +91,7 @@
 /// Default symbol styling dictionary
 #let adjustable-arrow(node, ..params) = {
     scope(ctx => {
-        let style = cetz.styles.resolve(ctx.style.zap.arrow, merge: params.named(), root: "adjustable")
+        let style = cetz.styles.resolve(ctx.style.ohmage.arrow, merge: params.named(), root: "adjustable")
 
         anchor("adjust", (to: node, rel: (0, style.length)))
         anchor("tip", node)
@@ -110,12 +110,12 @@
 
 /// DC sign
 #let dc-sign(ctx) = {
-    let width = ctx.style.zap.sign.width
+    let width = ctx.style.ohmage.sign.width
     let spacing = 1.5pt
     let vspace = 3pt
     let tick-width = (width - 2 * spacing) / 3
 
-    set-style(stroke: ctx.style.zap.sign.stroke)
+    set-style(stroke: ctx.style.ohmage.sign.stroke)
 
     line((-width / 2, 0), (width / 2, 0))
     line((-width / 2, -vspace), (-width / 2 + tick-width, -vspace))
@@ -125,10 +125,10 @@
 
 /// AC sign with different waveforms
 #let ac-sign(ctx, waveform: "default") = {
-    let width = ctx.style.zap.sign.width
-    let height = ctx.style.zap.sign.height
+    let width = ctx.style.ohmage.sign.width
+    let height = ctx.style.ohmage.sign.height
 
-    set-style(stroke: ctx.style.zap.sign.stroke)
+    set-style(stroke: ctx.style.ohmage.sign.stroke)
 
     if waveform == "rect" {
         height *= 1.3

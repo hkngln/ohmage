@@ -1,5 +1,5 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 
 #let pins = (
     (content: "VCC", side: "west"),
@@ -30,13 +30,13 @@
 
 // Test symbol with numbers
 #test({
-    import zap: *
+    import ohmage: *
     mcu("mcu", (0, 0), pins: 15)
 })
 
 // Test symbol with dictionary
 #test({
-    import zap: *
+    import ohmage: *
     mcu(
         "mcu",
         (5, 0),
@@ -47,7 +47,7 @@
 
 // Test circular symbol
 #test({
-    import zap: *
+    import ohmage: *
 
     let pins = (
         (content: "1", side: "west"),
@@ -90,7 +90,7 @@
 
 // Test wedge symbol (active-low) in all directions
 #test({
-    import zap: *
+    import ohmage: *
 
     let pins = (
         (content: "1", side: "west"),
@@ -117,7 +117,7 @@
 
 // Test styling
 #test({
-    import zap: *
+    import ohmage: *
     mcu(
         "mcu",
         (5, 0),

@@ -39,14 +39,14 @@
         interface((-width / 2, -style.plus-width / 2), (width / 2, style.plus-width / 2), io: position.len() < 2)
 
         if polarity {
-            set-style(stroke: ctx.style.zap.sign.stroke)
-            line((-width / 2 - style.polarity.padding.at(0), (style.plus-width / 2 + style.polarity.padding.at(1) + ctx.style.zap.sign.size) * style.polarity.side), (
-                rel: (-2 * ctx.style.zap.sign.size, 0),
+            set-style(stroke: ctx.style.ohmage.sign.stroke)
+            line((-width / 2 - style.polarity.padding.at(0), (style.plus-width / 2 + style.polarity.padding.at(1) + ctx.style.ohmage.sign.size) * style.polarity.side), (
+                rel: (-2 * ctx.style.ohmage.sign.size, 0),
             ))
-            line((width / 2 + style.polarity.padding.at(0) + ctx.style.zap.sign.size, (style.plus-width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (
-                rel: (0, 2 * ctx.style.zap.sign.size),
+            line((width / 2 + style.polarity.padding.at(0) + ctx.style.ohmage.sign.size, (style.plus-width / 2 + style.polarity.padding.at(1)) * style.polarity.side), (
+                rel: (0, 2 * ctx.style.ohmage.sign.size),
             ))
-            line((rel: (ctx.style.zap.sign.size, -ctx.style.zap.sign.size)), (rel: (-2 * ctx.style.zap.sign.size, 0)))
+            line((rel: (ctx.style.ohmage.sign.size, -ctx.style.ohmage.sign.size)), (rel: (-2 * ctx.style.ohmage.sign.size, 0)))
         }
     }
 

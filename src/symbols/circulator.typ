@@ -14,7 +14,7 @@
         anchor("port3", "circle.north")
 
         let mark = (end: ">", fill: black, stroke: 0pt, anchor: "tip", inset: -.04)
-        arc((0, 0), radius: style.arrow-radius, start: -45deg, delta: 280deg, anchor: "origin", stroke: ctx.style.zap.arrow.stroke, mark: mark)
+        arc((0, 0), radius: style.arrow-radius, start: -45deg, delta: 280deg, anchor: "origin", stroke: ctx.style.ohmage.arrow.stroke, mark: mark)
     }
 
     // Constructor call

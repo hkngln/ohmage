@@ -1,4 +1,4 @@
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 #set page(width: auto, height: auto, margin: 5pt, fill: white)
 
 #let pins = (
@@ -29,7 +29,7 @@
 )
 
 #let example2 = {
-    import zap: *
+    import ohmage: *
 
     mcu("esp33", (0, 0), pins: pins, fill: rgb("#FBBEDF"), stroke: rgb("#FBBEDF"), width: 4, label: "ESP33")
     mcu("esp32", (-6, -3), pins: ((content: "IN", side: "west"), (content: "OUT", side: "east")), fill: rgb("#F2FA95"), stroke: rgb("#F2FA95"), width: 2.5, label: "ESP34")
@@ -53,6 +53,6 @@
     zener("zener", (rel: (8, 0), to: "esp33.pin21"), "esp33.pin21", position: 1, label: (content: $Z_1$, anchor: "south"))
 }
 
-#let canvas = zap.circuit(example2)
+#let canvas = ohmage.circuit(example2)
 
 #canvas

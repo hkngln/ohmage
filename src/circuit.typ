@@ -3,7 +3,7 @@
 
 /// CeTZ native canvas wrapper
 ///
-/// https://zap.grangelouis.ch/#getting-started
+/// https://github.com/hkngln/ohmage#getting-started
 ///
 /// - drawing (none, array, element): canvas content, typically containing the circuit elements
 /// -> content
@@ -11,7 +11,7 @@
     cetz.canvas(..params, {
         // Init style directory
         cetz.draw.set-ctx(ctx => {
-            ctx.style.insert("zap", default)
+            ctx.style.insert("ohmage", default)
             return ctx
         })
         drawing

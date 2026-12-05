@@ -3,7 +3,7 @@
 #import "/examples/example1.typ": example1
 #import "/examples/example2.typ": example2
 #import "/examples/example3.typ": example3
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 
 // Test example 1
 #test(example1)

@@ -1,10 +1,10 @@
 #import "/tests/utils.typ": test
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 #import "/src/deps.typ": cetz
 
 // Test symbols
 #test({
-    import zap: *
+    import ohmage: *
     nobutton("b1", (0, 0), (3, 0))
     ncbutton("b2", (3, 0), (6, 0))
     ncibutton("b3", (0, -2), (3, -2))

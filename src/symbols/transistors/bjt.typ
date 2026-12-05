@@ -37,7 +37,7 @@
         }
 
         line((to: "base", rel: (0, -style.base-height / 2)), (to: "base", rel: (0, style.base-height / 2)))
-        line((to: "base", rel: (0, -style.base-distance * sgn)), "e", stroke: cetz.util.resolve-stroke(ctx.style.zap.wire.stroke).thickness, mark: center-mark(
+        line((to: "base", rel: (0, -style.base-distance * sgn)), "e", stroke: cetz.util.resolve-stroke(ctx.style.ohmage.wire.stroke).thickness, mark: center-mark(
             symbol: if sgn == -1 { "<" } else { ">" },
             stroke: 0pt,
             fill: cetz.util.resolve-stroke(style.stroke).paint,

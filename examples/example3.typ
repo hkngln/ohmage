@@ -1,8 +1,8 @@
-#import "/src/lib.typ" as zap
+#import "/src/lib.typ" as ohmage
 #set page(width: auto, height: auto, margin: 5pt, fill: white)
 
 #let example3 = {
-    import zap: *
+    import ohmage: *
 
     land("l1", (0, 0))
     lnand("l2", (0, -2))
@@ -22,6 +22,6 @@
     wstub("l2.in2", label: "D")
 }
 
-#let canvas = zap.circuit(example3)
+#let canvas = ohmage.circuit(example3)
 
 #canvas
