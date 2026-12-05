@@ -11,7 +11,7 @@
 
 - Branch off `dev` for every change (`feat/...`, `fix/...`, `docs/...`) and open the PR against `dev`
 - `main` only receives merges from `dev`; each merge is a release
-- Releases use CalVer `YYYY.M.N` (e.g. `2026.12.0`, then `2026.12.1`); the release workflow bumps `typst.toml`, tags `vYYYY.M.N`, publishes a GitHub Release and merges `main` back into `dev`
+- Releases use CalVer `YY.M.N` (e.g. `26.12.0`, then `26.12.1`, `27.1.0`); the release workflow bumps `typst.toml`, tags `vYY.M.N`, publishes a GitHub Release and merges `main` back into `dev`
 - `SYMBOLS.md` and `docs/gallery/svg` are regenerated on `dev` by CI; to add a symbol to the catalog, add one line to `docs/gallery/entries.typ`
 
 ## Pull requests

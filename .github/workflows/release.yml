@@ -1,6 +1,6 @@
 name: Release
 
-# Every merge of dev into main is a release. The version is CalVer YYYY.M.N
+# Every merge of dev into main is a release. The version is CalVer YY.M.N
 # (N counts releases within the month, from 0). Typst requires semver-shaped
 # versions without leading zeros, so the month is not zero-padded.
 on:
@@ -26,7 +26,7 @@ jobs:
       - name: Compute version
         id: version
         run: |
-          year=$(date -u +%Y)
+          year=$(date -u +%y)
           month=$(date -u +%-m)
           count=$(git tag -l "v$year.$month.*" | wc -l | tr -d ' ')
           echo "value=$year.$month.$count" >> "$GITHUB_OUTPUT"
