@@ -12,7 +12,7 @@ Ohmage draws electronic circuit diagrams in Typst. The symbols follow IEC and IE
 ## Quick start
 
 ```typst
-#import "@preview/ohmage:26.12.0"
+#import "@preview/ohmage:26.12.1"
 
 #ohmage.circuit({
     import ohmage: *
