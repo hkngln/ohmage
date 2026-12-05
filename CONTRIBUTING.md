@@ -7,6 +7,15 @@
 > 
 > However, you are free to use Wikipedia, any other unlicensed sources and even draw your own symbol using free software like [TLdraw](https://www.tldraw.com).
 
+## Branches and releases
+
+- Branch off `dev` for every change (`feat/...`, `fix/...`, `docs/...`) and open the PR against `dev`
+- `main` only receives merges from `dev`; each merge is a release
+- Releases use CalVer `YYYY.M.N` (e.g. `2026.12.0`, then `2026.12.1`); the release workflow bumps `typst.toml`, tags `vYYYY.M.N`, publishes a GitHub Release and merges `main` back into `dev`
+- `SYMBOLS.md` and `docs/gallery/svg` are regenerated on `dev` by CI; to add a symbol to the catalog, add one line to `docs/gallery/entries.typ`
+
+## Pull requests
+
 - Format your code using `typstyle -l 180 -t 4 -i src` before submitting
 - Limit each PR and issue to a **single** fix, feature or symbol request
 - Use **descriptive titles** starting with conventional prefixes (`feat:`, `feat(symbol):`, `docs:`, `chore:`, `refactor:`)
