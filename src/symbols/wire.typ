@@ -64,7 +64,11 @@
 
         // Current decoration
         cetz.draw.set-style(ohmage: (decoration: (current: (distance: 0pt))))
-        cetz.draw.hide(cetz.draw.rect("line.50%", "line.51%", name: "symbol"))
+        // current() only needs symbol.east/west; a zero-size rect has no border anchors (#222)
+        group(name: "symbol", {
+            anchor("east", "line.50%")
+            anchor("west", "line.50%")
+        })
         if i != none { current(i) }
     })
 }
