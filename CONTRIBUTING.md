@@ -28,11 +28,10 @@ Thanks for taking the time to help. New symbols, fixes, better examples and bug 
 
 ## Using AI tools
 
-You're welcome to use AI assistants. I use them too, and a good part of this fork was written with one. What matters is that the contribution is yours:
+There are no restrictions on using AI tools. Whatever tools you use, make sure that:
 
 - You understand every line you submit and can explain it in review.
 - You have compiled it and looked at the rendered result yourself; for symbols, check them against a reliable reference rather than trusting the generated geometry.
-- You say in the pull request when an AI tool wrote a significant part of it.
 - You don't submit anything you aren't allowed to distribute under the MIT license.
 
 ## Credits
