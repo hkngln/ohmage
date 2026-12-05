@@ -34,6 +34,7 @@
 #import "symbols/source.typ": acvsource, disource, dvsource, isource, vsource
 #import "symbols/battery.typ": battery, cell, multicell
 #import "symbols/motor.typ": acmotor, dcmotor
+#import "symbols/gyrator.typ": gyrator, igyrator
 #import "symbols/transistors/bjt.typ": bjt, npn, pnp
 #import "symbols/transistors/mosfet.typ": mosfet, nmos, nmosd, pmos, pmosd
 #import "symbols/transistors/jfet.typ": jfet, njfet, pjfet
