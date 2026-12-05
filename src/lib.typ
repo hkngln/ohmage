@@ -9,6 +9,7 @@
 
 // Export styles
 #import "styles.typ"
+#import "utils.typ": set-ohmage-style
 
 // Export core
 #import "symbol.typ": interface, symbol

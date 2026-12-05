@@ -83,3 +83,12 @@
     }
     return generated
 }
+
+/// Sets global style of ohmage components.
+/// Behaves similar to `cetz.draw.set-style`, but only applies to ohmage.
+///
+/// Warning: name is subject to change!
+#let set-ohmage-style(..styles) = {
+  assert(styles.pos() == (), message: "Only named arguments are supported")
+  cetz.draw.set-style(ohmage: styles.named())
+}
