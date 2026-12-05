@@ -1226,6 +1226,78 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     })
 ]
 
+== Gyrator <gyrator>
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+
+    gyrator("g1", (0, 0), (3, 0))
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+
+        gyrator("g1", (0, 0), (3, 0))
+    })
+]
+
+=== Options
+
+#table(
+    columns: (auto, auto, auto, auto),
+    align: left + top,
+    table.header([*Name*], [*Default value*], [*Type*], [*Image*]),
+    // invert
+    `invert`,
+    `false`,
+    [`bool`],
+    html.frame(
+        ohmage.circuit({
+            import ohmage: *
+
+            gyrator("t1", (0, 0), (3, 0), invert: true)
+        }),
+    ),
+)
+
+== Ideal Gyrator <gyrator>
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+
+    igyrator("g1", (0, 0))
+    igyrator("g2", (3, 0), label: $ R_d $)
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+
+        igyrator("g1", (0, 0))
+        igyrator("g2", (3, 0), label: $ R_d $)
+    })
+]
+
+=== Options
+
+#table(
+    columns: (auto, auto, auto, auto),
+    align: left + top,
+    table.header([*Name*], [*Default value*], [*Type*], [*Image*]),
+    // invert
+    `invert`,
+    `false`,
+    [`bool`],
+    html.frame(
+        ohmage.circuit({
+            import ohmage: *
+
+            igyrator("g1", (0, 0), invert: true, label: $ R_d $)
+        }),
+    ),
+)
+
 == BJT transistors <bjt>
 
 #schema(code: ```typst
