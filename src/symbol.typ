@@ -43,7 +43,7 @@
     assert(type(name) == str, message: "identifier must be a string")
     assert(type(angle) == typst-angle, message: "rotation must an angle")
     assert(label == none or type(label) in (content, str, dictionary), message: "label must content, dictionary or string")
-    assert("variant" not in params.named() or params.named().variant in ("ieee", "iec", "alt", auto), message: "variant must be 'iec', 'ieee', 'alt' or auto")
+    assert("variant" not in params.named() or params.named().variant in ("ieee", "ansi", "iec", "alt", auto), message: "variant must be 'iec', 'ieee', 'ansi', 'alt' or auto")
     assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
 
     group(name: name, ctx => {
@@ -53,6 +53,8 @@
         style.stroke = cetz.util.resolve-stroke(if stroke != none { stroke } else { 0pt })
         style.scale = style.at("scale", default: default.scale)
         if type(style.scale) in (float, int) { style.scale = (x: style.scale, y: style.scale) }
+        // ANSI Y32.2 and IEEE 315 are the same standard
+        if style.at("variant", default: none) == "ansi" { style.variant = "ieee" }
         let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..params.pos())
         let origin = nodes.first()
         let params-angle = angle

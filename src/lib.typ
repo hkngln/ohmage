@@ -22,7 +22,7 @@
 #import "symbols/circulator.typ": circulator
 #import "symbols/node.typ": node
 #import "symbols/capacitor.typ": capacitor, pcapacitor
-#import "symbols/diode.typ": ccdiode, diode, led, photodiode, schottky, tunnel, zener
+#import "symbols/diode.typ": ccdiode, diac, diode, led, photodiode, schottky, triac, tunnel, tvs, varactor, zener
 #import "symbols/switch.typ": switch
 #import "symbols/fuse.typ": afuse, fuse
 #import "symbols/supply.typ": earth, frame, ground, rground, vcc, vee
@@ -32,7 +32,7 @@
 #import "symbols/logic.typ": land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor
 #import "symbols/resistor.typ": heater, potentiometer, resistor, rheostat
 #import "symbols/source.typ": acvsource, disource, dvsource, isource, vsource
-#import "symbols/battery.typ": battery, cell, multicell
+#import "symbols/battery.typ": battery, cell, multicell, pvcell
 #import "symbols/motor.typ": acmotor, dcmotor
 #import "symbols/gyrator.typ": gyrator, igyrator
 #import "symbols/transistors/bjt.typ": bjt, npn, pnp
