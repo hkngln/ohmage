@@ -22,7 +22,7 @@
 #import "symbols/circulator.typ": circulator
 #import "symbols/node.typ": node
 #import "symbols/capacitor.typ": capacitor, pcapacitor
-#import "symbols/diode.typ": ccdiode, diac, diode, led, photodiode, schottky, triac, tunnel, tvs, varactor, zener
+#import "symbols/diode.typ": ccdiode, diac, diode, led, photodiode, schottky, scr, triac, tunnel, tvs, varactor, zener
 #import "symbols/switch.typ": switch
 #import "symbols/fuse.typ": afuse, fuse
 #import "symbols/supply.typ": earth, frame, ground, rground, vcc, vee
