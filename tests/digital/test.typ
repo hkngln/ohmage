@@ -16,6 +16,8 @@
     register("rg", (27, 0))
     alu("al", (30, 0))
     sevenseg("ss", (33, 0), value: 8, dot: true)
+    dip("ic", (41, 0), pins: 8, title: "NE555", labels: ("1": "GND", "8": "VCC"))
+    dip("ic14", (44, 0), pins: 14)
     tgate("tg", (35, 0), (36.5, 0))
     tgate("ts", (37.5, 0), (39, 0), dual: false)
     cetz.draw.set-style(ohmage: (variant: "ieee"))

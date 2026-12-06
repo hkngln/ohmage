@@ -174,3 +174,19 @@
     south: indexed("s", "S", ops),
     ..params,
 )
+
+/// Dual in-line package: pins `pin1` to `pinN` numbered like the real chip, down the left side
+/// and back up the right side, so pin N sits top right. `labels` maps pin numbers to function names.
+#let dip(name, node, pins: 8, labels: (:), title: none, ..params) = {
+    assert(type(pins) == int and pins >= 2 and calc.even(pins), message: "a DIP needs an even number of pins")
+    let side = int(pins / 2)
+    let pin(n) = (name: "pin" + str(n), content: labels.at(str(n), default: str(n)))
+    dblock(
+        name,
+        node,
+        title: title,
+        west: range(1, side + 1).map(pin),
+        east: range(pins, side, step: -1).map(pin),
+        ..params,
+    )
+}
