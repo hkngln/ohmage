@@ -14,6 +14,8 @@
     ("pcapacitor", "Passive", "Polarized capacitor", pcapacitor("x", a, b)),
     ("inductor", "Passive", "Inductor", inductor("x", a, b)),
     ("transformer", "Passive", "Transformer", transformer("x", a, b)),
+    ("transformer-flyback", "Passive", "Transformer with windings: primary, auxiliary and secondary, dots, ferrite core", transformer("x", a, core: "ferrite", windings: ((name: "p", side: left, turns: 6, dot: "start"), (name: "aux", side: left, turns: 2, dot: "start"), (name: "s", side: right, turns: 3, dot: "end")))),
+    ("transformer-tapped", "Passive", "Transformer with a centre-tapped secondary (tap: true)", transformer("x", a, windings: ((name: "p", side: left, turns: 4, dot: "start"), (name: "s", side: right, turns: 6, dot: "start", tap: true)))),
     ("gyrator", "Passive", "Gyrator (block)", gyrator("x", a, b)),
     ("igyrator", "Passive", "Ideal gyrator", igyrator("x", a)),
     ("piezo", "Passive", "Piezoelectric element", piezo("x", a, b)),
