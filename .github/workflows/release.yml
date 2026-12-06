@@ -36,7 +36,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
           sed -i -E "s/^version = \".*\"/version = \"$VERSION\"/" typst.toml
-          sed -i -E "s/@preview\/ohmage:[0-9]+\.[0-9]+\.[0-9]+/@preview\/ohmage:$VERSION/g" README.md docs/main.typ SYMBOLS.md
+          sed -i -E "s/@preview\/ohmage:[0-9]+\.[0-9]+\.[0-9]+/@preview\/ohmage:$VERSION/g" README.md docs/main.typ docs/custom-symbols.md SYMBOLS.md
           # Pin README links to this release's tag so Typst Universe shows matching files
           sed -i -E "s#(github\.com/hkngln/ohmage/(blob|tree|raw))/(main|v[0-9]+\.[0-9]+\.[0-9]+)/#\1/v$VERSION/#g" README.md
 
