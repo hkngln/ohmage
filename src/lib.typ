@@ -45,7 +45,7 @@
 #import "symbols/button.typ": button, ncbutton, ncibutton, nobutton, noibutton
 #import "symbols/integrated/flipflop.typ": dflipflop, dlatch, flipflop, jkflipflop, srlatch, tflipflop
 
-#import "symbols/integrated/digital.typ": alu, comparator, counter, dblock, decoder, demux, encoder, fadder, hadder, dip, mux, register, shiftreg
+#import "symbols/integrated/digital.typ": alu, comparator, counter, dblock, decoder, demux, encoder, fadder, hadder, dip, mux, qfp, register, shiftreg
 #import "symbols/transistors/ujt.typ": ujt
 #import "symbols/optocoupler.typ": optocoupler
 #import "symbols/hall.typ": hall

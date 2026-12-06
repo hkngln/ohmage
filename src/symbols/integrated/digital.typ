@@ -214,3 +214,60 @@
         ..params,
     )
 }
+
+/// Quad flat package: `pins` (a multiple of 4) spread over four sides with legs, numbered
+/// counterclockwise from `pin1` at the top of the left side, like the real chip; the cut
+/// top-left corner marks pin 1 (CircuiTikZ `qfpchip`). `labels` maps pin numbers to names.
+#let qfp(name, node, pins: 16, labels: (:), title: none, ..params) = {
+    assert(params.pos().len() == 0, message: "a QFP supports only one node")
+    assert(type(pins) == int and pins >= 4 and calc.rem(pins, 4) == 0, message: "a QFP needs a multiple of 4 pins")
+    let per-side = int(pins / 4)
+    let leg-length = 0.35
+
+    let draw(ctx, position, style) = {
+        let (pad, step) = (style.padding, style.spacing)
+        let size(body) = cetz.util.measure(ctx, body)
+        let label(n) = labels.at(str(n), default: "")
+        let widest = range(1, pins + 1).fold(0, (w, n) => calc.max(w, size(label(n)).at(0)))
+        let title-size = if title != none { size(title) } else { (0, 0) }
+        // Labels grow inward from every side: pins keep clear of the corners so neighbouring
+        // sides' labels cannot cross, and the title sits in what is left in the middle
+        let corner = if widest > 0 { calc.max(step, widest + 2 * pad) } else { step }
+        let side = calc.max(
+            2 * corner + (per-side - 1) * step,
+            2 * (widest + pad) + calc.max(title-size.at(0), title-size.at(1)) + 2 * pad,
+        )
+        let h = side / 2
+        interface((-h - leg-length, -h - leg-length), (h + leg-length, h + leg-length))
+
+        let cut = step / 2
+        line((-h, h - cut), (-h + cut, h), (h, h), (h, -h), (-h, -h), close: true, fill: style.fill, stroke: style.stroke)
+        if title != none { content((0, 0), title) }
+
+        // Each side: where its i-th pin sits, the outward direction, and the text rotation
+        let offsets = range(per-side).map(i => ((per-side - 1) / 2 - i) * step)
+        let sides = (
+            (at: i => (-h, offsets.at(i)), out: (-1, 0), angle: 0deg),
+            (at: i => (-offsets.at(i), -h), out: (0, -1), angle: 90deg),
+            (at: i => (h, -offsets.at(i)), out: (1, 0), angle: 0deg),
+            (at: i => (offsets.at(i), h), out: (0, 1), angle: 90deg),
+        )
+        for (s, side-def) in sides.enumerate() {
+            for i in range(per-side) {
+                let n = s * per-side + i + 1
+                let (x, y) = (side-def.at)(i)
+                let (dx, dy) = side-def.out
+                let tip = (x + dx * leg-length, y + dy * leg-length)
+                line((x, y), tip, stroke: style.stroke)
+                anchor("pin" + str(n), tip)
+                // Number beside the leg, label inside the body starting at the edge
+                let mid = (x + dx * leg-length / 2, y + dy * leg-length / 2)
+                content(mid, text(size: 0.65em, str(n)), angle: side-def.angle, anchor: "south", padding: 0.03)
+                let inward = if dx + dy < 0 { "west" } else { "east" }
+                content((x, y), label(n), angle: side-def.angle, anchor: inward, padding: pad)
+            }
+        }
+    }
+
+    symbol("flipflop", name, node, draw: draw, ..params)
+}
