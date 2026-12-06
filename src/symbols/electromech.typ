@@ -56,7 +56,8 @@
     line((-0.825, 0.4), (-0.825, 0.75))
     line((-0.825, -0.4), (-0.825, -0.75))
     spdt("k", (0.3, 0), throw: "down", ..params)
-    line("coil.east", "k.blade.50%", stroke: (dash: "dashed", thickness: 0.4pt))
+    // Mechanical link: horizontal from the coil, meeting the blade at an angle at its middle
+    line(("coil.east", "|-", "k.blade.50%"), "k.blade.50%", stroke: (dash: "dashed", thickness: 0.4pt))
     anchor("a1", (-0.825, 0.75))
     anchor("a2", (-0.825, -0.75))
     anchor("com", "k.com")
