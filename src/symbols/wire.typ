@@ -35,13 +35,17 @@
         anchor("in", nodes.first())
         anchor("out", nodes.last())
         for (index, node) in nodes.enumerate() { anchor("p" + str(index), node) }
-        if shape == "direct" {
-            line(..nodes, name: "line")
-        } else if shape == "zigzag" {
-            if nodes.len() < 2 { return }
-            let generated = zigzag(ctx, nodes, axis, ratio)
-            cetz.draw.line(..generated, nodes.last(), name: "line")
-        }
+        let points = if shape == "zigzag" and nodes.len() >= 2 { (..zigzag(ctx, nodes, axis, ratio), nodes.last()) } else { nodes }
+        // Drop repeated points (zigzag may already end on the last node), so corners count right
+        let points = points.fold((), (acc, p) => if acc.len() > 0 and acc.last().slice(0, 2) == p.slice(0, 2) { acc } else { acc + (p,) })
+        line(..points, name: "line")
+
+        // Record the polyline in canvas coordinates for automatic junction dots (circuit(junctions: true))
+        cetz.draw.set-ctx(ctx => {
+            let canvas-points = points.map(p => cetz.util.apply-transform(ctx.transform, p))
+            ctx.shared-state.ohmage-wires = ctx.shared-state.at("ohmage-wires", default: ()) + (canvas-points,)
+            ctx
+        })
 
         // Decorative nodes at the ends
         if n != none {
