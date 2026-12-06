@@ -142,8 +142,10 @@
 ///
 /// - name (str): symbol unique identifier
 /// - node (coordinate): symbol position coordinates
+/// - gate ('cathode' | 'anode'): side the gate leaves from; 'anode' is the N-gate thyristor (IEEE 315 8.6.12)
 /// -> content
-#let scr(name, node, ..params) = {
+#let scr(name, node, gate: "cathode", ..params) = {
+    assert(gate in ("cathode", "anode"), message: "gate must be 'cathode' or 'anode'")
     let draw(ctx, position, style) = {
         let r = style.radius
         translate((-r / 4, 0))
@@ -152,11 +154,12 @@
         diode-triangle((0, 0), style)
         if style.variant == "iec" { line((-r / 2, 0), (r, 0)) }
         line((r, style.width), (r, -style.width))
-        // Gate leaves the cathode where the triangle tip meets the bar, then runs perpendicular to the axis
-        let knee = (r + 0.3, -0.3)
-        anchor("gate", (r + 0.3, -0.75))
+        // Gate leaves the axis at the triangle's tip (cathode) or base (anode), bends, then runs perpendicular to it
+        let (start, side) = if gate == "cathode" { ((r, 0), 1) } else { ((-r / 2, 0), -1) }
+        let knee = (start.at(0) + side * 0.3, -0.3)
+        anchor("gate", (knee.at(0), -0.75))
         anchor("g", "gate")
-        line((r, 0), knee, "gate")
+        line(start, knee, "gate")
     }
     symbol("diode", name, node, draw: draw, ..params)
 }
