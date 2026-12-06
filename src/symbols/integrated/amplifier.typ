@@ -28,7 +28,13 @@
         // Height of the slanted top edge at x (the bottom edge mirrors it)
         let edge(x) = h / 2 * (right - x) / w
         let tip = if cut { right - w * 0.22 } else { right }
-        interface((left, -h / 2), (right, h / 2))
+        // A tuning arrow reaches beyond the body, so the bounds grow to include it
+        let unit-y = h / 2 / 0.55
+        if adjustable {
+            interface((-0.8 * w, -0.5 * unit-y), (right, 0.6 * unit-y))
+        } else {
+            interface((left, -h / 2), (right, h / 2))
+        }
         set-style(stroke: style.stroke)
 
         let body = if cut { ((left, h / 2), (tip, edge(tip)), (tip, -edge(tip)), (left, -h / 2)) } else {
@@ -83,7 +89,9 @@
 
         if adjustable {
             let paint = cetz.util.resolve-stroke(style.stroke).paint
-            line((left + w * 0.1, -h * 0.42), (left + w * 0.62, h * 0.42), mark: (end: ">", fill: paint, scale: 0.6))
+            // Tuning arrow across the whole body, entering below left and leaving above right,
+            // with CircuiTikZ's proportions (triangle ±0.5 wide, ±0.55 tall; arrow (-0.8, -0.5) to (0.6, 0.6))
+            line((-0.8 * w, -0.5 * unit-y), (0.6 * w, 0.6 * unit-y), mark: (end: ">", fill: paint, scale: 0.6))
             line((0, -edge(0)), (0, -h / 2))
             anchor("ctrl", (0, -h / 2))
         }
