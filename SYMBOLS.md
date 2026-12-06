@@ -31,6 +31,8 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![capacitor IEC](docs/gallery/svg/capacitor-iec.svg) | ![capacitor IEEE](docs/gallery/svg/capacitor-ieee.svg) | Capacitor | `capacitor("u1", (0, 0), (2, 0))` |
 | ![pcapacitor IEC](docs/gallery/svg/pcapacitor-iec.svg) | ![pcapacitor IEEE](docs/gallery/svg/pcapacitor-ieee.svg) | Polarized capacitor | `pcapacitor("u1", (0, 0), (2, 0))` |
 | ![inductor IEC](docs/gallery/svg/inductor-iec.svg) | ![inductor IEEE](docs/gallery/svg/inductor-ieee.svg) | Inductor | `inductor("u1", (0, 0), (2, 0))` |
+| ![inductor-iron IEC](docs/gallery/svg/inductor-iron-iec.svg) | ![inductor-iron IEEE](docs/gallery/svg/inductor-iron-ieee.svg) | Inductor with an iron core, core: iron | `inductor("u1", (0, 0), (2, 0), core: "iron")` |
+| ![inductor-ferrite IEC](docs/gallery/svg/inductor-ferrite-iec.svg) | ![inductor-ferrite IEEE](docs/gallery/svg/inductor-ferrite-ieee.svg) | Inductor with a ferrite core, core: ferrite | `inductor("u1", (0, 0), (2, 0), core: "ferrite")` |
 | ![transformer IEC](docs/gallery/svg/transformer-iec.svg) | ![transformer IEEE](docs/gallery/svg/transformer-ieee.svg) | Transformer | `transformer("u1", (0, 0), (2, 0))` |
 | ![transformer-flyback IEC](docs/gallery/svg/transformer-flyback-iec.svg) | ![transformer-flyback IEEE](docs/gallery/svg/transformer-flyback-ieee.svg) | Transformer with windings: primary, auxiliary and secondary, dots, ferrite core | `transformer("u1", (0, 0), core: "ferrite", windings: ((name: "p", side: left, turns: 6, dot: "start"), (name: "aux", side: left, turns: 2, dot: "start"), (name: "s", side: right, turns: 3, dot: "end")))` |
 | ![transformer-tapped IEC](docs/gallery/svg/transformer-tapped-iec.svg) | ![transformer-tapped IEEE](docs/gallery/svg/transformer-tapped-ieee.svg) | Transformer with a centre-tapped secondary (tap: true) | `transformer("u1", (0, 0), windings: ((name: "p", side: left, turns: 4, dot: "start"), (name: "s", side: right, turns: 6, dot: "start", tap: true)))` |
@@ -180,6 +182,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![lxor IEC](docs/gallery/svg/lxor-iec.svg) | ![lxor IEEE](docs/gallery/svg/lxor-ieee.svg) | XOR | `lxor("u1", (0, 0))` |
 | ![lxnor IEC](docs/gallery/svg/lxnor-iec.svg) | ![lxnor IEEE](docs/gallery/svg/lxnor-ieee.svg) | XNOR | `lxnor("u1", (0, 0))` |
 | ![lnot IEC](docs/gallery/svg/lnot-iec.svg) | ![lnot IEEE](docs/gallery/svg/lnot-ieee.svg) | NOT | `lnot("u1", (0, 0))` |
+| ![ltristate IEC](docs/gallery/svg/ltristate-iec.svg) | ![ltristate IEEE](docs/gallery/svg/ltristate-ieee.svg) | Tri-state buffer, enable anchor en | `ltristate("u1", (0, 0))` |
 | ![lbuf IEC](docs/gallery/svg/lbuf-iec.svg) | ![lbuf IEEE](docs/gallery/svg/lbuf-ieee.svg) | Buffer | `lbuf("u1", (0, 0))` |
 | ![schmitt IEC](docs/gallery/svg/schmitt-iec.svg) | ![schmitt IEEE](docs/gallery/svg/schmitt-ieee.svg) | Schmitt trigger | `schmitt("u1", (0, 0))` |
 | ![ischmitt IEC](docs/gallery/svg/ischmitt-iec.svg) | ![ischmitt IEEE](docs/gallery/svg/ischmitt-ieee.svg) | Inverting Schmitt trigger | `ischmitt("u1", (0, 0))` |
@@ -190,6 +193,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | IEC | IEEE | Description | Usage |
 | :-: | :-: | --- | --- |
 | ![voltmeter IEC](docs/gallery/svg/voltmeter-iec.svg) | ![voltmeter IEEE](docs/gallery/svg/voltmeter-ieee.svg) | Voltmeter | `voltmeter("u1", (0, 0), (2, 0))` |
+| ![oscilloscope IEC](docs/gallery/svg/oscilloscope-iec.svg) | ![oscilloscope IEEE](docs/gallery/svg/oscilloscope-ieee.svg) | Oscilloscope | `oscilloscope("u1", (0, 0), (2, 0))` |
 | ![ammeter IEC](docs/gallery/svg/ammeter-iec.svg) | ![ammeter IEEE](docs/gallery/svg/ammeter-ieee.svg) | Ammeter | `ammeter("u1", (0, 0), (2, 0))` |
 | ![ohmmeter IEC](docs/gallery/svg/ohmmeter-iec.svg) | ![ohmmeter IEEE](docs/gallery/svg/ohmmeter-ieee.svg) | Ohmmeter | `ohmmeter("u1", (0, 0), (2, 0))` |
 | ![wattmeter IEC](docs/gallery/svg/wattmeter-iec.svg) | ![wattmeter IEEE](docs/gallery/svg/wattmeter-ieee.svg) | Wattmeter | `wattmeter("u1", (0, 0), (2, 0))` |
