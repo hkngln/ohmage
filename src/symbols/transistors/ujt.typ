@@ -22,21 +22,19 @@
 
         if envelope { circle((0, 0), radius: r, fill: style.fill) } else { hide(circle((0, 0), radius: r)) }
 
-        // Base bar, with B2 leaving its top end and B1 its bottom end
+        // Base bar; B2 and B1 leave its top and bottom straight to the right (IEEE 315 8.6.8)
         line((0, half), (0, -half))
-        line((0, half * 0.8), (r * 0.6, half * 0.8), (r * 0.6, r))
-        line((0, -half * 0.8), (r * 0.6, -half * 0.8), (r * 0.6, -r))
-        anchor("b2", (r * 0.6, r))
-        anchor("b1", (r * 0.6, -r))
+        line((0, half * 0.85), (r, half * 0.85))
+        line((0, -half * 0.85), (r, -half * 0.85))
+        anchor("b2", (r, half * 0.85))
+        anchor("b1", (r, -half * 0.85))
 
-        // Emitter enters the bar at a slant, below its middle
-        let entry = (0, -half * 0.3)
-        anchor("e", (-r, -half * 0.3 - r * 0.45))
-        line("e", entry, mark: center-mark(
-            symbol: if base == "n" { ">" } else { "<" },
-            stroke: 0pt,
-            fill: cetz.util.resolve-stroke(style.stroke).paint,
-        ))
+        // Emitter comes down from the upper left and meets the bar just above its middle,
+        // the arrowhead at the bar pointing in for an N base and out for a P base
+        let entry = (0, half * 0.2)
+        anchor("e", (-r, half * 0.2 + r * 0.55))
+        let paint = cetz.util.resolve-stroke(style.stroke).paint
+        line("e", entry, mark: (end: if base == "n" { ">" } else { "<" }, fill: paint, stroke: 0pt, scale: 0.9))
     }
 
     symbol("bjt", name, node, draw: draw, ..params)
