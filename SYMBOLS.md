@@ -224,6 +224,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | IEC | IEEE | Description | Usage |
 | :-: | :-: | --- | --- |
 | ![dip IEC](docs/gallery/svg/dip-iec.svg) | ![dip IEEE](docs/gallery/svg/dip-ieee.svg) | DIP package, anchors pin1 to pinN numbered like the chip; labels maps pin numbers to names | `dip("u1", (0, 0), title: [NE555])` |
+| ![qfp IEC](docs/gallery/svg/qfp-iec.svg) | ![qfp IEEE](docs/gallery/svg/qfp-ieee.svg) | QFP package, pins a multiple of 4 numbered counterclockwise from pin1 by the cut corner; labels maps pin numbers to names | `qfp("u1", (0, 0), pins: 8)` |
 
 ## Other
 
