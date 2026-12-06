@@ -7,8 +7,9 @@
 ///
 /// - drawing (none, array, element): canvas content, typically containing the circuit elements
 /// -> content
-#let circuit(drawing, ..params) = {
-    cetz.canvas(..params, {
+#let circuit(drawing, padding: 0.03, ..params) = {
+    // CeTZ sizes the canvas from path geometry only, so half of a stroke on the edge would be clipped
+    cetz.canvas(padding: padding, ..params, {
         // Init style directory
         cetz.draw.set-ctx(ctx => {
             ctx.style.insert("ohmage", default)

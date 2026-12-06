@@ -92,8 +92,6 @@
 #let darlington(name, node, polarisation: "npn", ..params) = group(name: name, {
     // An npn pair has collectors on top and steps down to the output transistor; a pnp pair is the mirror image
     let sgn = if polarisation == "npn" { 1 } else { -1 }
-    // shortcut: nested symbols don't size the canvas on their own, so reserve the full extent explicitly
-    hide(rect((rel: (-0.8, -1.7 * sgn), to: node), (rel: (1.75, 1.2 * sgn), to: node)))
     bjt("q1", node, polarisation: polarisation, ..params)
     // The output transistor's base is fed straight from the driver's emitter, so it has no lead of its own
     bjt("q2", (rel: (0.9, -0.9 * sgn), to: node), polarisation: polarisation, base-lead: false, ..params)
