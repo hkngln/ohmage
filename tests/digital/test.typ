@@ -13,6 +13,8 @@
     counter("ct", (18, 0))
     shiftreg("sr", (21, 0))
     comparator("cp", (24, 0))
+    register("rg", (27, 0))
+    alu("al", (30, 0))
     cetz.draw.set-style(ohmage: (variant: "ieee"))
     hadder("ha-ieee", (0, 0 - 5))
     fadder("fa-ieee", (3, 0 - 5))
@@ -23,4 +25,14 @@
     counter("ct-ieee", (18, 0 - 5))
     shiftreg("sr-ieee", (21, 0 - 5))
     comparator("cp-ieee", (24, 0 - 5))
+})
+
+// T flip-flop, D latch and asynchronous set/reset (#33)
+#test({
+    import ohmage: *
+    tflipflop("t", (0, 0))
+    tflipflop("ta", (3, 0), async: true)
+    dflipflop("da", (6, 0), async: true)
+    jkflipflop("ja", (9, 0), async: true)
+    dlatch("l", (12, 0))
 })

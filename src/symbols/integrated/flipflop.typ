@@ -78,27 +78,35 @@
     ),
 )
 
-#let dflipflop(name, node, ..params) = flipflop(
+// Asynchronous set on the top pin and reset on the bottom pin, when requested
+#let async-pins(async) = if async { (pinup: (content: "S"), pindown: (content: "R")) } else { (:) }
+#let outputs = (pin4: (content: overline("Q")), pin6: (content: "Q"))
+
+#let dflipflop(name, node, async: false, ..params) = flipflop(
     name,
     node,
     ..params,
-    pins: (
-        pin1: (content: "D"),
-        pin3: (clock: true),
-        pin4: (content: overline("Q")),
-        pin6: (content: "Q"),
-    ),
+    pins: (pin1: (content: "D"), pin3: (clock: true)) + outputs + async-pins(async),
 )
 
-#let jkflipflop(name, node, ..params) = flipflop(
+#let jkflipflop(name, node, async: false, ..params) = flipflop(
     name,
     node,
     ..params,
-    pins: (
-        pin1: (content: "J"),
-        pin2: (clock: true),
-        pin3: (content: "K"),
-        pin4: (content: overline("Q")),
-        pin6: (content: "Q"),
-    ),
+    pins: (pin1: (content: "J"), pin2: (clock: true), pin3: (content: "K")) + outputs + async-pins(async),
+)
+
+#let tflipflop(name, node, async: false, ..params) = flipflop(
+    name,
+    node,
+    ..params,
+    pins: (pin1: (content: "T"), pin3: (clock: true)) + outputs + async-pins(async),
+)
+
+// Level-sensitive latch: enable input instead of a clock edge
+#let dlatch(name, node, ..params) = flipflop(
+    name,
+    node,
+    ..params,
+    pins: (pin1: (content: "D"), pin3: (content: "EN")) + outputs,
 )
