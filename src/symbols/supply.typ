@@ -1,7 +1,7 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
 #import "/src/symbols/wire.typ": wire
-#import cetz.draw: anchor, line, polygon, scale, scope, set-style
+#import cetz.draw: anchor, arc, circle, line, polygon, scale, scope, set-style
 
 /// Ground symbol to use inside a circuit
 ///
@@ -68,21 +68,37 @@
 /// - name (str): symbole unique identifier
 /// - node (coordinate): symbol position coordinates
 /// -> content
-#let earth(name, node, ..params) = {
+#let earth(name, node, kind: "plain", tail: true, ..params) = {
     assert(params.pos().len() == 0, message: "earth supports only one node")
+    assert(kind in ("plain", "protective", "noiseless"), message: "kind must be 'plain', 'protective' or 'noiseless'")
 
     // Drawing function
     let draw(ctx, position, style) = {
-        wire((0, 0), (0, -style.distance))
+        // The protective earth's circle needs a longer lead so it stays clear of the node
+        let lead = if not tail { 0 } else if kind == "protective" { style.distance + 0.15 } else { style.distance }
+        if lead > 0 { wire((0, 0), (0, -lead)) }
         for i in (0, 1, 2) {
             line(
-                (-style.width / 2 + i * style.delta, -style.distance - i * style.spacing),
-                (style.width / 2 - i * style.delta, -style.distance - i * style.spacing),
+                (-style.width / 2 + i * style.delta, -lead - i * style.spacing),
+                (style.width / 2 - i * style.delta, -lead - i * style.spacing),
                 ..style,
             )
         }
 
-        interface((-style.width / 2, -style.distance - style.spacing * 2), (style.width / 2, -style.distance))
+        let r = style.width / 2 + 0.09
+        let middle = -lead - style.spacing
+        set-style(stroke: style.stroke)
+        if kind == "protective" {
+            // IEC 60417-5019: the earth symbol inside a circle
+            circle((0, middle), radius: r)
+        } else if kind == "noiseless" {
+            // IEC 60417-5018: a half circle under the earth symbol, open at the top
+            arc((-r, -lead), radius: r, start: 180deg, stop: 360deg)
+        }
+
+        let bottom = if kind == "plain" { -lead - style.spacing * 2 } else if kind == "protective" { middle - r } else { -lead - r }
+        let half = if kind == "plain" { style.width / 2 } else { r }
+        interface((-half, bottom), (half, if kind == "protective" { middle + r } else { -lead }))
         anchor("default", (0, 0))
     }
 
@@ -140,3 +156,9 @@
 
 #let vcc(name, node, ..params) = vsupply("vcc", name, node, ..params)
 #let vee(name, node, ..params) = vsupply("vee", name, node, ..params, invert: true)
+
+#let pground(name, node, ..params) = earth(name, node, kind: "protective", ..params)
+
+#let nground(name, node, ..params) = earth(name, node, kind: "noiseless", ..params)
+
+#let tlground(name, node, ..params) = earth(name, node, tail: false, ..params)
