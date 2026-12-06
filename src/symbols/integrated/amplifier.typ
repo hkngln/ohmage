@@ -66,8 +66,10 @@
             anchor("outp", (right, y))
             anchor("outn", (right, -y))
             if signs {
-                sign((start - 0.28, y), "+")
-                sign((start - 0.28, -y), "-")
+                // Put the output signs where the triangle is tall enough to hold them with a margin
+                let sign-x = right - w * 2 * (y + style.sign-size + 0.07) / h
+                sign((sign-x, y), "+")
+                sign((sign-x, -y), "-")
             }
         }
 
