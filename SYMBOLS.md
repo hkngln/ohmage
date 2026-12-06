@@ -101,6 +101,21 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | :-: | :-: | --- | --- |
 | ![adc IEC](docs/gallery/svg/adc-iec.svg) | ![adc IEEE](docs/gallery/svg/adc-ieee.svg) | Analog-to-digital converter, anchors vcc gnd | `adc("u1", (0, 0), (2, 0))` |
 | ![dac IEC](docs/gallery/svg/dac-iec.svg) | ![dac IEEE](docs/gallery/svg/dac-ieee.svg) | Digital-to-analog converter, anchors vcc gnd | `dac("u1", (0, 0), (2, 0))` |
+
+## Power
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![acdc IEC](docs/gallery/svg/acdc-iec.svg) | ![acdc IEEE](docs/gallery/svg/acdc-ieee.svg) | AC/DC converter (rectifier); phases: 3 for three-phase | `acdc("u1", (0, 0), (2, 0))` |
+| ![dcac IEC](docs/gallery/svg/dcac-iec.svg) | ![dcac IEEE](docs/gallery/svg/dcac-ieee.svg) | DC/AC converter (inverter) | `dcac("u1", (0, 0), (2, 0))` |
+| ![dcdc IEC](docs/gallery/svg/dcdc-iec.svg) | ![dcdc IEEE](docs/gallery/svg/dcdc-ieee.svg) | DC/DC converter | `dcdc("u1", (0, 0), (2, 0))` |
+| ![acac IEC](docs/gallery/svg/acac-iec.svg) | ![acac IEEE](docs/gallery/svg/acac-ieee.svg) | AC/AC converter | `acac("u1", (0, 0), (2, 0))` |
+| ![acdc-3 IEC](docs/gallery/svg/acdc-3-iec.svg) | ![acdc-3 IEEE](docs/gallery/svg/acdc-3-ieee.svg) | Three-phase rectifier, phases: 3 | `acdc("u1", (0, 0), (2, 0), phases: 3)` |
+
+## Integrated
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
 | ![opamp IEC](docs/gallery/svg/opamp-iec.svg) | ![opamp IEEE](docs/gallery/svg/opamp-ieee.svg) | Operational amplifier, anchors plus minus out | `opamp("u1", (0, 0))` |
 | ![mcu IEC](docs/gallery/svg/mcu-iec.svg) | ![mcu IEEE](docs/gallery/svg/mcu-ieee.svg) | Microcontroller, anchors pin1 pin2 and so on | `mcu("u1", (0, 0), pins: 4)` |
 | ![flipflop IEC](docs/gallery/svg/flipflop-iec.svg) | ![flipflop IEEE](docs/gallery/svg/flipflop-ieee.svg) | Generic flip-flop | `flipflop("u1", (0, 0))` |
