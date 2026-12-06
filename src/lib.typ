@@ -43,9 +43,9 @@
 #import "symbols/integrated/converter.typ": adc, dac
 #import "symbols/instruments/round-meter.typ": ammeter, ohmmeter, round-meter, voltmeter, wattmeter
 #import "symbols/button.typ": button, ncbutton, ncibutton, nobutton, noibutton
-#import "symbols/integrated/flipflop.typ": dflipflop, flipflop, jkflipflop, srlatch
+#import "symbols/integrated/flipflop.typ": dflipflop, dlatch, flipflop, jkflipflop, srlatch, tflipflop
 
-#import "symbols/integrated/digital.typ": comparator, counter, dblock, decoder, demux, encoder, fadder, hadder, mux, shiftreg
+#import "symbols/integrated/digital.typ": alu, comparator, counter, dblock, decoder, demux, encoder, fadder, hadder, mux, register, shiftreg
 #import "symbols/transistors/ujt.typ": ujt
 #import "symbols/optocoupler.typ": optocoupler
 #import "symbols/hall.typ": hall

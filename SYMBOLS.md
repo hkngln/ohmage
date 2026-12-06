@@ -133,6 +133,11 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![dflipflop IEC](docs/gallery/svg/dflipflop-iec.svg) | ![dflipflop IEEE](docs/gallery/svg/dflipflop-ieee.svg) | D flip-flop | `dflipflop("u1", (0, 0))` |
 | ![jkflipflop IEC](docs/gallery/svg/jkflipflop-iec.svg) | ![jkflipflop IEEE](docs/gallery/svg/jkflipflop-ieee.svg) | JK flip-flop | `jkflipflop("u1", (0, 0))` |
 | ![srlatch IEC](docs/gallery/svg/srlatch-iec.svg) | ![srlatch IEEE](docs/gallery/svg/srlatch-ieee.svg) | SR latch | `srlatch("u1", (0, 0))` |
+| ![tflipflop IEC](docs/gallery/svg/tflipflop-iec.svg) | ![tflipflop IEEE](docs/gallery/svg/tflipflop-ieee.svg) | T flip-flop; async: true adds set and reset | `tflipflop("u1", (0, 0))` |
+| ![dflipflop-async IEC](docs/gallery/svg/dflipflop-async-iec.svg) | ![dflipflop-async IEEE](docs/gallery/svg/dflipflop-async-ieee.svg) | D flip-flop with asynchronous set and reset (async: true) | `dflipflop("u1", (0, 0), async: true)` |
+| ![dlatch IEC](docs/gallery/svg/dlatch-iec.svg) | ![dlatch IEEE](docs/gallery/svg/dlatch-ieee.svg) | D latch with enable | `dlatch("u1", (0, 0))` |
+| ![register IEC](docs/gallery/svg/register-iec.svg) | ![register IEEE](docs/gallery/svg/register-ieee.svg) | Register, anchors d0 to d3, clk, q0 to q3 | `register("u1", (0, 0))` |
+| ![alu IEC](docs/gallery/svg/alu-iec.svg) | ![alu IEEE](docs/gallery/svg/alu-ieee.svg) | ALU, anchors a b cin, s0 s1, y cout | `alu("u1", (0, 0))` |
 | ![hadder IEC](docs/gallery/svg/hadder-iec.svg) | ![hadder IEEE](docs/gallery/svg/hadder-ieee.svg) | Half adder, anchors a b s c | `hadder("u1", (0, 0))` |
 | ![fadder IEC](docs/gallery/svg/fadder-iec.svg) | ![fadder IEEE](docs/gallery/svg/fadder-ieee.svg) | Full adder, anchors a b cin s cout | `fadder("u1", (0, 0))` |
 | ![mux IEC](docs/gallery/svg/mux-iec.svg) | ![mux IEEE](docs/gallery/svg/mux-ieee.svg) | Multiplexer, anchors d0 to d3, s0 s1, y | `mux("u1", (0, 0))` |

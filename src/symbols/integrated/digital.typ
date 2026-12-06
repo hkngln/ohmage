@@ -155,3 +155,22 @@
     east: ((name: "gt", content: $A > B$), (name: "eq", content: $A = B$), (name: "lt", content: $A < B$)),
     ..params,
 )
+
+#let register(name, node, bits: 4, ..params) = dblock(
+    name,
+    node,
+    title: "RG",
+    west: indexed("d", "D", bits) + ((name: "clk", content: "", clock: true),),
+    east: indexed("q", "Q", bits),
+    ..params,
+)
+
+#let alu(name, node, ops: 2, ..params) = dblock(
+    name,
+    node,
+    title: "ALU",
+    west: ("A", "B", (name: "cin", content: $C_"in"$)),
+    east: ("Y", (name: "cout", content: $C_"out"$)),
+    south: indexed("s", "S", ops),
+    ..params,
+)
