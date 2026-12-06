@@ -135,7 +135,7 @@
     ("ohmmeter", "Instruments", "Ohmmeter", ohmmeter("x", a, b)),
     ("wattmeter", "Instruments", "Wattmeter", wattmeter("x", a, b)),
     ("round-meter", "Instruments", "Generic meter, measurand sets the letter", round-meter("x", a, b, measurand: "X")),
-    ("rmeterwa", "Instruments", "Generic meter with arrow, round-meter with arrow: true", round-meter("x", a, b, measurand: "X", arrow: true)),
+    ("round-meter-arrow", "Instruments", "Generic meter with arrow, round-meter with arrow: true", round-meter("x", a, b, measurand: "X", arrow: true)),
     ("smeter", "Instruments", "Square meter with a meter window, measurand sets the text", smeter("x", a, b, measurand: "V")),
     ("qiprobe", "Instruments", "Current probe", qiprobe("x", a, b)),
     ("qvprobe", "Instruments", "Voltage probe", qvprobe("x", a, b)),
