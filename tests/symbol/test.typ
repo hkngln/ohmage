@@ -88,3 +88,13 @@
     land("h2", (3, -2))
     land("h3", (6, -2))
 })
+
+// Test placing a symbol by one of its pins
+#test({
+    import ohmage: *
+    wire((0, 0), (5, 0))
+    opamp("u1", (1.5, 0), pin: "plus")
+    npn("q1", (4, 0), pin: "b")
+    opamp("u2", (1.5, -2.5), pin: "out", angle: 90deg)
+    wire((0, -2.5), (3, -2.5))
+})
