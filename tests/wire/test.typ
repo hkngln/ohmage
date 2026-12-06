@@ -39,3 +39,12 @@
     wire((1.5, 0.5), (1.5, -2.5))
     swire((4, -2), (5, -1))
 })
+
+// Test wire labels and colours
+#test({
+    import ohmage: *
+    wire((0, 0), (3, 0), label: $V_"in"$)
+    wire((0, -1), (3, -1), label: [CLK], i: $i$, stroke: blue)
+    wire((4, 0), (4, -2), label: [bus], bits: 8)
+    swire((5, 0), (7, -2), label: (content: [net], position: 25%, anchor: "south"), stroke: (paint: red, dash: "dashed"))
+})

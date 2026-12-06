@@ -1,7 +1,7 @@
 #import "node.typ": node
 #import "/src/deps.typ": cetz
 #import "/src/utils.typ": zigzag
-#import "/src/decorations.typ": decoration, resolve-direction, flow
+#import "/src/decorations.typ": decoration, resolve-direction, flow, label as place-label
 #import cetz.draw: anchor, circle, content, group, hide, line, mark, set-style, get-ctx
 #import cetz.styles: merge
 
@@ -17,9 +17,12 @@
 /// - i (str | dict): current decoration
 /// - f (str | dict): flow decoration
 /// - n (str): ends nodes types
+/// - label (content | dict): text beside the wire; a dictionary sets `content`, `anchor`
+///   (side, "north" or "south" relative to the wire's direction), `position` and `distance`
 /// - name (str): symbol identifier
 /// -> content
-#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, f: none, n: none, name: none, ..params) = {
+#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, f: none, n: none, label: none, name: none, ..params) = {
+    assert(label == none or type(label) in (type([]), str, dictionary), message: "label must be content, string or dictionary")
     assert(type(bits) == int, message: "bits must be an int")
     assert(params.pos().len() >= 2, message: "wires need at least two nodes")
     assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
@@ -93,6 +96,17 @@
             get-ctx(ctx => {
                 let info = cetz.path-util.point-at(ctx.nodes.line.drawables.first().segments, f.position)
                 flow(info.point, (rel: info.direction), ..f, position: -f.length / 2)
+            })
+        }
+
+        // Label beside the wire, on the side the current, flow and bit count leave free
+        if label != none {
+            let l = if type(label) == dictionary { label } else { (content: label) }
+            let busy = i != none or (f != none and "anchor" not in (if type(f) == dictionary { f } else { (:) })) or bits > 1
+            let side = l.at("anchor", default: if busy { "south" } else { "north" })
+            get-ctx(ctx => {
+                let info = cetz.path-util.point-at(ctx.nodes.line.drawables.first().segments, l.at("position", default: 50%))
+                place-label(info.point, (rel: info.direction), content: l.content, anchor: side, distance: l.at("distance", default: if bits > 0 { 0.27 } else { 0.15 }))
             })
         }
     })
