@@ -147,6 +147,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![counter IEC](docs/gallery/svg/counter-iec.svg) | ![counter IEEE](docs/gallery/svg/counter-ieee.svg) | Counter, anchors clk rst, q0 to q3 | `counter("u1", (0, 0))` |
 | ![shiftreg IEC](docs/gallery/svg/shiftreg-iec.svg) | ![shiftreg IEEE](docs/gallery/svg/shiftreg-ieee.svg) | Shift register, anchors d clk, q0 to q3 | `shiftreg("u1", (0, 0))` |
 | ![comparator IEC](docs/gallery/svg/comparator-iec.svg) | ![comparator IEEE](docs/gallery/svg/comparator-ieee.svg) | Magnitude comparator, anchors a b, gt eq lt | `comparator("u1", (0, 0))` |
+| ![sevenseg IEC](docs/gallery/svg/sevenseg-iec.svg) | ![sevenseg IEEE](docs/gallery/svg/sevenseg-ieee.svg) | Seven-segment display, anchors a to g, dp, com; value: 0-9 | `sevenseg("u1", (0, 0), value: 5)` |
 
 ## Logic gates
 
@@ -162,6 +163,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![lbuf IEC](docs/gallery/svg/lbuf-iec.svg) | ![lbuf IEEE](docs/gallery/svg/lbuf-ieee.svg) | Buffer | `lbuf("u1", (0, 0))` |
 | ![schmitt IEC](docs/gallery/svg/schmitt-iec.svg) | ![schmitt IEEE](docs/gallery/svg/schmitt-ieee.svg) | Schmitt trigger | `schmitt("u1", (0, 0))` |
 | ![ischmitt IEC](docs/gallery/svg/ischmitt-iec.svg) | ![ischmitt IEEE](docs/gallery/svg/ischmitt-ieee.svg) | Inverting Schmitt trigger | `ischmitt("u1", (0, 0))` |
+| ![tgate IEC](docs/gallery/svg/tgate-iec.svg) | ![tgate IEEE](docs/gallery/svg/tgate-ieee.svg) | Transmission gate, anchors in out ctrl ctrlb; dual: false drops ctrlb | `tgate("u1", (0, 0), (2, 0))` |
 
 ## Instruments
 

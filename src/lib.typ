@@ -53,3 +53,5 @@
 #import "symbols/power.typ": acac, acdc, dcac, dcdc, power-converter
 #import "symbols/integrated/amplifier.typ": amp, amplifier, fdopamp, inamp, ota, vga
 #import "symbols/oscillator.typ": oscillator, vco, xosc
+#import "symbols/integrated/tgate.typ": tgate
+#import "symbols/integrated/display.typ": sevenseg
