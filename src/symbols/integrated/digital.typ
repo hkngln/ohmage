@@ -1,6 +1,6 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
-#import cetz.draw: anchor, arc, content, line
+#import cetz.draw: anchor, arc, circle, content, line, rect
 
 // A pin is a string (used as anchor name, lowercased, and as label) or a dictionary
 // (name: anchor name, content: label, clock: draw a clock wedge, number: pin number shown by its leg).
@@ -62,7 +62,7 @@
         let (inset-west, inset-east) = if taper == "west" { (narrow, 0) } else if taper == "east" { (0, narrow) } else { (0, 0) }
         let bottom-at(x) = bottom + inset-west + (inset-east - inset-west) * (x - left) / width
         line((left, top - inset-west), (right, top - inset-east), (right, bottom + inset-east), (left, bottom + inset-west), close: true, fill: style.fill, stroke: style.stroke)
-        if notch { arc((-notch-radius, top), radius: notch-radius, start: 180deg, stop: 360deg, stroke: style.stroke) }
+        if notch { line((-notch-radius, top), (0, top - notch-radius), (notch-radius, top), stroke: style.stroke) }
         if title != none { content((0, top - narrow / 2 - notch-band), title, anchor: "north", padding: pad) }
 
         // A pin leg runs outward from the box edge; its number sits on top of it, outside the box
@@ -209,20 +209,20 @@
         title: title,
         west: range(1, side + 1).map(pin),
         east: range(pins, side, step: -1).map(pin),
-        legs: 0.35,
+        legs: 0.3,
         notch: true,
         ..params,
     )
 }
 
 /// Quad flat package: `pins` (a multiple of 4) spread over four sides with legs, numbered
-/// counterclockwise from `pin1` at the top of the left side, like the real chip; the cut
-/// top-left corner marks pin 1. `labels` maps pin numbers to names.
+/// counterclockwise from `pin1` at the top of the left side, like the real chip; a dot in
+/// the top-left corner marks pin 1. `labels` maps pin numbers to names.
 #let qfp(name, node, pins: 16, labels: (:), title: none, ..params) = {
     assert(params.pos().len() == 0, message: "a QFP supports only one node")
     assert(type(pins) == int and pins >= 4 and calc.rem(pins, 4) == 0, message: "a QFP needs a multiple of 4 pins")
     let per-side = int(pins / 4)
-    let leg-length = 0.35
+    let leg-length = 0.3
 
     let draw(ctx, position, style) = {
         let (pad, step) = (style.padding, style.spacing)
@@ -240,8 +240,9 @@
         let h = side / 2
         interface((-h - leg-length, -h - leg-length), (h + leg-length, h + leg-length))
 
-        let cut = step / 2
-        line((-h, h - cut), (-h + cut, h), (h, h), (h, -h), (-h, -h), close: true, fill: style.fill, stroke: style.stroke)
+        rect((-h, -h), (h, h), fill: style.fill, stroke: style.stroke)
+        // Pin-1 dot in the free corner, as printed on the package
+        circle((-h + 0.45 * step, h - 0.45 * step), radius: 0.06, fill: cetz.util.resolve-stroke(style.stroke).paint, stroke: none)
         if title != none { content((0, 0), title) }
 
         // Each side: where its i-th pin sits, the outward direction, and the text rotation
