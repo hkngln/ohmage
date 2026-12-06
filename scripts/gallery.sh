@@ -6,8 +6,12 @@ cd "$(dirname "$0")/.."
 
 entries=docs/gallery/entries.typ
 version=$(sed -nE 's/^version = "(.*)"/\1/p' typst.toml)
-out=docs/gallery/svg
-rm -rf "$out"
+final=docs/gallery/svg
+# Render into a scratch folder and only replace the gallery once everything succeeded,
+# so a broken entry can never wipe the committed SVGs or SYMBOLS.md
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+out="$work/svg"
 mkdir -p "$out"
 
 render() { # id variant
@@ -50,8 +54,11 @@ USAGE
                 printf '\n## %s\n\n| IEC | IEEE | Description | Usage |\n| :-: | :-: | --- | --- |\n' "$group"
                 current=$group
             fi
-            echo "| ![$id IEC]($out/$id-iec.svg) | ![$id IEEE]($out/$id-ieee.svg) | $desc | \`$code\` |"
+            echo "| ![$id IEC]($final/$id-iec.svg) | ![$id IEEE]($final/$id-ieee.svg) | $desc | \`$code\` |"
         done
-} > SYMBOLS.md
+} > "$work/SYMBOLS.md"
 
-echo "rendered $(ls "$out" | wc -l | tr -d ' ') SVGs"
+rm -rf "$final"
+mv "$out" "$final"
+mv "$work/SYMBOLS.md" SYMBOLS.md
+echo "rendered $(ls "$final" | wc -l | tr -d ' ') SVGs"
