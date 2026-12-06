@@ -43,6 +43,7 @@
 #import "symbols/integrated/mcu.typ": mcu
 #import "symbols/integrated/converter.typ": adc, dac
 #import "symbols/instruments/round-meter.typ": ammeter, ohmmeter, round-meter, voltmeter, wattmeter
+#import "symbols/instruments/probe.typ": currtap, qiprobe, qpprobe, qvprobe, smeter, thermocouple
 #import "symbols/button.typ": button, ncbutton, ncibutton, nobutton, noibutton
 #import "symbols/integrated/flipflop.typ": dflipflop, dlatch, flipflop, jkflipflop, srlatch, tflipflop
 
