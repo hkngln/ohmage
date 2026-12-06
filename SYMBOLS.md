@@ -260,6 +260,18 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![plug IEC](docs/gallery/svg/plug-iec.svg) | ![plug IEEE](docs/gallery/svg/plug-ieee.svg) | IEC plug (male), anchor in | `plug("u1", (0, 0))` |
 | ![bnc IEC](docs/gallery/svg/bnc-iec.svg) | ![bnc IEEE](docs/gallery/svg/bnc-ieee.svg) | BNC connector, anchors in shield | `bnc("u1", (0, 0))` |
 
+## Signal
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![lowpass IEC](docs/gallery/svg/lowpass-iec.svg) | ![lowpass IEEE](docs/gallery/svg/lowpass-ieee.svg) | Low-pass filter; IEC strikes the high band, IEEE sketches the response | `lowpass("u1", (0, 0), (2, 0))` |
+| ![highpass IEC](docs/gallery/svg/highpass-iec.svg) | ![highpass IEEE](docs/gallery/svg/highpass-ieee.svg) | High-pass filter | `highpass("u1", (0, 0), (2, 0))` |
+| ![bandpass IEC](docs/gallery/svg/bandpass-iec.svg) | ![bandpass IEEE](docs/gallery/svg/bandpass-ieee.svg) | Band-pass filter | `bandpass("u1", (0, 0), (2, 0))` |
+| ![bandstop IEC](docs/gallery/svg/bandstop-iec.svg) | ![bandstop IEEE](docs/gallery/svg/bandstop-ieee.svg) | Band-stop filter | `bandstop("u1", (0, 0), (2, 0))` |
+| ![allpass IEC](docs/gallery/svg/allpass-iec.svg) | ![allpass IEEE](docs/gallery/svg/allpass-ieee.svg) | All-pass filter | `allpass("u1", (0, 0), (2, 0))` |
+| ![notch IEC](docs/gallery/svg/notch-iec.svg) | ![notch IEEE](docs/gallery/svg/notch-ieee.svg) | Notch filter, a response sketch in both styles | `notch("u1", (0, 0), (2, 0))` |
+| ![resonant IEC](docs/gallery/svg/resonant-iec.svg) | ![resonant IEEE](docs/gallery/svg/resonant-ieee.svg) | Resonant filter, a response sketch in both styles | `resonant("u1", (0, 0), (2, 0))` |
+
 ## Sparks
 
 | IEC | IEEE | Description | Usage |
