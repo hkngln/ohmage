@@ -155,7 +155,7 @@
     ("microphone", "Other", "Microphone", microphone("x", a, b)),
     ("buzzer", "Other", "Buzzer", buzzer("x", a, b)),
     ("connector", "Other", "Pin header, anchors pin1 pin2 and so on", connector("x", a)),
-    ("dip", "Integrated", "DIP package, anchors pin1 to pinN numbered like the chip; labels: ("1": [GND])", dip("x", a, title: [NE555])),
+    ("dip", "Integrated", "DIP package, anchors pin1 to pinN numbered like the chip; labels maps pin numbers to names", dip("x", a, title: [NE555])),
     ("testpoint", "Other", "Test point, anchor in", testpoint("x", a)),
     ("wire", "Wiring", "Straight wire, i sets a current arrow", wire(a, b, i: $i$)),
     ("swire", "Wiring", "Right-angle wire", swire(a, (2, 1))),
