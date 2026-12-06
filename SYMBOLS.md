@@ -74,6 +74,12 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![npn IEC](docs/gallery/svg/npn-iec.svg) | ![npn IEEE](docs/gallery/svg/npn-ieee.svg) | NPN transistor, anchors b c e | `npn("u1", (0, 0))` |
 | ![pnp IEC](docs/gallery/svg/pnp-iec.svg) | ![pnp IEEE](docs/gallery/svg/pnp-ieee.svg) | PNP transistor, anchors b c e | `pnp("u1", (0, 0))` |
 | ![nmos IEC](docs/gallery/svg/nmos-iec.svg) | ![nmos IEEE](docs/gallery/svg/nmos-ieee.svg) | N-channel MOSFET, anchors gl d s | `nmos("u1", (0, 0))` |
+| ![nmos-body-diode IEC](docs/gallery/svg/nmos-body-diode-iec.svg) | ![nmos-body-diode IEEE](docs/gallery/svg/nmos-body-diode-ieee.svg) | MOSFET with body diode, body-diode: true | `nmos("u1", (0, 0), body-diode: true)` |
+| ![nmos-double-gate IEC](docs/gallery/svg/nmos-double-gate-iec.svg) | ![nmos-double-gate IEEE](docs/gallery/svg/nmos-double-gate-ieee.svg) | Double-gate MOSFET, double-gate: true with bulk: none, anchor g2 | `nmos("u1", (0, 0), bulk: none, double-gate: true)` |
+| ![hemt IEC](docs/gallery/svg/hemt-iec.svg) | ![hemt IEEE](docs/gallery/svg/hemt-ieee.svg) | HEMT, anchors g d s | `hemt("u1", (0, 0))` |
+| ![isfet IEC](docs/gallery/svg/isfet-iec.svg) | ![isfet IEEE](docs/gallery/svg/isfet-ieee.svg) | ISFET, reference electrode anchor ref, anchors d s | `isfet("u1", (0, 0))` |
+| ![npn-schottky IEC](docs/gallery/svg/npn-schottky-iec.svg) | ![npn-schottky IEEE](docs/gallery/svg/npn-schottky-ieee.svg) | Schottky transistor, schottky: true | `npn("u1", (0, 0), schottky: true)` |
+| ![npn-multi-emitter IEC](docs/gallery/svg/npn-multi-emitter-iec.svg) | ![npn-multi-emitter IEEE](docs/gallery/svg/npn-multi-emitter-ieee.svg) | Multi-emitter transistor, emitters: 3 with anchors e1 to e3 | `npn("u1", (0, 0), emitters: 3)` |
 | ![pmos IEC](docs/gallery/svg/pmos-iec.svg) | ![pmos IEEE](docs/gallery/svg/pmos-ieee.svg) | P-channel MOSFET, anchors gl d s | `pmos("u1", (0, 0))` |
 | ![nmosd IEC](docs/gallery/svg/nmosd-iec.svg) | ![nmosd IEEE](docs/gallery/svg/nmosd-ieee.svg) | N-channel depletion MOSFET | `nmosd("u1", (0, 0))` |
 | ![pmosd IEC](docs/gallery/svg/pmosd-iec.svg) | ![pmosd IEEE](docs/gallery/svg/pmosd-ieee.svg) | P-channel depletion MOSFET | `pmosd("u1", (0, 0))` |
