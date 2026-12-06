@@ -29,7 +29,7 @@
 #import "symbols/inductor.typ": inductor
 #import "symbols/lamp.typ": lamp
 #import "symbols/piezo.typ": crystal, piezo
-#import "symbols/logic.typ": land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor
+#import "symbols/logic.typ": ischmitt, land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor, schmitt
 #import "symbols/resistor.typ": heater, ldr, potentiometer, resistor, rheostat, thermistor, varistor
 #import "symbols/source.typ": acvsource, disource, dvsource, isource, vsource
 #import "symbols/battery.typ": battery, cell, multicell, pvcell

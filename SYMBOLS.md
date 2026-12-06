@@ -144,6 +144,8 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![lxnor IEC](docs/gallery/svg/lxnor-iec.svg) | ![lxnor IEEE](docs/gallery/svg/lxnor-ieee.svg) | XNOR | `lxnor("u1", (0, 0))` |
 | ![lnot IEC](docs/gallery/svg/lnot-iec.svg) | ![lnot IEEE](docs/gallery/svg/lnot-ieee.svg) | NOT | `lnot("u1", (0, 0))` |
 | ![lbuf IEC](docs/gallery/svg/lbuf-iec.svg) | ![lbuf IEEE](docs/gallery/svg/lbuf-ieee.svg) | Buffer | `lbuf("u1", (0, 0))` |
+| ![schmitt IEC](docs/gallery/svg/schmitt-iec.svg) | ![schmitt IEEE](docs/gallery/svg/schmitt-ieee.svg) | Schmitt trigger | `schmitt("u1", (0, 0))` |
+| ![ischmitt IEC](docs/gallery/svg/ischmitt-iec.svg) | ![ischmitt IEEE](docs/gallery/svg/ischmitt-ieee.svg) | Inverting Schmitt trigger | `ischmitt("u1", (0, 0))` |
 
 ## Instruments
 
