@@ -1,0 +1,26 @@
+name: Improvement or feature
+description: Suggest a new option, a better API or a change to how something works
+labels: ["enhancement"]
+body:
+    - type: textarea
+      id: problem
+      attributes:
+          label: What you are trying to do
+          description: The circuit or task that is hard or impossible today.
+      validations:
+          required: true
+    - type: textarea
+      id: proposal
+      attributes:
+          label: Proposal
+          description: How it could work. A sketch of the Typst code you would like to write is the most useful part.
+          render: typst
+          placeholder: |
+              transformer("t1", (0, 0), windings: (...))
+      validations:
+          required: true
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Alternatives
+          description: Workarounds you use now, or how other tools such as CircuiTikZ handle it.

@@ -1,0 +1,47 @@
+name: Bug report
+description: A symbol draws wrongly, a pin is misplaced, or something fails to compile
+labels: ["bug"]
+body:
+    - type: textarea
+      id: description
+      attributes:
+          label: What happened
+          description: What you see, and what you expected instead. A screenshot helps a lot for drawing problems.
+      validations:
+          required: true
+    - type: textarea
+      id: reproduction
+      attributes:
+          label: Minimal example
+          description: The smallest circuit that shows the problem. Please don't paste a whole document.
+          render: typst
+          placeholder: |
+              #import "@preview/ohmage:26.12.5"
+
+              #ohmage.circuit({
+                  import ohmage: *
+                  resistor("r1", (0, 0), (0, 2))
+              })
+      validations:
+          required: true
+    - type: textarea
+      id: error
+      attributes:
+          label: Error message
+          description: The full compiler error, if there is one.
+          render: text
+    - type: input
+      id: ohmage-version
+      attributes:
+          label: Ohmage version
+          placeholder: e.g. 26.12.5, or dev
+      validations:
+          required: true
+    - type: input
+      id: typst-version
+      attributes:
+          label: Typst version
+          description: Output of `typst --version`, or the web app.
+          placeholder: e.g. 0.15.1
+      validations:
+          required: true
