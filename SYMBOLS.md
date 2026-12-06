@@ -195,6 +195,8 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | :-: | :-: | --- | --- |
 | ![switch IEC](docs/gallery/svg/switch-iec.svg) | ![switch IEEE](docs/gallery/svg/switch-ieee.svg) | Switch, closed: true to close | `switch("u1", (0, 0), (2, 0))` |
 | ![button IEC](docs/gallery/svg/button-iec.svg) | ![button IEEE](docs/gallery/svg/button-ieee.svg) | Push button | `button("u1", (0, 0), (2, 0))` |
+| ![reed IEC](docs/gallery/svg/reed-iec.svg) | ![reed IEEE](docs/gallery/svg/reed-ieee.svg) | Reed switch, closed: true to close | `reed("u1", (0, 0), (2, 0))` |
+| ![rotary IEC](docs/gallery/svg/rotary-iec.svg) | ![rotary IEEE](docs/gallery/svg/rotary-ieee.svg) | Rotary switch, anchors in and out1 to outN; channels, angle and wiper set the contacts | `rotary("u1", (0, 0))` |
 | ![nobutton IEC](docs/gallery/svg/nobutton-iec.svg) | ![nobutton IEEE](docs/gallery/svg/nobutton-ieee.svg) | Normally open button | `nobutton("u1", (0, 0), (2, 0))` |
 | ![ncbutton IEC](docs/gallery/svg/ncbutton-iec.svg) | ![ncbutton IEEE](docs/gallery/svg/ncbutton-ieee.svg) | Normally closed button | `ncbutton("u1", (0, 0), (2, 0))` |
 | ![noibutton IEC](docs/gallery/svg/noibutton-iec.svg) | ![noibutton IEEE](docs/gallery/svg/noibutton-ieee.svg) | Normally open button, alternative | `noibutton("u1", (0, 0), (2, 0))` |
@@ -209,6 +211,9 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | :-: | :-: | --- | --- |
 | ![fuse IEC](docs/gallery/svg/fuse-iec.svg) | ![fuse IEEE](docs/gallery/svg/fuse-ieee.svg) | Fuse | `fuse("u1", (0, 0), (2, 0))` |
 | ![afuse IEC](docs/gallery/svg/afuse-iec.svg) | ![afuse IEEE](docs/gallery/svg/afuse-ieee.svg) | Asymmetric fuse | `afuse("u1", (0, 0), (2, 0))` |
+| ![wfuse IEC](docs/gallery/svg/wfuse-iec.svg) | ![wfuse IEEE](docs/gallery/svg/wfuse-ieee.svg) | Wiggly fuse, ANSI style | `wfuse("u1", (0, 0), (2, 0))` |
+| ![sparkgap IEC](docs/gallery/svg/sparkgap-iec.svg) | ![sparkgap IEEE](docs/gallery/svg/sparkgap-ieee.svg) | Spark gap, enclosed: true adds the circle and dot: true the gas dot | `sparkgap("u1", (0, 0), (2, 0))` |
+| ![surgearrester IEC](docs/gallery/svg/surgearrester-iec.svg) | ![surgearrester IEEE](docs/gallery/svg/surgearrester-ieee.svg) | Gas-filled surge arrester | `surgearrester("u1", (0, 0), (2, 0))` |
 | ![lamp IEC](docs/gallery/svg/lamp-iec.svg) | ![lamp IEEE](docs/gallery/svg/lamp-ieee.svg) | Lamp | `lamp("u1", (0, 0), (2, 0))` |
 | ![dcmotor IEC](docs/gallery/svg/dcmotor-iec.svg) | ![dcmotor IEEE](docs/gallery/svg/dcmotor-ieee.svg) | DC motor | `dcmotor("u1", (0, 0), (2, 0))` |
 | ![acmotor IEC](docs/gallery/svg/acmotor-iec.svg) | ![acmotor IEEE](docs/gallery/svg/acmotor-ieee.svg) | AC motor | `acmotor("u1", (0, 0), (2, 0))` |
