@@ -188,7 +188,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![ohmmeter IEC](docs/gallery/svg/ohmmeter-iec.svg) | ![ohmmeter IEEE](docs/gallery/svg/ohmmeter-ieee.svg) | Ohmmeter | `ohmmeter("u1", (0, 0), (2, 0))` |
 | ![wattmeter IEC](docs/gallery/svg/wattmeter-iec.svg) | ![wattmeter IEEE](docs/gallery/svg/wattmeter-ieee.svg) | Wattmeter | `wattmeter("u1", (0, 0), (2, 0))` |
 | ![round-meter IEC](docs/gallery/svg/round-meter-iec.svg) | ![round-meter IEEE](docs/gallery/svg/round-meter-ieee.svg) | Generic meter, measurand sets the letter | `round-meter("u1", (0, 0), (2, 0), measurand: "X")` |
-| ![rmeterwa IEC](docs/gallery/svg/rmeterwa-iec.svg) | ![rmeterwa IEEE](docs/gallery/svg/rmeterwa-ieee.svg) | Generic meter with arrow, round-meter with arrow: true | `round-meter("u1", (0, 0), (2, 0), measurand: "X", arrow: true)` |
+| ![round-meter-arrow IEC](docs/gallery/svg/round-meter-arrow-iec.svg) | ![round-meter-arrow IEEE](docs/gallery/svg/round-meter-arrow-ieee.svg) | Generic meter with arrow, round-meter with arrow: true | `round-meter("u1", (0, 0), (2, 0), measurand: "X", arrow: true)` |
 | ![smeter IEC](docs/gallery/svg/smeter-iec.svg) | ![smeter IEEE](docs/gallery/svg/smeter-ieee.svg) | Square meter with a meter window, measurand sets the text | `smeter("u1", (0, 0), (2, 0), measurand: "V")` |
 | ![qiprobe IEC](docs/gallery/svg/qiprobe-iec.svg) | ![qiprobe IEEE](docs/gallery/svg/qiprobe-ieee.svg) | Current probe | `qiprobe("u1", (0, 0), (2, 0))` |
 | ![qvprobe IEC](docs/gallery/svg/qvprobe-iec.svg) | ![qvprobe IEEE](docs/gallery/svg/qvprobe-ieee.svg) | Voltage probe | `qvprobe("u1", (0, 0), (2, 0))` |
