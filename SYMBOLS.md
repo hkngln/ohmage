@@ -117,6 +117,11 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | IEC | IEEE | Description | Usage |
 | :-: | :-: | --- | --- |
 | ![opamp IEC](docs/gallery/svg/opamp-iec.svg) | ![opamp IEEE](docs/gallery/svg/opamp-ieee.svg) | Operational amplifier, anchors plus minus out | `opamp("u1", (0, 0))` |
+| ![amp IEC](docs/gallery/svg/amp-iec.svg) | ![amp IEEE](docs/gallery/svg/amp-ieee.svg) | Amplifier or buffer, anchors in out | `amp("u1", (0, 0))` |
+| ![fdopamp IEC](docs/gallery/svg/fdopamp-iec.svg) | ![fdopamp IEEE](docs/gallery/svg/fdopamp-ieee.svg) | Fully differential op-amp, anchors plus minus outp outn | `fdopamp("u1", (0, 0))` |
+| ![ota IEC](docs/gallery/svg/ota-iec.svg) | ![ota IEEE](docs/gallery/svg/ota-ieee.svg) | Transconductance amplifier (OTA), anchors plus minus out | `ota("u1", (0, 0))` |
+| ![inamp IEC](docs/gallery/svg/inamp-iec.svg) | ![inamp IEEE](docs/gallery/svg/inamp-ieee.svg) | Instrumentation amplifier, gain pins rg1 rg2 | `inamp("u1", (0, 0))` |
+| ![vga IEC](docs/gallery/svg/vga-iec.svg) | ![vga IEEE](docs/gallery/svg/vga-ieee.svg) | Variable gain amplifier, control pin ctrl | `vga("u1", (0, 0))` |
 | ![mcu IEC](docs/gallery/svg/mcu-iec.svg) | ![mcu IEEE](docs/gallery/svg/mcu-ieee.svg) | Microcontroller, anchors pin1 pin2 and so on | `mcu("u1", (0, 0), pins: 4)` |
 | ![flipflop IEC](docs/gallery/svg/flipflop-iec.svg) | ![flipflop IEEE](docs/gallery/svg/flipflop-ieee.svg) | Generic flip-flop | `flipflop("u1", (0, 0))` |
 | ![dflipflop IEC](docs/gallery/svg/dflipflop-iec.svg) | ![dflipflop IEEE](docs/gallery/svg/dflipflop-ieee.svg) | D flip-flop | `dflipflop("u1", (0, 0))` |
