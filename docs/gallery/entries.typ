@@ -30,6 +30,7 @@
     ("diac", "Semiconductors", "DIAC", diac("x", a, b)),
     ("triac", "Semiconductors", "TRIAC, gate anchor gate", triac("x", a, b)),
     ("scr", "Semiconductors", "SCR (thyristor), gate anchor gate", scr("x", a, b)),
+    ("scr-anode", "Semiconductors", "SCR with gate: anode (N-gate thyristor)", scr("x", a, b, gate: "anode")),
     ("npn", "Semiconductors", "NPN transistor, anchors b c e", npn("x", a)),
     ("pnp", "Semiconductors", "PNP transistor, anchors b c e", pnp("x", a)),
     ("nmos", "Semiconductors", "N-channel MOSFET, anchors gl d s", nmos("x", a)),
