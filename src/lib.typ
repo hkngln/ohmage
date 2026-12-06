@@ -31,9 +31,9 @@
 #import "symbols/piezo.typ": crystal, piezo
 #import "symbols/logic.typ": ischmitt, land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor, schmitt
 #import "symbols/resistor.typ": heater, ldr, potentiometer, resistor, rheostat, thermistor, varistor
-#import "symbols/source.typ": acvsource, disource, dvsource, isource, vsource
+#import "symbols/source.typ": acvsource, clock, disource, dvsource, isource, vsource
 #import "symbols/battery.typ": battery, cell, multicell, pvcell
-#import "symbols/motor.typ": acmotor, dcmotor
+#import "symbols/motor.typ": acgenerator, acmotor, dcgenerator, dcmotor
 #import "symbols/gyrator.typ": gyrator, igyrator
 #import "symbols/transistors/bjt.typ": bjt, darlington, igbt, npn, phototransistor, pnp
 #import "symbols/transistors/mosfet.typ": mosfet, nmos, nmosd, pmos, pmosd
@@ -52,3 +52,4 @@
 #import "symbols/electromech.typ": buzzer, connector, dpdt, microphone, relay, speaker, spdt, testpoint
 #import "symbols/power.typ": acac, acdc, dcac, dcdc, power-converter
 #import "symbols/integrated/amplifier.typ": amp, amplifier, fdopamp, inamp, ota, vga
+#import "symbols/oscillator.typ": oscillator, vco, xosc
