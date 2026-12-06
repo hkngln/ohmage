@@ -236,7 +236,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | IEC | IEEE | Description | Usage |
 | :-: | :-: | --- | --- |
 | ![dip IEC](docs/gallery/svg/dip-iec.svg) | ![dip IEEE](docs/gallery/svg/dip-ieee.svg) | DIP package, anchors pin1 to pinN numbered like the chip; labels maps pin numbers to names | `dip("u1", (0, 0), title: [NE555])` |
-| ![qfp IEC](docs/gallery/svg/qfp-iec.svg) | ![qfp IEEE](docs/gallery/svg/qfp-ieee.svg) | QFP package, pins a multiple of 4 numbered counterclockwise from pin1 by the cut corner; labels maps pin numbers to names | `qfp("u1", (0, 0), pins: 8)` |
+| ![qfp IEC](docs/gallery/svg/qfp-iec.svg) | ![qfp IEEE](docs/gallery/svg/qfp-ieee.svg) | QFP package, pins a multiple of 4 numbered counterclockwise from pin1 by the corner dot; labels maps pin numbers to names | `qfp("u1", (0, 0), pins: 8)` |
 
 ## Other
 
@@ -259,3 +259,14 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![socket IEC](docs/gallery/svg/socket-iec.svg) | ![socket IEEE](docs/gallery/svg/socket-ieee.svg) | IEC socket (female), anchor in | `socket("u1", (0, 0))` |
 | ![plug IEC](docs/gallery/svg/plug-iec.svg) | ![plug IEEE](docs/gallery/svg/plug-ieee.svg) | IEC plug (male), anchor in | `plug("u1", (0, 0))` |
 | ![bnc IEC](docs/gallery/svg/bnc-iec.svg) | ![bnc IEEE](docs/gallery/svg/bnc-ieee.svg) | BNC connector, anchors in shield | `bnc("u1", (0, 0))` |
+
+## Sparks
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![voltage-divider IEC](docs/gallery/svg/voltage-divider-iec.svg) | ![voltage-divider IEEE](docs/gallery/svg/voltage-divider-ieee.svg) | Voltage divider, anchors in out gnd | `sparks.voltage-divider("u1", (0, 0))` |
+| ![rc-lowpass IEC](docs/gallery/svg/rc-lowpass-iec.svg) | ![rc-lowpass IEEE](docs/gallery/svg/rc-lowpass-ieee.svg) | RC low-pass filter, anchors in out gnd-in gnd-out | `sparks.rc-lowpass("u1", (0, 0))` |
+| ![inverting-amplifier IEC](docs/gallery/svg/inverting-amplifier-iec.svg) | ![inverting-amplifier IEEE](docs/gallery/svg/inverting-amplifier-ieee.svg) | Inverting amplifier, anchors in out | `sparks.inverting-amplifier("u1", (0, 0))` |
+| ![noninverting-amplifier IEC](docs/gallery/svg/noninverting-amplifier-iec.svg) | ![noninverting-amplifier IEEE](docs/gallery/svg/noninverting-amplifier-ieee.svg) | Non-inverting amplifier, anchors in out | `sparks.noninverting-amplifier("u1", (0, 0))` |
+| ![hbridge IEC](docs/gallery/svg/hbridge-iec.svg) | ![hbridge IEEE](docs/gallery/svg/hbridge-ieee.svg) | H-bridge around a load (DC motor by default), anchors vcc gnd | `sparks.hbridge("u1", (0, 0))` |
+| ![rectifier-bridge IEC](docs/gallery/svg/rectifier-bridge-iec.svg) | ![rectifier-bridge IEEE](docs/gallery/svg/rectifier-bridge-ieee.svg) | Rectifier bridge, anchors ac1 ac2 plus minus | `sparks.rectifier-bridge("u1", (0, 0))` |
