@@ -82,6 +82,12 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![vsource IEC](docs/gallery/svg/vsource-iec.svg) | ![vsource IEEE](docs/gallery/svg/vsource-ieee.svg) | Voltage source | `vsource("u1", (0, 0), (2, 0))` |
 | ![isource IEC](docs/gallery/svg/isource-iec.svg) | ![isource IEEE](docs/gallery/svg/isource-ieee.svg) | Current source | `isource("u1", (0, 0), (2, 0))` |
 | ![acvsource IEC](docs/gallery/svg/acvsource-iec.svg) | ![acvsource IEEE](docs/gallery/svg/acvsource-ieee.svg) | AC voltage source | `acvsource("u1", (0, 0), (2, 0))` |
+| ![clock IEC](docs/gallery/svg/clock-iec.svg) | ![clock IEEE](docs/gallery/svg/clock-ieee.svg) | Clock generator (square wave) | `clock("u1", (0, 0), (2, 0))` |
+| ![acgenerator IEC](docs/gallery/svg/acgenerator-iec.svg) | ![acgenerator IEEE](docs/gallery/svg/acgenerator-ieee.svg) | AC generator | `acgenerator("u1", (0, 0), (2, 0))` |
+| ![dcgenerator IEC](docs/gallery/svg/dcgenerator-iec.svg) | ![dcgenerator IEEE](docs/gallery/svg/dcgenerator-ieee.svg) | DC generator | `dcgenerator("u1", (0, 0), (2, 0))` |
+| ![oscillator IEC](docs/gallery/svg/oscillator-iec.svg) | ![oscillator IEEE](docs/gallery/svg/oscillator-ieee.svg) | Oscillator, anchors in out | `oscillator("u1", (0, 0))` |
+| ![vco IEC](docs/gallery/svg/vco-iec.svg) | ![vco IEEE](docs/gallery/svg/vco-ieee.svg) | Voltage-controlled oscillator, anchors in out | `vco("u1", (0, 0))` |
+| ![xosc IEC](docs/gallery/svg/xosc-iec.svg) | ![xosc IEEE](docs/gallery/svg/xosc-ieee.svg) | Crystal oscillator, anchors in out | `xosc("u1", (0, 0))` |
 | ![dvsource IEC](docs/gallery/svg/dvsource-iec.svg) | ![dvsource IEEE](docs/gallery/svg/dvsource-ieee.svg) | Dependent voltage source | `dvsource("u1", (0, 0), (2, 0))` |
 | ![disource IEC](docs/gallery/svg/disource-iec.svg) | ![disource IEEE](docs/gallery/svg/disource-ieee.svg) | Dependent current source | `disource("u1", (0, 0), (2, 0))` |
 | ![battery IEC](docs/gallery/svg/battery-iec.svg) | ![battery IEEE](docs/gallery/svg/battery-ieee.svg) | Battery | `battery("u1", (0, 0), (2, 0))` |

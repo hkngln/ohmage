@@ -87,3 +87,5 @@
 
 #let dvsource(name, node, ..params) = vsource(name, node, ..params, dependent: true)
 #let acvsource(name, node, ..params) = vsource(name, node, ..params, current: "ac")
+// Clock generator: a source with a square wave, drawn with the waveform in every style
+#let clock(name, node, ..params) = vsource(name, node, ..params, current: "rect", variant: "iec")
