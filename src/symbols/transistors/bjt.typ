@@ -12,8 +12,9 @@
 /// - envelope (bool): displays a circle envelope around the symbol
 /// - photo (bool): adds incoming light arrows (phototransistor)
 /// - gate (bool): adds an insulated gate beside the base bar (IGBT); the gate is anchor `g` (and `b`)
+/// - base-lead (auto | bool): draw a lead out of the base or gate; auto draws it except on phototransistors
 /// -> content
-#let bjt(name, node, polarisation: "npn", envelope: false, photo: false, gate: false, ..params) = {
+#let bjt(name, node, polarisation: "npn", envelope: false, photo: false, gate: false, base-lead: auto, ..params) = {
     assert(polarisation in ("npn", "pnp"), message: "polarisation must `npn` or `pnp`")
     assert(type(envelope) == bool, message: "envelope must be of type bool")
     assert(params.pos().len() == 0, message: "bjt supports only one node")
@@ -31,9 +32,11 @@
         // An IGBT's gate is a second bar left of the base, insulated from it
         let gate-gap = style.base-distance
         let input = if gate { (to: "base", rel: (-gate-gap, 0)) } else { "base" }
-        // An IGBT gate gets its own lead out of the gate plate, so there is a terminal to wire to
-        let gate-end = (to: input, rel: (-0.35, 0))
-        anchor("b", if envelope { (-style.radius, 0) } else if gate { gate-end } else { input })
+        // The base (or IGBT gate) gets a short lead to wire to, as in CircuiTikZ; phototransistors
+        // usually have no base connection, so they skip it unless asked
+        let has-lead = if base-lead == auto { gate or not photo } else { base-lead }
+        let lead-end = (to: input, rel: (-0.35, 0))
+        anchor("b", if envelope { (-style.radius, 0) } else if has-lead { lead-end } else { input })
         if gate { anchor("g", "b") }
         // Long names for the terminals: gate (IGBT), collector, emitter
         if gate { anchor("gate", "b") }
@@ -51,8 +54,8 @@
         line((to: "base", rel: (0, -style.base-height / 2)), (to: "base", rel: (0, style.base-height / 2)))
         if gate {
             line((to: input, rel: (0, -style.base-height / 2)), (to: input, rel: (0, style.base-height / 2)))
-            if not envelope { line(input, gate-end) }
         }
+        if has-lead and not envelope { line(input, lead-end) }
         if photo {
             // Arrows end at the base, or at the envelope when there is one
             // Light comes from the upper left towards the base: at -60deg the arrow tips end
