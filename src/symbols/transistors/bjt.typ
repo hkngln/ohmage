@@ -13,9 +13,13 @@
 /// - photo (bool): adds incoming light arrows (phototransistor)
 /// - gate (bool): adds an insulated gate beside the base bar (IGBT); the gate is anchor `g` (and `b`)
 /// - base-lead (auto | bool): draw a lead out of the base or gate; auto draws it except on phototransistors
+/// - schottky (bool): Schottky-clamped transistor, hooks on both ends of the base bar
+/// - emitters (int): number of emitters, anchors `e1` to `eN` (`e` is the first)
+/// - collectors (int): number of collectors, anchors `c1` to `cN` (`c` is the first)
 /// -> content
-#let bjt(name, node, polarisation: "npn", envelope: false, photo: false, gate: false, base-lead: auto, ..params) = {
+#let bjt(name, node, polarisation: "npn", envelope: false, photo: false, gate: false, base-lead: auto, schottky: false, emitters: 1, collectors: 1, ..params) = {
     assert(polarisation in ("npn", "pnp"), message: "polarisation must `npn` or `pnp`")
+    assert(type(emitters) == int and emitters >= 1 and type(collectors) == int and collectors >= 1, message: "emitters and collectors must be positive integers")
     assert(type(envelope) == bool, message: "envelope must be of type bool")
     assert(params.pos().len() == 0, message: "bjt supports only one node")
 
@@ -52,6 +56,32 @@
         }
 
         line((to: "base", rel: (0, -style.base-height / 2)), (to: "base", rel: (0, style.base-height / 2)))
+        if schottky {
+            // Schottky clamp: the base bar ends in hooks, as on a Schottky diode's cathode
+            let (hb, k) = (style.base-height / 2, 0.08)
+            line((to: "base", rel: (0, hb)), (to: "base", rel: (-k, hb)), (to: "base", rel: (-k, hb - k)))
+            line((to: "base", rel: (0, -hb)), (to: "base", rel: (k, -hb)), (to: "base", rel: (k, -hb + k)))
+        }
+        // Extra emitters and collectors fan out from the base bar, each a little further along
+        // spread evenly over 40 degrees beyond the usual leg
+        let leg-step = 0.11
+        let fan(n) = if n > 1 { 40deg / (n - 1) } else { 0deg }
+        for k in range(1, emitters) {
+            let tip = (-style.aperture * sgn - k * fan(emitters) * sgn, style.radius)
+            anchor("e" + str(k + 1), tip)
+            line((to: "base", rel: (0, -(style.base-distance + k * leg-step) * sgn)), tip, stroke: cetz.util.resolve-stroke(ctx.style.ohmage.wire.stroke).thickness, mark: center-mark(
+                symbol: if sgn == -1 { "<" } else { ">" },
+                stroke: 0pt,
+                fill: cetz.util.resolve-stroke(style.stroke).paint,
+            ))
+        }
+        for k in range(1, collectors) {
+            let tip = (style.aperture * sgn + k * fan(collectors) * sgn, style.radius)
+            anchor("c" + str(k + 1), tip)
+            wire((to: "base", rel: (0, (style.base-distance + k * leg-step) * sgn)), tip)
+        }
+        anchor("e1", "e")
+        anchor("c1", "c")
         if gate {
             line((to: input, rel: (0, -style.base-height / 2)), (to: input, rel: (0, style.base-height / 2)))
         }

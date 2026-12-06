@@ -40,7 +40,7 @@
 #import "symbols/motor.typ": acgenerator, acmotor, dcgenerator, dcmotor
 #import "symbols/gyrator.typ": gyrator, igyrator
 #import "symbols/transistors/bjt.typ": bjt, darlington, igbt, npn, phototransistor, pnp
-#import "symbols/transistors/mosfet.typ": mosfet, nmos, nmosd, pmos, pmosd
+#import "symbols/transistors/mosfet.typ": hemt, isfet, mosfet, nmos, nmosd, pmos, pmosd
 #import "symbols/transistors/jfet.typ": jfet, njfet, pjfet
 #import "symbols/integrated/opamp.typ": opamp
 #import "symbols/integrated/mcu.typ": mcu
