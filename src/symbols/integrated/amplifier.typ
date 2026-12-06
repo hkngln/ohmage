@@ -27,11 +27,15 @@
         let (left, right) = (-w / 2, w / 2)
         // Height of the slanted top edge at x (the bottom edge mirrors it)
         let edge(x) = h / 2 * (right - x) / w
-        let tip = if cut { right - w * 0.22 } else { right }
-        // A tuning arrow reaches beyond the body, so the bounds grow to include it
-        let unit-y = h / 2 / 0.55
+        let tip = if cut { right - w / 3 } else { right }
+        // The gain arrow is the variable-resistor arrow (angle, length, mark) centred on the body
+        let a = ctx.style.ohmage.arrow
+        // long enough to cross the whole triangle
+        let half = calc.max(cetz.util.resolve-number(ctx, a.length) / 2, 0.7 * w)
+        let at(d) = (d * calc.cos(a.angle), d * calc.sin(a.angle))
         if adjustable {
-            interface((-0.8 * w, -0.5 * unit-y), (right, 0.6 * unit-y))
+            // The arrow reaches beyond the body, so the bounds grow to include it
+            interface((calc.min(left, at(-half).at(0)), calc.min(-h / 2, at(-half).at(1))), (right, calc.max(h / 2, at(half).at(1))))
         } else {
             interface((left, -h / 2), (right, h / 2))
         }
@@ -80,7 +84,7 @@
         }
 
         if gain-pins {
-            let x = left + w * 0.25
+            let x = left + w / 3
             line((x, edge(x)), (x, h / 2))
             line((x, -edge(x)), (x, -h / 2))
             anchor("rg1", (x, h / 2))
@@ -89,9 +93,7 @@
 
         if adjustable {
             let paint = cetz.util.resolve-stroke(style.stroke).paint
-            // Tuning arrow across the whole body, entering below left and leaving above right,
-            // with these proportions (triangle ±0.5 wide, ±0.55 tall; arrow (-0.8, -0.5) to (0.6, 0.6))
-            line((-0.8 * w, -0.5 * unit-y), (0.6 * w, 0.6 * unit-y), mark: (end: ">", fill: paint, scale: 0.6))
+            line(at(-half), at(half), stroke: style.stroke, mark: (end: a.symbol, scale: a.scale, fill: paint, stroke: 0pt))
             line((0, -edge(0)), (0, -h / 2))
             anchor("ctrl", (0, -h / 2))
         }
