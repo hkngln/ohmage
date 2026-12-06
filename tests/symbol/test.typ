@@ -77,3 +77,14 @@
     npn("b", (6, 0), scale: (x: -1, y: 1), label: "B")
     wire("b.east", (rel: (0.3, 0)))
 })
+
+// Test relative placement: a chain of (rel: ...) nodes lands where absolute nodes would
+#test({
+    import ohmage: *
+    land("g1", (0, 0))
+    land("g2", (rel: (3, 0)))
+    land("g3", (rel: (3, 0)))
+    land("h1", (0, -2))
+    land("h2", (3, -2))
+    land("h3", (6, -2))
+})
