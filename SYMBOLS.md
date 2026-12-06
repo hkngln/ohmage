@@ -100,6 +100,9 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![rground IEC](docs/gallery/svg/rground-iec.svg) | ![rground IEEE](docs/gallery/svg/rground-ieee.svg) | Reference ground | `rground("u1", (0, 0))` |
 | ![earth IEC](docs/gallery/svg/earth-iec.svg) | ![earth IEEE](docs/gallery/svg/earth-ieee.svg) | Earth | `earth("u1", (0, 0))` |
 | ![frame IEC](docs/gallery/svg/frame-iec.svg) | ![frame IEEE](docs/gallery/svg/frame-ieee.svg) | Chassis ground | `frame("u1", (0, 0))` |
+| ![pground IEC](docs/gallery/svg/pground-iec.svg) | ![pground IEEE](docs/gallery/svg/pground-ieee.svg) | Protective earth | `pground("u1", (0, 0))` |
+| ![nground IEC](docs/gallery/svg/nground-iec.svg) | ![nground IEEE](docs/gallery/svg/nground-ieee.svg) | Noiseless earth | `nground("u1", (0, 0))` |
+| ![tlground IEC](docs/gallery/svg/tlground-iec.svg) | ![tlground IEEE](docs/gallery/svg/tlground-ieee.svg) | Tailless earth | `tlground("u1", (0, 0))` |
 
 ## Integrated
 
