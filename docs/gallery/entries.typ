@@ -154,7 +154,7 @@
     ("dpdt", "Switches and buttons", "Double-pole double-throw switch, anchors com1 up1 down1 com2 up2 down2", dpdt("x", a)),
     ("relay", "Switches and buttons", "Relay, anchors a1 a2 com no nc", relay("x", a)),
     ("fuse", "Other", "Fuse", fuse("x", a, b)),
-    ("afuse", "Other", "Asymmetric fuse", afuse("x", a, b)),
+    ("afuse", "Other", "Fuse with the supply side marked, fuse with supply: true", afuse("x", a, b)),
     ("wfuse", "Other", "Wiggly fuse, ANSI style", wfuse("x", a, b)),
     ("sparkgap", "Other", "Spark gap, enclosed: true adds the circle and dot: true the gas dot", sparkgap("x", a, b)),
     ("surgearrester", "Other", "Gas-filled surge arrester", surgearrester("x", a, b)),
