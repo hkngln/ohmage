@@ -92,3 +92,27 @@
   assert(styles.pos() == (), message: "Only named arguments are supported")
   cetz.draw.set-style(ohmage: styles.named())
 }
+
+/// Return the full length
+///
+/// - value (float): the number from which the percentage is taken
+/// - rel (dictionary): relative number
+/// -> float
+#let get-full-length(value, rel) = value * rel.ratio / 100% + rel.length
+
+/// Resolve relative (not standard because length is not the length type, is float)
+///
+/// - rel (ratio | float | dictionary): relative number
+/// -> dictionary
+#let resolve-relative(ctx, rel) = {
+    if type(rel) == dictionary { rel }
+    else if type(rel) == ratio { (ratio: rel, length: 0) }
+    else { (ratio: 0%, length: cetz.util.resolve-number(ctx, rel)) }
+}
+
+/// Return a pair of perpendicular vectors
+///
+/// - a (vector): first point
+/// - b (vector): second point
+/// -> (vec1, vec2)
+#let get-basis(a, b) = { (cetz.vector.norm(cetz.vector.sub(b, a)), cetz.util.line-normal(a, b)) }

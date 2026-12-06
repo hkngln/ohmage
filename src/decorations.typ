@@ -1,8 +1,16 @@
 #import "/src/deps.typ": cetz
 #import cetz.draw: bezier-through, catmull, circle, content, get-ctx, hobby, line, mark
 #import cetz.styles: merge
+#import cetz.vector: add, sub, norm, scale
+#import "/src/utils.typ": get-full-length, resolve-relative, get-basis, opposite-anchor
+#import calc: abs, sin, cos, pow, clamp, rem-euclid
 
-#let resolve-directions(direction) = {
+/// Ensures that a direction has an x and y component.
+///
+/// - direction (string | dict): direction to resolve
+/// -> dictionary
+#let resolve-direction(direction) = {
+    if type(direction) == dictionary { return direction }
     let vertical = "north"
     let horizontal = "east"
     if "south" in direction {
@@ -14,104 +22,175 @@
     return (x: horizontal, y: vertical)
 }
 
+/// Returns decoration style
+///
+/// - ctx (context): canvas context object
+/// - deco (dict): decoration parameters
+/// - decor-type (string): decoration type
+/// -> dictionary
 #let resolve-decoration(ctx, deco, decor-type) = {
-    if type(deco) == dictionary and deco.at("content", default: none) == none { panic("decoration dictionary needs at least the 'content' key") }
-
-    let style = cetz.styles.resolve(ctx.style.ohmage.decoration, merge: if type(deco) == dictionary { deco } else { (content: deco) }, root: decor-type)
-    style.size = cetz.util.measure(ctx, style.content)
-    style.position = resolve-directions(style.anchor)
-    style.side = if style.position.y == "north" { 1 } else { -1 }
-    style.label-distance = style.at("label-distance", default: (0.1 + style.size.last()) * style.side)
-
+    let style = cetz.styles.resolve(ctx.style.ohmage.decoration, merge: deco, root: decor-type)
+    style.stroke = cetz.util.resolve-stroke(if style.stroke != none { style.stroke } else { 0pt })
+    if style.content != none { style.content = text(top-edge: "bounds", bottom-edge: "bounds", style.content) }
+    style.anchor = resolve-direction(style.anchor)
+    style.side = if style.anchor.y == "north" { 1 } else { -1 }
+    style.distance = cetz.util.resolve-number(ctx, style.distance)
+    style.label-distance = cetz.util.resolve-number(ctx, style.label-distance)
+    if "indent" in style.keys() { style.indent = cetz.util.resolve-number(ctx, style.indent) }
+    if "amplitude" in style.keys() { style.amplitude = cetz.util.resolve-number(ctx, style.amplitude) }
+    if "label-anchor" in style.keys() {
+        style.label-anchor = resolve-direction(
+            if style.label-anchor == "outside" { style.anchor.y }
+            else if style.label-anchor == "inside" { opposite-anchor(style.anchor.y) }
+            else { style.label-anchor }
+        )
+        style.label-side = if style.label-anchor.y == "north" { 1 } else { -1 }
+    }
     return style
 }
 
-/// Symbol current decoration
+
+/// Displays content at a distance from the point on a line
 ///
-/// - label (content | dict): label content
+/// - from (vector): content anchor point
+/// - to (vector): the end point of the guiding vector
+/// - content: content to display
+/// - anchor (string | dictionary): from below or from above
+/// - distance (number): the distance from the content to 'from'
+/// - binding-factor (float | int): the content edge binding factor
 /// -> content
-#let current(label) = {
+#let label(
+    from,
+    to,
+    content: none,
+    anchor: "north",
+    distance: .2,
+    binding-factor: 2.,
+    ..params,
+) = {
     get-ctx(ctx => {
-        let style = resolve-decoration(ctx, label, "current")
-
-        let mark-position = if style.position.x == "west" {
-            (("in", style.distance, "symbol.west"), "in")
-        } else {
-            (("symbol.east", style.distance, "out"), "out")
+        let content = params.pos().at(0, default: content)
+        if content == none { return }
+        let (ctx, from, to) = cetz.coordinate.resolve(ctx, from, to)
+        let (w, h) = cetz.util.measure(ctx, content)
+        let (dir, orth) = get-basis(from, to)
+        let distance = cetz.util.resolve-number(ctx, distance)
+        let side = if resolve-direction(anchor).y == "north" { 1 } else { -1 }
+        let angle = cetz.vector.angle2(from, to)
+        let s(angle) = {
+            let angle = rem-euclid(angle / 1deg, 180)
+            if angle in (0, 90) { 0 } else if angle < 90 { 1 } else { -1 }
         }
-
-        mark(..mark-position, symbol: style.symbol, reverse: style.invert, anchor: "center", fill: cetz.util.resolve-stroke(style.stroke).paint, stroke: 0pt, scale: style.scale)
-        content((rel: (0, style.label-distance), to: mark-position.at(0)), style.content)
+        let l = s(angle) * (w * abs(cos(angle)) - h * abs(sin(angle))) / 2
+        let d = (w * abs(sin(angle)) + h * abs(cos(angle))) / 2
+        let shift = -l * clamp(pow(sin(angle * 2), 2) * binding-factor, 0, 1) * side // Remove function discontinuities
+        cetz.draw.content((to: from, rel: add(scale(orth, (distance + d) * side), scale(dir, shift))), content)
     })
 }
 
-/// Symbol flow decoration
+/// Draws an arrow with content
 ///
-/// - label (content | dict): label content
+/// - one-node (bool): only mark
 /// -> content
-#let flow(label) = {
+#let decoration(one-node: false, ..params) = {
     get-ctx(ctx => {
-        let style = resolve-decoration(ctx, label, "flow")
-
-        let west = style.position.x == "west"
-        let a-start = (to: ("symbol." + style.position.x, style.distance, if west { "in" } else { "out" }), rel: (0, style.indent * style.side))
-        let a-end = (to: a-start, rel: (style.length * if west { -1 } else { 1 }, 0))
-
-        line(
-            a-start,
-            a-end,
+        let pos = params.pos()
+        assert(pos.len() in (2, 3), message: "positional args must contain at least 'start', 'end' and, if necessary, 'content'")
+        let (ctx, start, end) = cetz.coordinate.resolve(ctx, pos.at(0), pos.at(1))
+        let style = cetz.styles.resolve(ctx.style.ohmage.decoration, merge: params.named())
+        style.stroke = cetz.util.resolve-stroke(if style.stroke != none { style.stroke } else { 0pt })
+        style.label-distance = cetz.util.resolve-number(ctx, style.label-distance)
+        style.amplitude = cetz.util.resolve-number(ctx, style.amplitude)
+        style.anchor = resolve-direction(style.anchor)
+        style.side = if style.anchor.y == "north" { 1 } else { -1 }
+        style.label-anchor = resolve-direction(
+            if style.label-anchor == "outside" { style.anchor.y }
+            else if style.label-anchor == "inside" { opposite-anchor(style.anchor.y) }
+            else { style.label-anchor }
+        )
+        style.label-side = if style.label-anchor.y == "north" { 1 } else { -1 }
+        style.content = pos.at(2, default: style.content)
+        label(
+            if one-node { style.amplitude = 0; start } else { (start, style.label-ratio, end) },
+            (rel: cetz.vector.sub(end, start)),
+            ..style,
+            distance: style.amplitude * style.label-side * style.side + style.label-distance,
+            anchor: style.label-anchor,
+        )
+        if one-node {
+            mark(
+                start,
+                end,
+                symbol: style.symbol,
+                stroke: 0pt,
+                reverse: style.invert,
+                anchor: "center",
+                fill: style.stroke.paint,
+                scale: style.scale,
+            )
+            return
+        }
+        (if style.amplitude == 0 { line.with(start, end) }
+        else { hobby.with(start, ((start, 50%, end), style.amplitude * style.side, 90deg, end), end) })(
             mark: (
                 (if style.invert { "start" } else { "end" }): style.symbol,
                 stroke: 0pt,
-                fill: cetz.util.resolve-stroke(style.stroke).paint,
+                fill: style.stroke.paint,
                 scale: style.scale,
             ),
             stroke: style.stroke,
         )
-        content((rel: (0, style.label-distance), to: (a-start, style.label-ratio, a-end)), style.content)
     })
 }
 
-/// Symbol voltage decoration
+/// Flow decoration
 ///
-/// - label (content | dict): label content
 /// -> content
-#let voltage(label, p-rotate) = {
+#let flow(..params) = {
     get-ctx(ctx => {
-        let style = resolve-decoration(ctx, label, "voltage")
+        let style = resolve-decoration(ctx, params.named(), "flow")
+        let pos = params.pos()
+        let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..pos.slice(0, 2))
+        let (dir, orth) = get-basis(..nodes)
+        let angle = cetz.vector.angle2(..nodes)
+        let (w, h) = cetz.util.measure(ctx, style.content)
+        let d = w * abs(sin(angle)) + h * abs(cos(angle))
+        let offset = if style.label-side * style.side == -1 {style.label-distance + d } else { 0 }
+        style.position = get-full-length(cetz.vector.dist(..nodes), resolve-relative(ctx, style.position))
+        pos.at(0) = add(nodes.at(0), scale(dir, style.position))
+        pos.at(0) = add(pos.at(0), scale(orth, (style.indent + offset) * style.side))
+        pos.at(1) = add(pos.at(0), scale(dir, style.length))
+        decoration(..pos, ..style, amplitude: 0)
+    })
+}
 
-        let r-distance = cetz.util.resolve-number(ctx, style.distance)
-        let a-start = (rel: (style.start.at(0), (r-distance + style.start.at(1)) * style.side), to: "symbol." + style.position.y + "-west")
-        let a-end = (rel: (style.end.at(0), (r-distance + style.end.at(1)) * style.side), to: "symbol." + style.position.y + "-east")
-        let a-center = (rel: (style.center.at(0), (r-distance + style.center.at(1)) * style.side), to: "symbol." + style.position.y)
-
-        let (a-start, a-end) = if style.position.x == "west" { (a-end, a-start) } else { (a-start, a-end) }
-        content((rel: (0, style.label-distance), to: a-center), style.content)
+/// Voltage decoration
+///
+/// - on-side (bool): decoration is always at a distance of `indent` from line
+/// -> content
+#let voltage(on-side: false, ..params) = {
+    get-ctx(ctx => {
+        let style = resolve-decoration(ctx, params.named(), "voltage")
+        let pos = params.pos()
+        let (ctx, ..nodes) = cetz.coordinate.resolve(ctx, ..pos.slice(0, 2))
+        let (dir, orth) = get-basis(..nodes)
+        let angle = cetz.vector.angle2(..nodes)
+        let (w, h) = cetz.util.measure(ctx, style.content)
+        let d = w * abs(sin(angle)) + h * abs(cos(angle))
+        let offset = if style.label-side * style.side == -1 {style.label-distance - style.amplitude + d } else { 0 }
+        style.width = get-full-length(cetz.vector.dist(..nodes), resolve-relative(ctx, style.width))
+        style.position = get-full-length(cetz.vector.dist(..nodes), resolve-relative(ctx, style.position))
+        pos.at(0) = add(nodes.at(0), scale(dir, style.position - style.width / 2))
+        pos.at(1) = add(nodes.at(0), scale(dir, style.position + style.width / 2))
+        if on-side or style.shape == "curved" {
+            pos.at(0) = add(pos.at(0), scale(orth, (style.indent + offset) * style.side))
+            pos.at(1) = add(pos.at(1), scale(orth, (style.indent + offset) * style.side))
+        }
         if (style.shape == "curved") {
-            hobby(
-                a-start,
-                a-center,
-                a-end,
-                mark: (
-                    (if style.invert { "start" } else { "end" }): style.symbol,
-                    stroke: 0pt,
-                    fill: cetz.util.resolve-stroke(style.stroke).paint,
-                    scale: style.scale,
-                ),
-                stroke: style.stroke,
-            )
+            decoration(..pos, ..style)
         } else if (style.shape == "straight") {
-            line(
-                a-start,
-                a-end,
-                mark: (
-                    (if style.invert { "start" } else { "end" }): style.symbol,
-                    stroke: 0pt,
-                    fill: cetz.util.resolve-stroke(style.stroke).paint,
-                    scale: style.scale,
-                ),
-                stroke: style.stroke,
-            )
+            style.amplitude = 0
+            decoration(..pos, ..style)
         } else {
             panic("Only 'curved' and 'straight' variants are supported for voltage arrows")
         }

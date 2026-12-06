@@ -1,8 +1,8 @@
 #import "node.typ": node
 #import "/src/deps.typ": cetz
 #import "/src/utils.typ": zigzag
-#import "/src/decorations.typ": current
-#import cetz.draw: anchor, circle, content, group, hide, line, mark, set-style
+#import "/src/decorations.typ": decoration, resolve-direction, flow
+#import cetz.draw: anchor, circle, content, group, hide, line, mark, set-style, get-ctx
 #import cetz.styles: merge
 
 // Save native function
@@ -15,10 +15,11 @@
 /// - ratio (ratio): position of wire segments
 /// - axis (str): axis of the shape
 /// - i (str | dict): current decoration
+/// - f (str | dict): flow decoration
 /// - n (str): ends nodes types
 /// - name (str): symbol identifier
 /// -> content
-#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, n: none, name: none, ..params) = {
+#let wire(bits: 0, shape: "direct", ratio: 50%, axis: "x", i: none, f: none, n: none, name: none, ..params) = {
     assert(type(bits) == int, message: "bits must be an int")
     assert(params.pos().len() >= 2, message: "wires need at least two nodes")
     assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
@@ -65,13 +66,31 @@
         }
 
         // Current decoration
-        cetz.draw.set-style(ohmage: (decoration: (current: (distance: 0pt))))
-        // current() only needs symbol.east/west; a zero-size rect has no border anchors (#222)
-        group(name: "symbol", {
-            anchor("east", "line.50%")
-            anchor("west", "line.50%")
-        })
-        if i != none { current(i) }
+        if i != none {
+            let i = merge(cetz.styles.resolve(ctx.style.ohmage.decoration, root: "current").wire, if type(i) == dictionary { i } else { (content: i) })
+            i.stroke = cetz.util.resolve-stroke(if i.stroke != none { i.stroke } else { 0pt })
+            i.anchor = resolve-direction(i.anchor)
+            i.side = if i.anchor.y == "north" { 1 } else { -1 }
+            get-ctx(ctx => {
+                let info = cetz.path-util.point-at(ctx.nodes.line.drawables.first().segments, i.position)
+                decoration(info.point, (rel: info.direction), ..i, one-node: true)
+            })
+        }
+
+        // Flow decoration
+        if f != none {
+            let f = if type(f) == dictionary { f } else { (content: f) }
+            // The current arrow and its label sit above the wire by default, so the flow goes below
+            if i != none and "anchor" not in f { f.anchor = "south" }
+            let f = merge(cetz.styles.resolve(ctx.style.ohmage.decoration, root: "flow").wire, f)
+            f.stroke = cetz.util.resolve-stroke(if f.stroke != none { f.stroke } else { 0pt })
+            f.anchor = resolve-direction(f.anchor)
+            f.side = if f.anchor.y == "north" { 1 } else { -1 }
+            get-ctx(ctx => {
+                let info = cetz.path-util.point-at(ctx.nodes.line.drawables.first().segments, f.position)
+                flow(info.point, (rel: info.direction), ..f, position: -f.length / 2)
+            })
+        }
     })
 }
 
