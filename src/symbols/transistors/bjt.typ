@@ -31,7 +31,9 @@
         // An IGBT's gate is a second bar left of the base, insulated from it
         let gate-gap = style.base-distance
         let input = if gate { (to: "base", rel: (-gate-gap, 0)) } else { "base" }
-        anchor("b", if envelope { (-style.radius, 0) } else { input })
+        // An IGBT gate gets its own lead out of the gate plate, so there is a terminal to wire to
+        let gate-end = (to: input, rel: (-0.35, 0))
+        anchor("b", if envelope { (-style.radius, 0) } else if gate { gate-end } else { input })
         if gate { anchor("g", "b") }
 
         set-style(stroke: style.stroke)
@@ -45,10 +47,13 @@
         line((to: "base", rel: (0, -style.base-height / 2)), (to: "base", rel: (0, style.base-height / 2)))
         if gate {
             line((to: input, rel: (0, -style.base-height / 2)), (to: input, rel: (0, style.base-height / 2)))
+            if not envelope { line(input, gate-end) }
         }
         if photo {
             // Arrows end at the base, or at the envelope when there is one
-            radiation-arrows((to: "base", rel: if envelope { (-0.5, 0.78) } else { (-0.2, 0.62) }), reversed: true)
+            // Light comes from the upper left towards the base: at -60deg the arrow tips end
+            // (0.21, -0.37) from the origin, just above the base bar or at the envelope
+            radiation-arrows((to: "base", rel: if envelope { (-0.5, 1.02) } else { (-0.33, 0.75) }), reversed: true, angle: -60deg)
         }
         line((to: "base", rel: (0, -style.base-distance * sgn)), "e", stroke: cetz.util.resolve-stroke(ctx.style.ohmage.wire.stroke).thickness, mark: center-mark(
             symbol: if sgn == -1 { "<" } else { ">" },
