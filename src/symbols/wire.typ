@@ -56,10 +56,12 @@
             }
         }
 
-        // Multi-bits wiring by displaying a slash with a number
-        for i in range(bits) {
-            let delta = i * 0.4
-            line((rel: (0, -0.2), to: "line.50%"), (rel: (0, 0.2), to: "line.50%"))
+        // Bus marking: one slash across the middle (visible on any wire direction), with the bit count beside it
+        if bits > 0 {
+            line((rel: (-0.12, -0.2), to: "line.50%"), (rel: (0.12, 0.2), to: "line.50%"))
+            if bits > 1 {
+                content((rel: (0.14, 0.2), to: "line.50%"), text(size: 0.75em, str(bits)), anchor: "south-west", padding: 0.02)
+            }
         }
 
         // Current decoration
