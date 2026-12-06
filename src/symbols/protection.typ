@@ -8,6 +8,15 @@
     line((x, y), (x - dir * length, y + half), (x - dir * length, y - half), close: true, fill: paint, stroke: none)
 }
 
+// Two arrowheads facing each other across `gap`, fed from leads reaching to plus or minus `reach`
+#let facing-arrows(reach, gap, paint) = {
+    let (length, half) = (0.2, 0.09)
+    line((-reach, 0), (-gap - length, 0))
+    line((reach, 0), (gap + length, 0))
+    arrowhead((-gap, 0), 1, paint, length: length, half: half)
+    arrowhead((gap, 0), -1, paint, length: length, half: half)
+}
+
 /// Spark gap: two arrowheads pointing at each other across a small gap
 ///
 /// - name (str): symbol unique identifier
@@ -17,42 +26,35 @@
 /// -> content
 #let sparkgap(name, node, enclosed: false, dot: false, ..params) = {
     let draw(ctx, position, style) = {
-        let (hw, gap) = (0.42, 0.03)
+        let hw = style.width / 2
         interface((-hw, -hw), (hw, hw), io: position.len() < 2)
         set-style(stroke: style.stroke)
         let paint = cetz.util.resolve-stroke(style.stroke).paint
         if enclosed { circle((0, 0), radius: hw, fill: style.fill) }
-        line((-hw, 0), (-gap - 0.1, 0))
-        line((hw, 0), (gap + 0.1, 0))
-        arrowhead((-gap, 0), 1, paint)
-        arrowhead((gap, 0), -1, paint)
-        if dot { circle((-0.1, -0.19), radius: 0.04, fill: paint, stroke: none) }
+        facing-arrows(hw, 0.05, paint)
+        if dot { circle((0, -0.22), radius: 0.045, fill: paint, stroke: none) }
     }
     symbol("fuse", name, node, draw: draw, ..params)
 }
 
-/// Gas-filled surge arrester: IEC draws a box with an arrow entering from `in`, IEEE a
-/// circle holding two arrows that face each other and the gas dot
+/// Gas-filled surge arrester: IEC draws the fuse box with an arrow from `in` to its centre,
+/// IEEE a circle holding two facing arrows and the gas dot
 #let surgearrester(name, node, ..params) = {
     let draw(ctx, position, style) = {
         set-style(stroke: style.stroke)
         let paint = cetz.util.resolve-stroke(style.stroke).paint
+        let hw = style.width / 2
         if style.variant == "iec" {
-            let (hw, hh) = (0.56, 0.21)
+            let hh = style.height / 2
             interface((-hw, -hh), (hw, hh), io: position.len() < 2)
             rect((-hw, -hh), (hw, hh), fill: style.fill)
-            line((-hw, 0), (-0.3 * hw - 0.1, 0))
-            arrowhead((-0.3 * hw, 0), 1, paint)
+            line((-hw, 0), (-0.2, 0))
+            arrowhead((0, 0), 1, paint, length: 0.2, half: 0.09)
         } else {
-            let r = 0.42
-            interface((-r, -r), (r, r), io: position.len() < 2)
-            circle((0, 0), radius: 0.9 * r, fill: style.fill)
-            let tip = 0.15 * r
-            line((-r, 0), (-tip - 0.1, 0))
-            line((r, 0), (tip + 0.1, 0))
-            arrowhead((-tip, 0), 1, paint)
-            arrowhead((tip, 0), -1, paint)
-            circle((-0.25 * r, -0.45 * r), radius: 0.1 * r, fill: paint, stroke: none)
+            interface((-hw, -hw), (hw, hw), io: position.len() < 2)
+            circle((0, 0), radius: hw, fill: style.fill)
+            facing-arrows(hw, 0.05, paint)
+            circle((0, -0.22), radius: 0.045, fill: paint, stroke: none)
         }
     }
     symbol("fuse", name, node, draw: draw, ..params)
