@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Symbol catalog
+      url: https://github.com/hkngln/ohmage/blob/dev/SYMBOLS.md
+      about: Every symbol with its IEC and IEEE drawing and the code that draws it
+    - name: Contributing guide
+      url: https://github.com/hkngln/ohmage/blob/dev/CONTRIBUTING.md
+      about: Branches, releases and how to add a symbol yourself
