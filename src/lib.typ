@@ -31,7 +31,8 @@
 #import "symbols/protection.typ": sparkgap, surgearrester
 #import "symbols/supply.typ": earth, frame, ground, nground, pground, rground, tlground, vcc, vee
 #import "symbols/inductor.typ": inductor
-#import "symbols/lamp.typ": lamp
+#import "symbols/lamp.typ": bulb, lamp, neonlamp
+#import "symbols/optics.typ": fibre, mzm
 #import "symbols/piezo.typ": crystal, piezo
 #import "symbols/logic.typ": ischmitt, land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor, schmitt
 #import "symbols/resistor.typ": heater, ldr, potentiometer, resistor, rheostat, thermistor, varistor
