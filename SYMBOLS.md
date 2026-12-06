@@ -271,6 +271,18 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![allpass IEC](docs/gallery/svg/allpass-iec.svg) | ![allpass IEEE](docs/gallery/svg/allpass-ieee.svg) | All-pass filter | `allpass("u1", (0, 0), (2, 0))` |
 | ![notch IEC](docs/gallery/svg/notch-iec.svg) | ![notch IEEE](docs/gallery/svg/notch-ieee.svg) | Notch filter, a response sketch in both styles | `notch("u1", (0, 0), (2, 0))` |
 | ![resonant IEC](docs/gallery/svg/resonant-iec.svg) | ![resonant IEEE](docs/gallery/svg/resonant-ieee.svg) | Resonant filter, a response sketch in both styles | `resonant("u1", (0, 0), (2, 0))` |
+| ![adder IEC](docs/gallery/svg/adder-iec.svg) | ![adder IEEE](docs/gallery/svg/adder-ieee.svg) | Summing point, anchors in out top bottom | `adder("u1", (0, 0), (2, 0))` |
+| ![mixer IEC](docs/gallery/svg/mixer-iec.svg) | ![mixer IEEE](docs/gallery/svg/mixer-ieee.svg) | Mixer or multiplier, anchors in out top bottom | `mixer("u1", (0, 0), (2, 0))` |
+| ![phaseshifter IEC](docs/gallery/svg/phaseshifter-iec.svg) | ![phaseshifter IEEE](docs/gallery/svg/phaseshifter-ieee.svg) | Phase shifter | `phaseshifter("u1", (0, 0), (2, 0))` |
+| ![piattenuator IEC](docs/gallery/svg/piattenuator-iec.svg) | ![piattenuator IEEE](docs/gallery/svg/piattenuator-ieee.svg) | Attenuator with a pi network | `piattenuator("u1", (0, 0), (2, 0))` |
+| ![tattenuator IEC](docs/gallery/svg/tattenuator-iec.svg) | ![tattenuator IEEE](docs/gallery/svg/tattenuator-ieee.svg) | Attenuator with a T network | `tattenuator("u1", (0, 0), (2, 0))` |
+| ![fft IEC](docs/gallery/svg/fft-iec.svg) | ![fft IEEE](docs/gallery/svg/fft-ieee.svg) | FFT block | `fft("u1", (0, 0), (2, 0))` |
+| ![dsp IEC](docs/gallery/svg/dsp-iec.svg) | ![dsp IEEE](docs/gallery/svg/dsp-ieee.svg) | DSP block | `dsp("u1", (0, 0), (2, 0))` |
+| ![sinetable IEC](docs/gallery/svg/sinetable-iec.svg) | ![sinetable IEEE](docs/gallery/svg/sinetable-ieee.svg) | Sine table block | `sinetable("u1", (0, 0), (2, 0))` |
+| ![sigmoid IEC](docs/gallery/svg/sigmoid-iec.svg) | ![sigmoid IEEE](docs/gallery/svg/sigmoid-ieee.svg) | Sigmoid (soft limiter) block | `sigmoid("u1", (0, 0), (2, 0))` |
+| ![saturation IEC](docs/gallery/svg/saturation-iec.svg) | ![saturation IEEE](docs/gallery/svg/saturation-ieee.svg) | Saturation (hard limiter) block | `saturation("u1", (0, 0), (2, 0))` |
+| ![twoport IEC](docs/gallery/svg/twoport-iec.svg) | ![twoport IEEE](docs/gallery/svg/twoport-ieee.svg) | Two-port network, body sets the text | `twoport("u1", (0, 0), (2, 0), body: $H(s)$)` |
+| ![fourport IEC](docs/gallery/svg/fourport-iec.svg) | ![fourport IEEE](docs/gallery/svg/fourport-ieee.svg) | Four-port network, anchors port1 to port4 | `fourport("u1", (0, 0))` |
 
 ## Sparks
 

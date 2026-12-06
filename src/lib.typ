@@ -56,6 +56,7 @@
 #import "symbols/hall.typ": hall
 #import "symbols/electromech.typ": buzzer, connector, dpdt, microphone, relay, speaker, spdt, testpoint
 #import "symbols/power.typ": acac, acdc, dcac, dcdc, power-converter
+#import "symbols/blocks.typ": adder, dsp, fft, fourport, mixer, phaseshifter, piattenuator, saturation, sigmoid, sinetable, tattenuator, twoport
 #import "symbols/filter.typ": allpass, bandpass, bandstop, filter, highpass, lowpass, notch, resonant
 #import "symbols/integrated/amplifier.typ": amp, amplifier, fdopamp, inamp, ota, vga
 #import "symbols/oscillator.typ": oscillator, vco, xosc
