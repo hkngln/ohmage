@@ -90,14 +90,18 @@
 /// - polarisation ('npn' | 'pnp'): transistor polarisation
 /// -> content
 #let darlington(name, node, polarisation: "npn", ..params) = group(name: name, {
+    // An npn pair has collectors on top and steps down to the output transistor; a pnp pair is the mirror image
+    let sgn = if polarisation == "npn" { 1 } else { -1 }
     // shortcut: nested symbols don't size the canvas on their own, so reserve the full extent explicitly
-    hide(rect((rel: (-0.8, -1.7), to: node), (rel: (1.75, 1.2), to: node)))
+    hide(rect((rel: (-0.8, -1.7 * sgn), to: node), (rel: (1.75, 1.2 * sgn), to: node)))
     bjt("q1", node, polarisation: polarisation, ..params)
-    bjt("q2", (rel: (0.9, -0.9), to: node), polarisation: polarisation, ..params)
+    // The output transistor's base is fed straight from the driver's emitter, so it has no lead of its own
+    bjt("q2", (rel: (0.9, -0.9 * sgn), to: node), polarisation: polarisation, base-lead: false, ..params)
     wire("q1.e", "q2.b", shape: "zigzag", axis: "y", ratio: 100%)
-    wire("q1.c", (rel: (0, 0.5), to: "q1.c"))
-    wire((rel: (0, 0.5), to: "q1.c"), "q2.c", shape: "zigzag", axis: "x", ratio: 100%)
+    let bus = (rel: (0, 0.5 * sgn), to: "q1.c")
+    wire("q1.c", bus)
+    wire(bus, "q2.c", shape: "zigzag", axis: "x", ratio: 100%)
     anchor("b", "q1.b")
-    anchor("c", (rel: (0, 0.5), to: "q1.c"))
+    anchor("c", bus)
     anchor("e", "q2.e")
 })
