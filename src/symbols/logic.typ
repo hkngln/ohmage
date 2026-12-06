@@ -3,13 +3,21 @@
 #import cetz.draw: anchor, arc-through, bezier, circle, content, line, merge-path, rect, rotate, set-style
 
 /// IEC (international)-inspired variant drawing function
-#let logic-iec(ctx, position, style, text, invert, inputs, ..params) = {
+// Hysteresis mark of a Schmitt trigger: two interlocking steps
+#let hysteresis-mark = box(baseline: 25%, cetz.canvas(length: 1pt, {
+    let stroke = 0.6pt
+    line((-5, -3), (2, -3), (2, 3), stroke: stroke)
+    line((5, 3), (-2, 3), (-2, -3), stroke: stroke)
+}))
+
+#let logic-iec(ctx, position, style, text, invert, inputs, mark: none, ..params) = {
     let height = calc.max(style.min-height, (inputs - 1) * style.spacing + 2 * style.padding)
     let inner-height = height - 2 * style.padding
     interface((-style.width / 2, -height / 2), (style.width / 2, height / 2), io: false)
 
     rect((-style.width / 2, -height / 2), (rel: (style.width, height)), fill: style.fill, stroke: style.stroke)
-    content((0, 0), text, anchor: "center")
+    // A qualifying mark (e.g. hysteresis) replaces the function text in IEC style
+    content((0, 0), if mark != none { mark } else { text }, anchor: "center")
 
     for input in range(1, inputs + 1) {
         let y = if inputs == 1 {
@@ -35,7 +43,7 @@
 }
 
 /// IEEE/ANSI-inspired variant drawing function
-#let logic-ieee(ctx, position, style, text, invert, inputs, ..params) = {
+#let logic-ieee(ctx, position, style, text, invert, inputs, mark: none, ..params) = {
     let is-or = text in ($>=1$, $=1$)
     let is-xor = text in ($=1$,)
     let is-triangle = text in ($1$,)
@@ -62,6 +70,11 @@
             line((0, -h), (-w / 2, -h), (-w / 2, h))
         }
     })
+
+    // IEEE draws a qualifying mark inside the gate body, nudged towards the wide side of a triangle
+    if mark != none {
+        content((if is-triangle { -w / 8 } else { 0 }, 0), mark, anchor: "center")
+    }
 
     if is-xor {
         bezier((-w / 2 - style.xor-spacing, h), (-w / 2 - style.xor-spacing, -h), (-w / 4 - style.xor-spacing, h / 2), (-w / 4 - style.xor-spacing, -h / 2))
@@ -99,15 +112,16 @@
 /// - text (content): content displayed inside the rectangle
 /// - invert (bool): display an inverted output
 /// - inputs (int | array): number of inputs or list of input dictionaries
+/// - mark (none | content): qualifying mark drawn inside the gate, e.g. the hysteresis of a Schmitt trigger
 /// -> content
-#let logic(name, node, text: $"&"$, invert: false, inputs: 2, ..params) = {
+#let logic(name, node, text: $"&"$, invert: false, inputs: 2, mark: none, ..params) = {
     assert(inputs >= 1, message: "logic supports minimum one input")
     assert(invert in (true, false, "wedge"), message: "invert should be boolean or 'wedge'")
 
     // Drawing function
     let draw(ctx, position, style) = {
         let func = if style.variant == "iec" { logic-iec } else { logic-ieee }
-        func(ctx, position, style, text, invert, inputs, ..params)
+        func(ctx, position, style, text, invert, inputs, mark: mark, ..params)
     }
 
     // Constructor call
@@ -116,6 +130,8 @@
 
 #let lnot(name, node, ..params) = logic(name, node, inputs: 1, invert: true, ..params, text: $1$)
 #let lbuf(name, node, ..params) = logic(name, node, inputs: 1, ..params, text: $1$)
+#let schmitt(name, node, ..params) = logic(name, node, inputs: 1, ..params, text: $1$, mark: hysteresis-mark)
+#let ischmitt(name, node, ..params) = logic(name, node, inputs: 1, invert: true, ..params, text: $1$, mark: hysteresis-mark)
 #let land(name, node, ..params) = logic(name, node, ..params, text: $"&"$)
 #let lnand(name, node, ..params) = logic(name, node, ..params, text: $"&"$, invert: true)
 #let lor(name, node, ..params) = logic(name, node, ..params, text: $>=1$)
