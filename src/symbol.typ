@@ -22,6 +22,7 @@
 /// - position (ratio): position of the symbol
 /// - scale (float): scaling factor
 /// - angle (angle): rotation angle
+/// - pin (str): anchor that lands on the node instead of the symbol's origin (one-node symbols)
 /// - debug (bool): debug mode (displays anchors)
 /// -> content
 #let symbol(
@@ -35,9 +36,11 @@
     n: none,
     position: 50%,
     angle: 0deg,
+    pin: none,
     debug: none,
     ..params,
 ) = {
+    assert(pin == none or (type(pin) == str and params.pos().len() == 1), message: "pin must be an anchor name, for symbols placed with one node")
     assert(params.pos().len() in (1, 2), message: "only 1 or 2 nodes are accepted")
     assert(params.pos().len() == 1 or angle == 0deg, message: "cannot use rotate argument with 2 nodes")
     assert(type(name) == str, message: "identifier must be a string")
@@ -71,12 +74,27 @@
         // Symbol
         on-layer(1, {
             group(name: "symbol", {
+                // Placing by a pin: draw an invisible copy at the node, then shift by the pin's offset
+                if pin != none {
+                    cetz.draw.floating(hide(group(name: "pin-probe", {
+                        cetz.draw.set-origin(origin)
+                        cetz.draw.rotate(params-angle)
+                        cetz.draw.scale(..style.scale)
+                        draw(ctx + (rotation: params-angle), nodes, style)
+                    })))
+                }
+                get-ctx(probe-ctx => {
+                let origin = if pin == none { origin } else {
+                    let (_, at-node, at-pin) = cetz.coordinate.resolve(probe-ctx, origin, "pin-probe." + pin)
+                    cetz.vector.add(at-node, cetz.vector.sub(at-node, at-pin))
+                }
+
                 // Origin
                 cetz.draw.set-origin(origin)
 
                 // Rotation
                 cetz.draw.rotate(params-angle)
-                ctx.insert("rotation", params-angle)
+                let ctx = ctx + (rotation: params-angle)
 
                 // Scaling
                 cetz.draw.scale(..style.scale)
@@ -92,6 +110,7 @@
                 for side in ("center", "north", "south", "east", "west", "north-east", "north-west", "south-east", "south-west") {
                     anchor(flip(side), "bounds." + side)
                 }
+                })
             })
         })
 
