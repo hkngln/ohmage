@@ -217,7 +217,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | IEC | IEEE | Description | Usage |
 | :-: | :-: | --- | --- |
 | ![fuse IEC](docs/gallery/svg/fuse-iec.svg) | ![fuse IEEE](docs/gallery/svg/fuse-ieee.svg) | Fuse | `fuse("u1", (0, 0), (2, 0))` |
-| ![afuse IEC](docs/gallery/svg/afuse-iec.svg) | ![afuse IEEE](docs/gallery/svg/afuse-ieee.svg) | Asymmetric fuse | `afuse("u1", (0, 0), (2, 0))` |
+| ![afuse IEC](docs/gallery/svg/afuse-iec.svg) | ![afuse IEEE](docs/gallery/svg/afuse-ieee.svg) | Fuse with the supply side marked, fuse with supply: true | `afuse("u1", (0, 0), (2, 0))` |
 | ![wfuse IEC](docs/gallery/svg/wfuse-iec.svg) | ![wfuse IEEE](docs/gallery/svg/wfuse-ieee.svg) | Wiggly fuse, ANSI style | `wfuse("u1", (0, 0), (2, 0))` |
 | ![sparkgap IEC](docs/gallery/svg/sparkgap-iec.svg) | ![sparkgap IEEE](docs/gallery/svg/sparkgap-ieee.svg) | Spark gap, enclosed: true adds the circle and dot: true the gas dot | `sparkgap("u1", (0, 0), (2, 0))` |
 | ![surgearrester IEC](docs/gallery/svg/surgearrester-iec.svg) | ![surgearrester IEEE](docs/gallery/svg/surgearrester-ieee.svg) | Gas-filled surge arrester | `surgearrester("u1", (0, 0), (2, 0))` |
