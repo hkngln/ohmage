@@ -18,3 +18,9 @@
     wire("t1.tap", (rel: (0, -0.5)))
     thermocouple("c1", (11, -1.5), (13, -1.5))
 })
+
+// Test the oscilloscope
+#test({
+    import ohmage: *
+    oscilloscope("o", (0, 0), (3, 0))
+})

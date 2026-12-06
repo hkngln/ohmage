@@ -128,6 +128,26 @@
     symbol("logic", name, node, draw: draw, ..params)
 }
 
+/// Tri-state buffer: a buffer whose output turns off unless enabled; enable input `en` from the top.
+/// IEC marks the three-state output with ▽, IEEE draws the triangle.
+///
+/// - invert (bool): inverting output
+#let ltristate(name, node, invert: false, ..params) = {
+    let draw(ctx, position, style) = {
+        let iec = style.variant == "iec"
+        if iec {
+            logic-iec(ctx, position, style, $1$, invert, 1, mark: $1 space triangle.stroked.b$)
+        } else {
+            logic-ieee(ctx, position, style, $1$, invert, 1)
+        }
+        // IEEE: the slanted top edge crosses x = 0 a quarter of the triangle's height up
+        let top = if iec { calc.max(style.min-height, 2 * style.padding) / 2 } else { style.width * 0.8 / 4 }
+        line((0, top), (0, top + 0.35), stroke: style.stroke)
+        anchor("en", (0, top + 0.35))
+    }
+    symbol("logic", name, node, draw: draw, ..params)
+}
+
 #let lnot(name, node, ..params) = logic(name, node, inputs: 1, invert: true, ..params, text: $1$)
 #let lbuf(name, node, ..params) = logic(name, node, inputs: 1, ..params, text: $1$)
 #let schmitt(name, node, ..params) = logic(name, node, inputs: 1, ..params, text: $1$, mark: hysteresis-mark)

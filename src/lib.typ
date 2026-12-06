@@ -36,7 +36,7 @@
 #import "symbols/tubes.typ": diode-tube, dynode, magnetron, nixie, pentode, tetrode, triode, vtube
 #import "symbols/mechanical.typ": damper, inerter, mass, spring, viscoelastic
 #import "symbols/piezo.typ": crystal, piezo
-#import "symbols/logic.typ": ischmitt, land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor, schmitt
+#import "symbols/logic.typ": ischmitt, ltristate, land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor, schmitt
 #import "symbols/resistor.typ": heater, ldr, potentiometer, resistor, rheostat, thermistor, varistor
 #import "symbols/source.typ": acvsource, clock, disource, dvsource, isource, vsource
 #import "symbols/battery.typ": battery, cell, multicell, pvcell
@@ -49,6 +49,7 @@
 #import "symbols/integrated/mcu.typ": mcu
 #import "symbols/integrated/converter.typ": adc, dac
 #import "symbols/instruments/round-meter.typ": ammeter, ohmmeter, round-meter, voltmeter, wattmeter
+#import "symbols/instruments/scope.typ": oscilloscope
 #import "symbols/instruments/probe.typ": currtap, qiprobe, qpprobe, qvprobe, smeter, thermocouple
 #import "symbols/button.typ": button, ncbutton, ncibutton, nobutton, noibutton
 #import "symbols/integrated/flipflop.typ": dflipflop, dlatch, flipflop, jkflipflop, srlatch, tflipflop
