@@ -32,9 +32,15 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![pcapacitor IEC](docs/gallery/svg/pcapacitor-iec.svg) | ![pcapacitor IEEE](docs/gallery/svg/pcapacitor-ieee.svg) | Polarized capacitor | `pcapacitor("u1", (0, 0), (2, 0))` |
 | ![inductor IEC](docs/gallery/svg/inductor-iec.svg) | ![inductor IEEE](docs/gallery/svg/inductor-ieee.svg) | Inductor | `inductor("u1", (0, 0), (2, 0))` |
 | ![transformer IEC](docs/gallery/svg/transformer-iec.svg) | ![transformer IEEE](docs/gallery/svg/transformer-ieee.svg) | Transformer | `transformer("u1", (0, 0), (2, 0))` |
+| ![transformer-flyback IEC](docs/gallery/svg/transformer-flyback-iec.svg) | ![transformer-flyback IEEE](docs/gallery/svg/transformer-flyback-ieee.svg) | Transformer with windings: primary, auxiliary and secondary, dots, ferrite core | `transformer("u1", (0, 0), core: "ferrite", windings: ((name: "p", side: left, turns: 6, dot: "start"), (name: "aux", side: left, turns: 2, dot: "start"), (name: "s", side: right, turns: 3, dot: "end")))` |
+| ![transformer-tapped IEC](docs/gallery/svg/transformer-tapped-iec.svg) | ![transformer-tapped IEEE](docs/gallery/svg/transformer-tapped-ieee.svg) | Transformer with a centre-tapped secondary (tap: true) | `transformer("u1", (0, 0), windings: ((name: "p", side: left, turns: 4, dot: "start"), (name: "s", side: right, turns: 6, dot: "start", tap: true)))` |
 | ![gyrator IEC](docs/gallery/svg/gyrator-iec.svg) | ![gyrator IEEE](docs/gallery/svg/gyrator-ieee.svg) | Gyrator (block) | `gyrator("u1", (0, 0), (2, 0))` |
 | ![igyrator IEC](docs/gallery/svg/igyrator-iec.svg) | ![igyrator IEEE](docs/gallery/svg/igyrator-ieee.svg) | Ideal gyrator | `igyrator("u1", (0, 0))` |
 | ![piezo IEC](docs/gallery/svg/piezo-iec.svg) | ![piezo IEEE](docs/gallery/svg/piezo-ieee.svg) | Piezoelectric element | `piezo("u1", (0, 0), (2, 0))` |
+| ![crystal IEC](docs/gallery/svg/crystal-iec.svg) | ![crystal IEEE](docs/gallery/svg/crystal-ieee.svg) | Quartz crystal | `crystal("u1", (0, 0), (2, 0))` |
+| ![ldr IEC](docs/gallery/svg/ldr-iec.svg) | ![ldr IEEE](docs/gallery/svg/ldr-ieee.svg) | Light-dependent resistor | `ldr("u1", (0, 0), (2, 0))` |
+| ![thermistor IEC](docs/gallery/svg/thermistor-iec.svg) | ![thermistor IEEE](docs/gallery/svg/thermistor-ieee.svg) | Thermistor | `thermistor("u1", (0, 0), (2, 0))` |
+| ![varistor IEC](docs/gallery/svg/varistor-iec.svg) | ![varistor IEEE](docs/gallery/svg/varistor-ieee.svg) | Varistor | `varistor("u1", (0, 0), (2, 0))` |
 
 ## Semiconductors
 
@@ -62,6 +68,12 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![pmosd IEC](docs/gallery/svg/pmosd-iec.svg) | ![pmosd IEEE](docs/gallery/svg/pmosd-ieee.svg) | P-channel depletion MOSFET | `pmosd("u1", (0, 0))` |
 | ![njfet IEC](docs/gallery/svg/njfet-iec.svg) | ![njfet IEEE](docs/gallery/svg/njfet-ieee.svg) | N-channel JFET, anchors g d s | `njfet("u1", (0, 0))` |
 | ![pjfet IEC](docs/gallery/svg/pjfet-iec.svg) | ![pjfet IEEE](docs/gallery/svg/pjfet-ieee.svg) | P-channel JFET, anchors g d s | `pjfet("u1", (0, 0))` |
+| ![igbt IEC](docs/gallery/svg/igbt-iec.svg) | ![igbt IEEE](docs/gallery/svg/igbt-ieee.svg) | IGBT, anchors g c e | `igbt("u1", (0, 0))` |
+| ![phototransistor IEC](docs/gallery/svg/phototransistor-iec.svg) | ![phototransistor IEEE](docs/gallery/svg/phototransistor-ieee.svg) | Phototransistor, anchors b c e | `phototransistor("u1", (0, 0))` |
+| ![darlington IEC](docs/gallery/svg/darlington-iec.svg) | ![darlington IEEE](docs/gallery/svg/darlington-ieee.svg) | Darlington pair, anchors b c e | `darlington("u1", (0, 0))` |
+| ![ujt IEC](docs/gallery/svg/ujt-iec.svg) | ![ujt IEEE](docs/gallery/svg/ujt-ieee.svg) | Unijunction transistor, anchors e b1 b2 | `ujt("u1", (0, 0))` |
+| ![optocoupler IEC](docs/gallery/svg/optocoupler-iec.svg) | ![optocoupler IEEE](docs/gallery/svg/optocoupler-ieee.svg) | Optocoupler, anchors a k c e | `optocoupler("u1", (0, 0))` |
+| ![hall IEC](docs/gallery/svg/hall-iec.svg) | ![hall IEEE](docs/gallery/svg/hall-ieee.svg) | Hall element, anchors w x y z | `hall("u1", (0, 0))` |
 
 ## Sources and supplies
 
@@ -95,6 +107,15 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![dflipflop IEC](docs/gallery/svg/dflipflop-iec.svg) | ![dflipflop IEEE](docs/gallery/svg/dflipflop-ieee.svg) | D flip-flop | `dflipflop("u1", (0, 0))` |
 | ![jkflipflop IEC](docs/gallery/svg/jkflipflop-iec.svg) | ![jkflipflop IEEE](docs/gallery/svg/jkflipflop-ieee.svg) | JK flip-flop | `jkflipflop("u1", (0, 0))` |
 | ![srlatch IEC](docs/gallery/svg/srlatch-iec.svg) | ![srlatch IEEE](docs/gallery/svg/srlatch-ieee.svg) | SR latch | `srlatch("u1", (0, 0))` |
+| ![hadder IEC](docs/gallery/svg/hadder-iec.svg) | ![hadder IEEE](docs/gallery/svg/hadder-ieee.svg) | Half adder, anchors a b s c | `hadder("u1", (0, 0))` |
+| ![fadder IEC](docs/gallery/svg/fadder-iec.svg) | ![fadder IEEE](docs/gallery/svg/fadder-ieee.svg) | Full adder, anchors a b cin s cout | `fadder("u1", (0, 0))` |
+| ![mux IEC](docs/gallery/svg/mux-iec.svg) | ![mux IEEE](docs/gallery/svg/mux-ieee.svg) | Multiplexer, anchors d0 to d3, s0 s1, y | `mux("u1", (0, 0))` |
+| ![demux IEC](docs/gallery/svg/demux-iec.svg) | ![demux IEEE](docs/gallery/svg/demux-ieee.svg) | Demultiplexer, anchors d, s0 s1, y0 to y3 | `demux("u1", (0, 0))` |
+| ![encoder IEC](docs/gallery/svg/encoder-iec.svg) | ![encoder IEEE](docs/gallery/svg/encoder-ieee.svg) | Encoder, anchors d0 to d3, y0 y1 | `encoder("u1", (0, 0))` |
+| ![decoder IEC](docs/gallery/svg/decoder-iec.svg) | ![decoder IEEE](docs/gallery/svg/decoder-ieee.svg) | Decoder, anchors a0 a1, y0 to y3 | `decoder("u1", (0, 0))` |
+| ![counter IEC](docs/gallery/svg/counter-iec.svg) | ![counter IEEE](docs/gallery/svg/counter-ieee.svg) | Counter, anchors clk rst, q0 to q3 | `counter("u1", (0, 0))` |
+| ![shiftreg IEC](docs/gallery/svg/shiftreg-iec.svg) | ![shiftreg IEEE](docs/gallery/svg/shiftreg-ieee.svg) | Shift register, anchors d clk, q0 to q3 | `shiftreg("u1", (0, 0))` |
+| ![comparator IEC](docs/gallery/svg/comparator-iec.svg) | ![comparator IEEE](docs/gallery/svg/comparator-ieee.svg) | Magnitude comparator, anchors a b, gt eq lt | `comparator("u1", (0, 0))` |
 
 ## Logic gates
 
@@ -129,6 +150,9 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![ncbutton IEC](docs/gallery/svg/ncbutton-iec.svg) | ![ncbutton IEEE](docs/gallery/svg/ncbutton-ieee.svg) | Normally closed button | `ncbutton("u1", (0, 0), (2, 0))` |
 | ![noibutton IEC](docs/gallery/svg/noibutton-iec.svg) | ![noibutton IEEE](docs/gallery/svg/noibutton-ieee.svg) | Normally open button, alternative | `noibutton("u1", (0, 0), (2, 0))` |
 | ![ncibutton IEC](docs/gallery/svg/ncibutton-iec.svg) | ![ncibutton IEEE](docs/gallery/svg/ncibutton-ieee.svg) | Normally closed button, alternative | `ncibutton("u1", (0, 0), (2, 0))` |
+| ![spdt IEC](docs/gallery/svg/spdt-iec.svg) | ![spdt IEEE](docs/gallery/svg/spdt-ieee.svg) | Single-pole double-throw switch, anchors com up down | `spdt("u1", (0, 0))` |
+| ![dpdt IEC](docs/gallery/svg/dpdt-iec.svg) | ![dpdt IEEE](docs/gallery/svg/dpdt-ieee.svg) | Double-pole double-throw switch, anchors com1 up1 down1 com2 up2 down2 | `dpdt("u1", (0, 0))` |
+| ![relay IEC](docs/gallery/svg/relay-iec.svg) | ![relay IEEE](docs/gallery/svg/relay-ieee.svg) | Relay, anchors a1 a2 com no nc | `relay("u1", (0, 0))` |
 
 ## Other
 
@@ -141,6 +165,11 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![acmotor IEC](docs/gallery/svg/acmotor-iec.svg) | ![acmotor IEEE](docs/gallery/svg/acmotor-ieee.svg) | AC motor | `acmotor("u1", (0, 0), (2, 0))` |
 | ![antenna IEC](docs/gallery/svg/antenna-iec.svg) | ![antenna IEEE](docs/gallery/svg/antenna-ieee.svg) | Antenna | `antenna("u1", (0, 0))` |
 | ![circulator IEC](docs/gallery/svg/circulator-iec.svg) | ![circulator IEEE](docs/gallery/svg/circulator-ieee.svg) | Circulator | `circulator("u1", (0, 0))` |
+| ![speaker IEC](docs/gallery/svg/speaker-iec.svg) | ![speaker IEEE](docs/gallery/svg/speaker-ieee.svg) | Loudspeaker, anchors a b | `speaker("u1", (0, 0))` |
+| ![microphone IEC](docs/gallery/svg/microphone-iec.svg) | ![microphone IEEE](docs/gallery/svg/microphone-ieee.svg) | Microphone | `microphone("u1", (0, 0), (2, 0))` |
+| ![buzzer IEC](docs/gallery/svg/buzzer-iec.svg) | ![buzzer IEEE](docs/gallery/svg/buzzer-ieee.svg) | Buzzer | `buzzer("u1", (0, 0), (2, 0))` |
+| ![connector IEC](docs/gallery/svg/connector-iec.svg) | ![connector IEEE](docs/gallery/svg/connector-ieee.svg) | Pin header, anchors pin1 pin2 and so on | `connector("u1", (0, 0))` |
+| ![testpoint IEC](docs/gallery/svg/testpoint-iec.svg) | ![testpoint IEEE](docs/gallery/svg/testpoint-ieee.svg) | Test point, anchor in | `testpoint("u1", (0, 0))` |
 
 ## Wiring
 
