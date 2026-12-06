@@ -13,9 +13,8 @@
         set-style(stroke: ctx.style.ohmage.wire.stroke)
         line((0, -reach), (0, reach))
         if jump {
-            line((-reach, 0), (-r, 0))
-            arc((-r, 0), radius: r, start: 180deg, stop: 0deg)
-            line((r, 0), (reach, 0))
+            // Angular hop over the vertical wire
+            line((-reach, 0), (-r, 0), (-0.55 * r, r), (0.55 * r, r), (r, 0), (reach, 0))
         } else {
             line((-reach, 0), (reach, 0))
         }

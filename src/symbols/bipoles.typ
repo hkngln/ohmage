@@ -3,10 +3,6 @@
 #import "/src/mini.typ": adjust-arrow
 #import cetz.draw: anchor, arc, circle, line, rect, set-style
 
-// Shared size of the box-shaped bipoles
-#let box-width = 1
-#let box-height = 0.45
-
 /// Generic impedance: an empty box, optionally tunable (arrow), slashed or crossed
 ///
 /// - name (str): symbol unique identifier
@@ -16,7 +12,8 @@
 #let generic(name, node, mark: none, ..params) = {
     assert(mark in (none, "tunable", "slash", "cross"), message: "mark must be none, 'tunable', 'slash' or 'cross'")
     let draw(ctx, position, style) = {
-        let (w, h) = (box-width, box-height)
+        // A little shorter than the resistor body, so the two stay distinguishable
+        let (w, h) = (0.85 * style.width, style.height)
         interface((-w / 2, -h / 2), (w / 2, h / 2), io: position.len() < 2)
         set-style(stroke: style.stroke)
         rect((-w / 2, -h / 2), (w / 2, h / 2), fill: style.fill)
@@ -74,11 +71,13 @@
 /// Electrolytic capacitor in the rectangular style: a hollow plate (+) and a solid plate (-)
 #let ecapacitor(name, node, ..params) = {
     let draw(ctx, position, style) = {
-        let (hw, hh) = (0.2, 0.4)
+        // Plate length and gap from the capacitor style; each plate is a thin bar
+        let (gap, hh, bar) = (style.distance, style.width / 2, 0.09)
+        let hw = gap / 2 + bar
         interface((-hw, -hh), (hw, hh), io: position.len() < 2)
         set-style(stroke: style.stroke)
-        rect((-hw, -hh), (-0.4 * hw, hh))
-        rect((0.4 * hw, -hh), (hw, hh), fill: black)
+        rect((-hw, -hh), (-gap / 2, hh))
+        rect((gap / 2, -hh), (hw, hh), fill: cetz.util.resolve-stroke(style.stroke).paint)
     }
     symbol("capacitor", name, node, draw: draw, ..params)
 }
@@ -86,7 +85,7 @@
 /// Nullator (virtual short, zero voltage and current): an ellipse
 #let nullator(name, node, ..params) = {
     let draw(ctx, position, style) = {
-        let (hw, hh) = (0.4, 0.25)
+        let (hw, hh) = (0.45, 0.22)
         interface((-hw, -hh), (hw, hh), io: position.len() < 2)
         set-style(stroke: style.stroke)
         circle((0, 0), radius: (hw, hh), fill: style.fill)
@@ -97,7 +96,7 @@
 /// Norator (any voltage and current): the outline of two overlapping circles
 #let norator(name, node, ..params) = {
     let draw(ctx, position, style) = {
-        let (r, c) = (0.25, 0.17)
+        let (r, c) = (0.22, 0.15)
         interface((-c - r, -r), (c + r, r), io: position.len() < 2)
         set-style(stroke: style.stroke)
         // The circles cross at x = 0; each keeps the arc on its outer side
