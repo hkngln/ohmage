@@ -321,6 +321,13 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![inerter IEC](docs/gallery/svg/inerter-iec.svg) | ![inerter IEEE](docs/gallery/svg/inerter-ieee.svg) | Inerter | `inerter("u1", (0, 0), (2, 0))` |
 | ![mass IEC](docs/gallery/svg/mass-iec.svg) | ![mass IEEE](docs/gallery/svg/mass-ieee.svg) | Mass | `mass("u1", (0, 0), (2, 0))` |
 | ![viscoelastic IEC](docs/gallery/svg/viscoelastic-iec.svg) | ![viscoelastic IEEE](docs/gallery/svg/viscoelastic-ieee.svg) | Viscoelastic element, spring and damper in parallel | `viscoelastic("u1", (0, 0), (2, 0))` |
+| ![diode-tube IEC](docs/gallery/svg/diode-tube-iec.svg) | ![diode-tube IEEE](docs/gallery/svg/diode-tube-ieee.svg) | Vacuum diode, anchors anode cathode | `diode-tube("u1", (0, 0))` |
+| ![triode IEC](docs/gallery/svg/triode-iec.svg) | ![triode IEEE](docs/gallery/svg/triode-ieee.svg) | Triode, anchors anode cathode g1 | `triode("u1", (0, 0))` |
+| ![tetrode IEC](docs/gallery/svg/tetrode-iec.svg) | ![tetrode IEEE](docs/gallery/svg/tetrode-ieee.svg) | Tetrode, anchors anode cathode g1 g2 | `tetrode("u1", (0, 0))` |
+| ![pentode IEC](docs/gallery/svg/pentode-iec.svg) | ![pentode IEEE](docs/gallery/svg/pentode-ieee.svg) | Pentode with heater, anchors anode cathode g1 to g3 f1 f2 | `pentode("u1", (0, 0), heater: true)` |
+| ![nixie IEC](docs/gallery/svg/nixie-iec.svg) | ![nixie IEEE](docs/gallery/svg/nixie-ieee.svg) | Nixie tube, digit sets the digit, anchors anode cathode | `nixie("u1", (0, 0), digit: [5])` |
+| ![dynode IEC](docs/gallery/svg/dynode-iec.svg) | ![dynode IEEE](docs/gallery/svg/dynode-ieee.svg) | Dynode of an electron multiplier, anchor lead | `dynode("u1", (0, 0))` |
+| ![magnetron IEC](docs/gallery/svg/magnetron-iec.svg) | ![magnetron IEEE](docs/gallery/svg/magnetron-ieee.svg) | Magnetron, anchors out k1 k2 | `magnetron("u1", (0, 0))` |
 
 ## Sparks
 

@@ -21,3 +21,18 @@
     viscoelastic("e", (2.5, -1.2), (4.5, -1.2))
     spring("f", (6, -2), (6, 0))
 })
+
+// Test the vacuum tubes and their pins
+#test({
+    import ohmage: *
+    diode-tube("a", (0, 0))
+    triode("b", (2.6, 0))
+    wire("b.g1", (rel: (-0.3, 0)))
+    tetrode("c", (5.2, 0))
+    pentode("d", (7.8, 0), heater: true)
+    wire("d.f1", (rel: (0, -0.3)))
+    nixie("n", (0, -2.8), digit: [5])
+    dynode("y", (2.6, -2.8))
+    magnetron("m", (5.2, -2.8))
+    wire("m.out", (rel: (0.4, 0)))
+})
