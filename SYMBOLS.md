@@ -19,3 +19,229 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
     ground("g1", "v1.in")
 })
 ```
+
+## Passive
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![resistor IEC](docs/gallery/svg/resistor-iec.svg) | ![resistor IEEE](docs/gallery/svg/resistor-ieee.svg) | Resistor | `resistor("u1", (0, 0), (2, 0))` |
+| ![potentiometer IEC](docs/gallery/svg/potentiometer-iec.svg) | ![potentiometer IEEE](docs/gallery/svg/potentiometer-ieee.svg) | Potentiometer | `potentiometer("u1", (0, 0), (2, 0))` |
+| ![rheostat IEC](docs/gallery/svg/rheostat-iec.svg) | ![rheostat IEEE](docs/gallery/svg/rheostat-ieee.svg) | Rheostat | `rheostat("u1", (0, 0), (2, 0))` |
+| ![heater IEC](docs/gallery/svg/heater-iec.svg) | ![heater IEEE](docs/gallery/svg/heater-ieee.svg) | Heater | `heater("u1", (0, 0), (2, 0))` |
+| ![capacitor IEC](docs/gallery/svg/capacitor-iec.svg) | ![capacitor IEEE](docs/gallery/svg/capacitor-ieee.svg) | Capacitor | `capacitor("u1", (0, 0), (2, 0))` |
+| ![pcapacitor IEC](docs/gallery/svg/pcapacitor-iec.svg) | ![pcapacitor IEEE](docs/gallery/svg/pcapacitor-ieee.svg) | Polarized capacitor | `pcapacitor("u1", (0, 0), (2, 0))` |
+| ![inductor IEC](docs/gallery/svg/inductor-iec.svg) | ![inductor IEEE](docs/gallery/svg/inductor-ieee.svg) | Inductor | `inductor("u1", (0, 0), (2, 0))` |
+| ![transformer IEC](docs/gallery/svg/transformer-iec.svg) | ![transformer IEEE](docs/gallery/svg/transformer-ieee.svg) | Transformer | `transformer("u1", (0, 0), (2, 0))` |
+| ![transformer-flyback IEC](docs/gallery/svg/transformer-flyback-iec.svg) | ![transformer-flyback IEEE](docs/gallery/svg/transformer-flyback-ieee.svg) | Transformer with windings: primary, auxiliary and secondary, dots, ferrite core | `transformer("u1", (0, 0), core: "ferrite", windings: ((name: "p", side: left, turns: 6, dot: "start"), (name: "aux", side: left, turns: 2, dot: "start"), (name: "s", side: right, turns: 3, dot: "end")))` |
+| ![transformer-tapped IEC](docs/gallery/svg/transformer-tapped-iec.svg) | ![transformer-tapped IEEE](docs/gallery/svg/transformer-tapped-ieee.svg) | Transformer with a centre-tapped secondary (tap: true) | `transformer("u1", (0, 0), windings: ((name: "p", side: left, turns: 4, dot: "start"), (name: "s", side: right, turns: 6, dot: "start", tap: true)))` |
+| ![gyrator IEC](docs/gallery/svg/gyrator-iec.svg) | ![gyrator IEEE](docs/gallery/svg/gyrator-ieee.svg) | Gyrator (block) | `gyrator("u1", (0, 0), (2, 0))` |
+| ![igyrator IEC](docs/gallery/svg/igyrator-iec.svg) | ![igyrator IEEE](docs/gallery/svg/igyrator-ieee.svg) | Ideal gyrator | `igyrator("u1", (0, 0))` |
+| ![piezo IEC](docs/gallery/svg/piezo-iec.svg) | ![piezo IEEE](docs/gallery/svg/piezo-ieee.svg) | Piezoelectric element | `piezo("u1", (0, 0), (2, 0))` |
+| ![crystal IEC](docs/gallery/svg/crystal-iec.svg) | ![crystal IEEE](docs/gallery/svg/crystal-ieee.svg) | Quartz crystal | `crystal("u1", (0, 0), (2, 0))` |
+| ![ldr IEC](docs/gallery/svg/ldr-iec.svg) | ![ldr IEEE](docs/gallery/svg/ldr-ieee.svg) | Light-dependent resistor | `ldr("u1", (0, 0), (2, 0))` |
+| ![thermistor IEC](docs/gallery/svg/thermistor-iec.svg) | ![thermistor IEEE](docs/gallery/svg/thermistor-ieee.svg) | Thermistor | `thermistor("u1", (0, 0), (2, 0))` |
+| ![varistor IEC](docs/gallery/svg/varistor-iec.svg) | ![varistor IEEE](docs/gallery/svg/varistor-ieee.svg) | Varistor | `varistor("u1", (0, 0), (2, 0))` |
+| ![generic IEC](docs/gallery/svg/generic-iec.svg) | ![generic IEEE](docs/gallery/svg/generic-ieee.svg) | Generic impedance | `generic("u1", (0, 0), (2, 0))` |
+| ![tgeneric IEC](docs/gallery/svg/tgeneric-iec.svg) | ![tgeneric IEEE](docs/gallery/svg/tgeneric-ieee.svg) | Tunable generic impedance | `tgeneric("u1", (0, 0), (2, 0))` |
+| ![sgeneric IEC](docs/gallery/svg/sgeneric-iec.svg) | ![sgeneric IEEE](docs/gallery/svg/sgeneric-ieee.svg) | Slashed generic impedance | `sgeneric("u1", (0, 0), (2, 0))` |
+| ![xgeneric IEC](docs/gallery/svg/xgeneric-iec.svg) | ![xgeneric IEEE](docs/gallery/svg/xgeneric-ieee.svg) | Crossed generic impedance | `xgeneric("u1", (0, 0), (2, 0))` |
+| ![memristor IEC](docs/gallery/svg/memristor-iec.svg) | ![memristor IEEE](docs/gallery/svg/memristor-ieee.svg) | Memristor | `memristor("u1", (0, 0), (2, 0))` |
+| ![cpe IEC](docs/gallery/svg/cpe-iec.svg) | ![cpe IEEE](docs/gallery/svg/cpe-ieee.svg) | Constant phase element | `cpe("u1", (0, 0), (2, 0))` |
+| ![ecapacitor IEC](docs/gallery/svg/ecapacitor-iec.svg) | ![ecapacitor IEEE](docs/gallery/svg/ecapacitor-ieee.svg) | Electrolytic capacitor, rectangular style | `ecapacitor("u1", (0, 0), (2, 0))` |
+| ![nullator IEC](docs/gallery/svg/nullator-iec.svg) | ![nullator IEEE](docs/gallery/svg/nullator-ieee.svg) | Nullator | `nullator("u1", (0, 0), (2, 0))` |
+| ![norator IEC](docs/gallery/svg/norator-iec.svg) | ![norator IEEE](docs/gallery/svg/norator-ieee.svg) | Norator | `norator("u1", (0, 0), (2, 0))` |
+| ![short IEC](docs/gallery/svg/short-iec.svg) | ![short IEEE](docs/gallery/svg/short-ieee.svg) | Short circuit | `short("u1", (0, 0), (2, 0))` |
+| ![open IEC](docs/gallery/svg/open-iec.svg) | ![open IEEE](docs/gallery/svg/open-ieee.svg) | Open circuit | `open("u1", (0, 0), (2, 0))` |
+
+## Semiconductors
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![diode IEC](docs/gallery/svg/diode-iec.svg) | ![diode IEEE](docs/gallery/svg/diode-ieee.svg) | Diode | `diode("u1", (0, 0), (2, 0))` |
+| ![led IEC](docs/gallery/svg/led-iec.svg) | ![led IEEE](docs/gallery/svg/led-ieee.svg) | Light-emitting diode | `led("u1", (0, 0), (2, 0))` |
+| ![photodiode IEC](docs/gallery/svg/photodiode-iec.svg) | ![photodiode IEEE](docs/gallery/svg/photodiode-ieee.svg) | Photodiode | `photodiode("u1", (0, 0), (2, 0))` |
+| ![zener IEC](docs/gallery/svg/zener-iec.svg) | ![zener IEEE](docs/gallery/svg/zener-ieee.svg) | Zener diode | `zener("u1", (0, 0), (2, 0))` |
+| ![schottky IEC](docs/gallery/svg/schottky-iec.svg) | ![schottky IEEE](docs/gallery/svg/schottky-ieee.svg) | Schottky diode | `schottky("u1", (0, 0), (2, 0))` |
+| ![tunnel IEC](docs/gallery/svg/tunnel-iec.svg) | ![tunnel IEEE](docs/gallery/svg/tunnel-ieee.svg) | Tunnel diode | `tunnel("u1", (0, 0), (2, 0))` |
+| ![ccdiode IEC](docs/gallery/svg/ccdiode-iec.svg) | ![ccdiode IEEE](docs/gallery/svg/ccdiode-ieee.svg) | Constant-current diode | `ccdiode("u1", (0, 0), (2, 0))` |
+| ![varactor IEC](docs/gallery/svg/varactor-iec.svg) | ![varactor IEEE](docs/gallery/svg/varactor-ieee.svg) | Varactor (varicap) diode | `varactor("u1", (0, 0), (2, 0))` |
+| ![tvs IEC](docs/gallery/svg/tvs-iec.svg) | ![tvs IEEE](docs/gallery/svg/tvs-ieee.svg) | TVS diode, unidirectional | `tvs("u1", (0, 0), (2, 0))` |
+| ![tvs-bi IEC](docs/gallery/svg/tvs-bi-iec.svg) | ![tvs-bi IEEE](docs/gallery/svg/tvs-bi-ieee.svg) | TVS diode with bidirectional: true | `tvs("u1", (0, 0), (2, 0), bidirectional: true)` |
+| ![diac IEC](docs/gallery/svg/diac-iec.svg) | ![diac IEEE](docs/gallery/svg/diac-ieee.svg) | DIAC | `diac("u1", (0, 0), (2, 0))` |
+| ![triac IEC](docs/gallery/svg/triac-iec.svg) | ![triac IEEE](docs/gallery/svg/triac-ieee.svg) | TRIAC, gate anchor gate | `triac("u1", (0, 0), (2, 0))` |
+| ![scr IEC](docs/gallery/svg/scr-iec.svg) | ![scr IEEE](docs/gallery/svg/scr-ieee.svg) | SCR (thyristor), gate anchor gate | `scr("u1", (0, 0), (2, 0))` |
+| ![scr-anode IEC](docs/gallery/svg/scr-anode-iec.svg) | ![scr-anode IEEE](docs/gallery/svg/scr-anode-ieee.svg) | SCR with gate: anode (N-gate thyristor) | `scr("u1", (0, 0), (2, 0), gate: "anode")` |
+| ![npn IEC](docs/gallery/svg/npn-iec.svg) | ![npn IEEE](docs/gallery/svg/npn-ieee.svg) | NPN transistor, anchors b c e | `npn("u1", (0, 0))` |
+| ![pnp IEC](docs/gallery/svg/pnp-iec.svg) | ![pnp IEEE](docs/gallery/svg/pnp-ieee.svg) | PNP transistor, anchors b c e | `pnp("u1", (0, 0))` |
+| ![nmos IEC](docs/gallery/svg/nmos-iec.svg) | ![nmos IEEE](docs/gallery/svg/nmos-ieee.svg) | N-channel MOSFET, anchors gl d s | `nmos("u1", (0, 0))` |
+| ![pmos IEC](docs/gallery/svg/pmos-iec.svg) | ![pmos IEEE](docs/gallery/svg/pmos-ieee.svg) | P-channel MOSFET, anchors gl d s | `pmos("u1", (0, 0))` |
+| ![nmosd IEC](docs/gallery/svg/nmosd-iec.svg) | ![nmosd IEEE](docs/gallery/svg/nmosd-ieee.svg) | N-channel depletion MOSFET | `nmosd("u1", (0, 0))` |
+| ![pmosd IEC](docs/gallery/svg/pmosd-iec.svg) | ![pmosd IEEE](docs/gallery/svg/pmosd-ieee.svg) | P-channel depletion MOSFET | `pmosd("u1", (0, 0))` |
+| ![njfet IEC](docs/gallery/svg/njfet-iec.svg) | ![njfet IEEE](docs/gallery/svg/njfet-ieee.svg) | N-channel JFET, anchors g d s | `njfet("u1", (0, 0))` |
+| ![pjfet IEC](docs/gallery/svg/pjfet-iec.svg) | ![pjfet IEEE](docs/gallery/svg/pjfet-ieee.svg) | P-channel JFET, anchors g d s | `pjfet("u1", (0, 0))` |
+| ![igbt IEC](docs/gallery/svg/igbt-iec.svg) | ![igbt IEEE](docs/gallery/svg/igbt-ieee.svg) | IGBT, anchors gate (g), collector (c), emitter (e) | `igbt("u1", (0, 0))` |
+| ![phototransistor IEC](docs/gallery/svg/phototransistor-iec.svg) | ![phototransistor IEEE](docs/gallery/svg/phototransistor-ieee.svg) | Phototransistor, anchors b c e | `phototransistor("u1", (0, 0))` |
+| ![darlington IEC](docs/gallery/svg/darlington-iec.svg) | ![darlington IEEE](docs/gallery/svg/darlington-ieee.svg) | Darlington pair, anchors b c e | `darlington("u1", (0, 0))` |
+| ![ujt IEC](docs/gallery/svg/ujt-iec.svg) | ![ujt IEEE](docs/gallery/svg/ujt-ieee.svg) | Unijunction transistor, anchors e b1 b2 | `ujt("u1", (0, 0))` |
+| ![optocoupler IEC](docs/gallery/svg/optocoupler-iec.svg) | ![optocoupler IEEE](docs/gallery/svg/optocoupler-ieee.svg) | Optocoupler, anchors a k c e | `optocoupler("u1", (0, 0))` |
+| ![hall IEC](docs/gallery/svg/hall-iec.svg) | ![hall IEEE](docs/gallery/svg/hall-ieee.svg) | Hall element, anchors w x y z | `hall("u1", (0, 0))` |
+
+## Sources and supplies
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![vsource IEC](docs/gallery/svg/vsource-iec.svg) | ![vsource IEEE](docs/gallery/svg/vsource-ieee.svg) | Voltage source | `vsource("u1", (0, 0), (2, 0))` |
+| ![isource IEC](docs/gallery/svg/isource-iec.svg) | ![isource IEEE](docs/gallery/svg/isource-ieee.svg) | Current source | `isource("u1", (0, 0), (2, 0))` |
+| ![acvsource IEC](docs/gallery/svg/acvsource-iec.svg) | ![acvsource IEEE](docs/gallery/svg/acvsource-ieee.svg) | AC voltage source | `acvsource("u1", (0, 0), (2, 0))` |
+| ![clock IEC](docs/gallery/svg/clock-iec.svg) | ![clock IEEE](docs/gallery/svg/clock-ieee.svg) | Clock generator (square wave) | `clock("u1", (0, 0), (2, 0))` |
+| ![acgenerator IEC](docs/gallery/svg/acgenerator-iec.svg) | ![acgenerator IEEE](docs/gallery/svg/acgenerator-ieee.svg) | AC generator | `acgenerator("u1", (0, 0), (2, 0))` |
+| ![dcgenerator IEC](docs/gallery/svg/dcgenerator-iec.svg) | ![dcgenerator IEEE](docs/gallery/svg/dcgenerator-ieee.svg) | DC generator | `dcgenerator("u1", (0, 0), (2, 0))` |
+| ![oscillator IEC](docs/gallery/svg/oscillator-iec.svg) | ![oscillator IEEE](docs/gallery/svg/oscillator-ieee.svg) | Oscillator, anchors in out | `oscillator("u1", (0, 0))` |
+| ![vco IEC](docs/gallery/svg/vco-iec.svg) | ![vco IEEE](docs/gallery/svg/vco-ieee.svg) | Voltage-controlled oscillator, anchors in out | `vco("u1", (0, 0))` |
+| ![xosc IEC](docs/gallery/svg/xosc-iec.svg) | ![xosc IEEE](docs/gallery/svg/xosc-ieee.svg) | Crystal oscillator, anchors in out | `xosc("u1", (0, 0))` |
+| ![dvsource IEC](docs/gallery/svg/dvsource-iec.svg) | ![dvsource IEEE](docs/gallery/svg/dvsource-ieee.svg) | Dependent voltage source | `dvsource("u1", (0, 0), (2, 0))` |
+| ![disource IEC](docs/gallery/svg/disource-iec.svg) | ![disource IEEE](docs/gallery/svg/disource-ieee.svg) | Dependent current source | `disource("u1", (0, 0), (2, 0))` |
+| ![battery IEC](docs/gallery/svg/battery-iec.svg) | ![battery IEEE](docs/gallery/svg/battery-ieee.svg) | Battery | `battery("u1", (0, 0), (2, 0))` |
+| ![cell IEC](docs/gallery/svg/cell-iec.svg) | ![cell IEEE](docs/gallery/svg/cell-ieee.svg) | Single cell | `cell("u1", (0, 0), (2, 0))` |
+| ![multicell IEC](docs/gallery/svg/multicell-iec.svg) | ![multicell IEEE](docs/gallery/svg/multicell-ieee.svg) | Multi-cell battery | `multicell("u1", (0, 0), (2, 0))` |
+| ![pvcell IEC](docs/gallery/svg/pvcell-iec.svg) | ![pvcell IEEE](docs/gallery/svg/pvcell-ieee.svg) | Photovoltaic cell | `pvcell("u1", (0, 0), (2, 0))` |
+| ![vcc IEC](docs/gallery/svg/vcc-iec.svg) | ![vcc IEEE](docs/gallery/svg/vcc-ieee.svg) | Positive supply | `vcc("u1", (0, 0))` |
+| ![vee IEC](docs/gallery/svg/vee-iec.svg) | ![vee IEEE](docs/gallery/svg/vee-ieee.svg) | Negative supply | `vee("u1", (0, 0))` |
+| ![ground IEC](docs/gallery/svg/ground-iec.svg) | ![ground IEEE](docs/gallery/svg/ground-ieee.svg) | Signal ground | `ground("u1", (0, 0))` |
+| ![rground IEC](docs/gallery/svg/rground-iec.svg) | ![rground IEEE](docs/gallery/svg/rground-ieee.svg) | Reference ground | `rground("u1", (0, 0))` |
+| ![earth IEC](docs/gallery/svg/earth-iec.svg) | ![earth IEEE](docs/gallery/svg/earth-ieee.svg) | Earth | `earth("u1", (0, 0))` |
+| ![frame IEC](docs/gallery/svg/frame-iec.svg) | ![frame IEEE](docs/gallery/svg/frame-ieee.svg) | Chassis ground | `frame("u1", (0, 0))` |
+| ![pground IEC](docs/gallery/svg/pground-iec.svg) | ![pground IEEE](docs/gallery/svg/pground-ieee.svg) | Protective earth | `pground("u1", (0, 0))` |
+| ![nground IEC](docs/gallery/svg/nground-iec.svg) | ![nground IEEE](docs/gallery/svg/nground-ieee.svg) | Noiseless earth | `nground("u1", (0, 0))` |
+| ![tlground IEC](docs/gallery/svg/tlground-iec.svg) | ![tlground IEEE](docs/gallery/svg/tlground-ieee.svg) | Tailless earth | `tlground("u1", (0, 0))` |
+
+## Integrated
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![adc IEC](docs/gallery/svg/adc-iec.svg) | ![adc IEEE](docs/gallery/svg/adc-ieee.svg) | Analog-to-digital converter, anchors vcc gnd | `adc("u1", (0, 0), (2, 0))` |
+| ![dac IEC](docs/gallery/svg/dac-iec.svg) | ![dac IEEE](docs/gallery/svg/dac-ieee.svg) | Digital-to-analog converter, anchors vcc gnd | `dac("u1", (0, 0), (2, 0))` |
+
+## Power
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![acdc IEC](docs/gallery/svg/acdc-iec.svg) | ![acdc IEEE](docs/gallery/svg/acdc-ieee.svg) | AC/DC converter (rectifier); phases: 3 for three-phase | `acdc("u1", (0, 0), (2, 0))` |
+| ![dcac IEC](docs/gallery/svg/dcac-iec.svg) | ![dcac IEEE](docs/gallery/svg/dcac-ieee.svg) | DC/AC converter (inverter) | `dcac("u1", (0, 0), (2, 0))` |
+| ![dcdc IEC](docs/gallery/svg/dcdc-iec.svg) | ![dcdc IEEE](docs/gallery/svg/dcdc-ieee.svg) | DC/DC converter | `dcdc("u1", (0, 0), (2, 0))` |
+| ![acac IEC](docs/gallery/svg/acac-iec.svg) | ![acac IEEE](docs/gallery/svg/acac-ieee.svg) | AC/AC converter | `acac("u1", (0, 0), (2, 0))` |
+| ![acdc-3 IEC](docs/gallery/svg/acdc-3-iec.svg) | ![acdc-3 IEEE](docs/gallery/svg/acdc-3-ieee.svg) | Three-phase rectifier, phases: 3 | `acdc("u1", (0, 0), (2, 0), phases: 3)` |
+
+## Integrated
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![opamp IEC](docs/gallery/svg/opamp-iec.svg) | ![opamp IEEE](docs/gallery/svg/opamp-ieee.svg) | Operational amplifier, anchors plus minus out | `opamp("u1", (0, 0))` |
+| ![amp IEC](docs/gallery/svg/amp-iec.svg) | ![amp IEEE](docs/gallery/svg/amp-ieee.svg) | Amplifier or buffer, anchors in out | `amp("u1", (0, 0))` |
+| ![fdopamp IEC](docs/gallery/svg/fdopamp-iec.svg) | ![fdopamp IEEE](docs/gallery/svg/fdopamp-ieee.svg) | Fully differential op-amp, anchors plus minus outp outn | `fdopamp("u1", (0, 0))` |
+| ![ota IEC](docs/gallery/svg/ota-iec.svg) | ![ota IEEE](docs/gallery/svg/ota-ieee.svg) | Transconductance amplifier (OTA), anchors plus minus out | `ota("u1", (0, 0))` |
+| ![inamp IEC](docs/gallery/svg/inamp-iec.svg) | ![inamp IEEE](docs/gallery/svg/inamp-ieee.svg) | Instrumentation amplifier, gain pins rg1 rg2 | `inamp("u1", (0, 0))` |
+| ![vga IEC](docs/gallery/svg/vga-iec.svg) | ![vga IEEE](docs/gallery/svg/vga-ieee.svg) | Variable gain amplifier, control pin ctrl | `vga("u1", (0, 0))` |
+| ![mcu IEC](docs/gallery/svg/mcu-iec.svg) | ![mcu IEEE](docs/gallery/svg/mcu-ieee.svg) | Microcontroller, anchors pin1 pin2 and so on | `mcu("u1", (0, 0), pins: 4)` |
+| ![flipflop IEC](docs/gallery/svg/flipflop-iec.svg) | ![flipflop IEEE](docs/gallery/svg/flipflop-ieee.svg) | Generic flip-flop | `flipflop("u1", (0, 0))` |
+| ![dflipflop IEC](docs/gallery/svg/dflipflop-iec.svg) | ![dflipflop IEEE](docs/gallery/svg/dflipflop-ieee.svg) | D flip-flop | `dflipflop("u1", (0, 0))` |
+| ![jkflipflop IEC](docs/gallery/svg/jkflipflop-iec.svg) | ![jkflipflop IEEE](docs/gallery/svg/jkflipflop-ieee.svg) | JK flip-flop | `jkflipflop("u1", (0, 0))` |
+| ![srlatch IEC](docs/gallery/svg/srlatch-iec.svg) | ![srlatch IEEE](docs/gallery/svg/srlatch-ieee.svg) | SR latch | `srlatch("u1", (0, 0))` |
+| ![tflipflop IEC](docs/gallery/svg/tflipflop-iec.svg) | ![tflipflop IEEE](docs/gallery/svg/tflipflop-ieee.svg) | T flip-flop; async: true adds set and reset | `tflipflop("u1", (0, 0))` |
+| ![dflipflop-async IEC](docs/gallery/svg/dflipflop-async-iec.svg) | ![dflipflop-async IEEE](docs/gallery/svg/dflipflop-async-ieee.svg) | D flip-flop with asynchronous set and reset (async: true) | `dflipflop("u1", (0, 0), async: true)` |
+| ![dlatch IEC](docs/gallery/svg/dlatch-iec.svg) | ![dlatch IEEE](docs/gallery/svg/dlatch-ieee.svg) | D latch with enable | `dlatch("u1", (0, 0))` |
+| ![register IEC](docs/gallery/svg/register-iec.svg) | ![register IEEE](docs/gallery/svg/register-ieee.svg) | Register, anchors d0 to d3, clk, q0 to q3 | `register("u1", (0, 0))` |
+| ![alu IEC](docs/gallery/svg/alu-iec.svg) | ![alu IEEE](docs/gallery/svg/alu-ieee.svg) | ALU, anchors a b cin, s0 s1, y cout | `alu("u1", (0, 0))` |
+| ![hadder IEC](docs/gallery/svg/hadder-iec.svg) | ![hadder IEEE](docs/gallery/svg/hadder-ieee.svg) | Half adder, anchors a b s c | `hadder("u1", (0, 0))` |
+| ![fadder IEC](docs/gallery/svg/fadder-iec.svg) | ![fadder IEEE](docs/gallery/svg/fadder-ieee.svg) | Full adder, anchors a b cin s cout | `fadder("u1", (0, 0))` |
+| ![mux IEC](docs/gallery/svg/mux-iec.svg) | ![mux IEEE](docs/gallery/svg/mux-ieee.svg) | Multiplexer, anchors d0 to d3, s0 s1, y | `mux("u1", (0, 0))` |
+| ![demux IEC](docs/gallery/svg/demux-iec.svg) | ![demux IEEE](docs/gallery/svg/demux-ieee.svg) | Demultiplexer, anchors d, s0 s1, y0 to y3 | `demux("u1", (0, 0))` |
+| ![encoder IEC](docs/gallery/svg/encoder-iec.svg) | ![encoder IEEE](docs/gallery/svg/encoder-ieee.svg) | Encoder, anchors d0 to d3, y0 y1 | `encoder("u1", (0, 0))` |
+| ![decoder IEC](docs/gallery/svg/decoder-iec.svg) | ![decoder IEEE](docs/gallery/svg/decoder-ieee.svg) | Decoder, anchors a0 a1, y0 to y3 | `decoder("u1", (0, 0))` |
+| ![counter IEC](docs/gallery/svg/counter-iec.svg) | ![counter IEEE](docs/gallery/svg/counter-ieee.svg) | Counter, anchors clk rst, q0 to q3 | `counter("u1", (0, 0))` |
+| ![shiftreg IEC](docs/gallery/svg/shiftreg-iec.svg) | ![shiftreg IEEE](docs/gallery/svg/shiftreg-ieee.svg) | Shift register, anchors d clk, q0 to q3 | `shiftreg("u1", (0, 0))` |
+| ![comparator IEC](docs/gallery/svg/comparator-iec.svg) | ![comparator IEEE](docs/gallery/svg/comparator-ieee.svg) | Magnitude comparator, anchors a b, gt eq lt | `comparator("u1", (0, 0))` |
+| ![sevenseg IEC](docs/gallery/svg/sevenseg-iec.svg) | ![sevenseg IEEE](docs/gallery/svg/sevenseg-ieee.svg) | Seven-segment display, anchors a to g, dp, com; value: 0-9 | `sevenseg("u1", (0, 0), value: 5)` |
+
+## Logic gates
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![land IEC](docs/gallery/svg/land-iec.svg) | ![land IEEE](docs/gallery/svg/land-ieee.svg) | AND | `land("u1", (0, 0))` |
+| ![lnand IEC](docs/gallery/svg/lnand-iec.svg) | ![lnand IEEE](docs/gallery/svg/lnand-ieee.svg) | NAND | `lnand("u1", (0, 0))` |
+| ![lor IEC](docs/gallery/svg/lor-iec.svg) | ![lor IEEE](docs/gallery/svg/lor-ieee.svg) | OR | `lor("u1", (0, 0))` |
+| ![lnor IEC](docs/gallery/svg/lnor-iec.svg) | ![lnor IEEE](docs/gallery/svg/lnor-ieee.svg) | NOR | `lnor("u1", (0, 0))` |
+| ![lxor IEC](docs/gallery/svg/lxor-iec.svg) | ![lxor IEEE](docs/gallery/svg/lxor-ieee.svg) | XOR | `lxor("u1", (0, 0))` |
+| ![lxnor IEC](docs/gallery/svg/lxnor-iec.svg) | ![lxnor IEEE](docs/gallery/svg/lxnor-ieee.svg) | XNOR | `lxnor("u1", (0, 0))` |
+| ![lnot IEC](docs/gallery/svg/lnot-iec.svg) | ![lnot IEEE](docs/gallery/svg/lnot-ieee.svg) | NOT | `lnot("u1", (0, 0))` |
+| ![lbuf IEC](docs/gallery/svg/lbuf-iec.svg) | ![lbuf IEEE](docs/gallery/svg/lbuf-ieee.svg) | Buffer | `lbuf("u1", (0, 0))` |
+| ![schmitt IEC](docs/gallery/svg/schmitt-iec.svg) | ![schmitt IEEE](docs/gallery/svg/schmitt-ieee.svg) | Schmitt trigger | `schmitt("u1", (0, 0))` |
+| ![ischmitt IEC](docs/gallery/svg/ischmitt-iec.svg) | ![ischmitt IEEE](docs/gallery/svg/ischmitt-ieee.svg) | Inverting Schmitt trigger | `ischmitt("u1", (0, 0))` |
+| ![tgate IEC](docs/gallery/svg/tgate-iec.svg) | ![tgate IEEE](docs/gallery/svg/tgate-ieee.svg) | Transmission gate, anchors in out ctrl ctrlb; dual: false drops ctrlb | `tgate("u1", (0, 0), (2, 0))` |
+
+## Instruments
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![voltmeter IEC](docs/gallery/svg/voltmeter-iec.svg) | ![voltmeter IEEE](docs/gallery/svg/voltmeter-ieee.svg) | Voltmeter | `voltmeter("u1", (0, 0), (2, 0))` |
+| ![ammeter IEC](docs/gallery/svg/ammeter-iec.svg) | ![ammeter IEEE](docs/gallery/svg/ammeter-ieee.svg) | Ammeter | `ammeter("u1", (0, 0), (2, 0))` |
+| ![ohmmeter IEC](docs/gallery/svg/ohmmeter-iec.svg) | ![ohmmeter IEEE](docs/gallery/svg/ohmmeter-ieee.svg) | Ohmmeter | `ohmmeter("u1", (0, 0), (2, 0))` |
+| ![wattmeter IEC](docs/gallery/svg/wattmeter-iec.svg) | ![wattmeter IEEE](docs/gallery/svg/wattmeter-ieee.svg) | Wattmeter | `wattmeter("u1", (0, 0), (2, 0))` |
+| ![round-meter IEC](docs/gallery/svg/round-meter-iec.svg) | ![round-meter IEEE](docs/gallery/svg/round-meter-ieee.svg) | Generic meter, measurand sets the letter | `round-meter("u1", (0, 0), (2, 0), measurand: "X")` |
+
+## Switches and buttons
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![switch IEC](docs/gallery/svg/switch-iec.svg) | ![switch IEEE](docs/gallery/svg/switch-ieee.svg) | Switch, closed: true to close | `switch("u1", (0, 0), (2, 0))` |
+| ![button IEC](docs/gallery/svg/button-iec.svg) | ![button IEEE](docs/gallery/svg/button-ieee.svg) | Push button | `button("u1", (0, 0), (2, 0))` |
+| ![nobutton IEC](docs/gallery/svg/nobutton-iec.svg) | ![nobutton IEEE](docs/gallery/svg/nobutton-ieee.svg) | Normally open button | `nobutton("u1", (0, 0), (2, 0))` |
+| ![ncbutton IEC](docs/gallery/svg/ncbutton-iec.svg) | ![ncbutton IEEE](docs/gallery/svg/ncbutton-ieee.svg) | Normally closed button | `ncbutton("u1", (0, 0), (2, 0))` |
+| ![noibutton IEC](docs/gallery/svg/noibutton-iec.svg) | ![noibutton IEEE](docs/gallery/svg/noibutton-ieee.svg) | Normally open button, alternative | `noibutton("u1", (0, 0), (2, 0))` |
+| ![ncibutton IEC](docs/gallery/svg/ncibutton-iec.svg) | ![ncibutton IEEE](docs/gallery/svg/ncibutton-ieee.svg) | Normally closed button, alternative | `ncibutton("u1", (0, 0), (2, 0))` |
+| ![spdt IEC](docs/gallery/svg/spdt-iec.svg) | ![spdt IEEE](docs/gallery/svg/spdt-ieee.svg) | Single-pole double-throw switch, anchors com up down | `spdt("u1", (0, 0))` |
+| ![dpdt IEC](docs/gallery/svg/dpdt-iec.svg) | ![dpdt IEEE](docs/gallery/svg/dpdt-ieee.svg) | Double-pole double-throw switch, anchors com1 up1 down1 com2 up2 down2 | `dpdt("u1", (0, 0))` |
+| ![relay IEC](docs/gallery/svg/relay-iec.svg) | ![relay IEEE](docs/gallery/svg/relay-ieee.svg) | Relay, anchors a1 a2 com no nc | `relay("u1", (0, 0))` |
+
+## Other
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![fuse IEC](docs/gallery/svg/fuse-iec.svg) | ![fuse IEEE](docs/gallery/svg/fuse-ieee.svg) | Fuse | `fuse("u1", (0, 0), (2, 0))` |
+| ![afuse IEC](docs/gallery/svg/afuse-iec.svg) | ![afuse IEEE](docs/gallery/svg/afuse-ieee.svg) | Asymmetric fuse | `afuse("u1", (0, 0), (2, 0))` |
+| ![lamp IEC](docs/gallery/svg/lamp-iec.svg) | ![lamp IEEE](docs/gallery/svg/lamp-ieee.svg) | Lamp | `lamp("u1", (0, 0), (2, 0))` |
+| ![dcmotor IEC](docs/gallery/svg/dcmotor-iec.svg) | ![dcmotor IEEE](docs/gallery/svg/dcmotor-ieee.svg) | DC motor | `dcmotor("u1", (0, 0), (2, 0))` |
+| ![acmotor IEC](docs/gallery/svg/acmotor-iec.svg) | ![acmotor IEEE](docs/gallery/svg/acmotor-ieee.svg) | AC motor | `acmotor("u1", (0, 0), (2, 0))` |
+| ![antenna IEC](docs/gallery/svg/antenna-iec.svg) | ![antenna IEEE](docs/gallery/svg/antenna-ieee.svg) | Antenna | `antenna("u1", (0, 0))` |
+| ![circulator IEC](docs/gallery/svg/circulator-iec.svg) | ![circulator IEEE](docs/gallery/svg/circulator-ieee.svg) | Circulator | `circulator("u1", (0, 0))` |
+| ![speaker IEC](docs/gallery/svg/speaker-iec.svg) | ![speaker IEEE](docs/gallery/svg/speaker-ieee.svg) | Loudspeaker, anchors a b | `speaker("u1", (0, 0))` |
+| ![microphone IEC](docs/gallery/svg/microphone-iec.svg) | ![microphone IEEE](docs/gallery/svg/microphone-ieee.svg) | Microphone | `microphone("u1", (0, 0), (2, 0))` |
+| ![buzzer IEC](docs/gallery/svg/buzzer-iec.svg) | ![buzzer IEEE](docs/gallery/svg/buzzer-ieee.svg) | Buzzer | `buzzer("u1", (0, 0), (2, 0))` |
+| ![connector IEC](docs/gallery/svg/connector-iec.svg) | ![connector IEEE](docs/gallery/svg/connector-ieee.svg) | Pin header, anchors pin1 pin2 and so on | `connector("u1", (0, 0))` |
+
+## Integrated
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![dip IEC](docs/gallery/svg/dip-iec.svg) | ![dip IEEE](docs/gallery/svg/dip-ieee.svg) | DIP package, anchors pin1 to pinN numbered like the chip; labels maps pin numbers to names | `dip("u1", (0, 0), title: [NE555])` |
+
+## Other
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![testpoint IEC](docs/gallery/svg/testpoint-iec.svg) | ![testpoint IEEE](docs/gallery/svg/testpoint-ieee.svg) | Test point, anchor in | `testpoint("u1", (0, 0))` |
+
+## Wiring
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![wire IEC](docs/gallery/svg/wire-iec.svg) | ![wire IEEE](docs/gallery/svg/wire-ieee.svg) | Straight wire, i sets a current arrow | `wire((0, 0), (2, 0), i: $i$)` |
+| ![swire IEC](docs/gallery/svg/swire-iec.svg) | ![swire IEEE](docs/gallery/svg/swire-ieee.svg) | Right-angle wire | `swire((0, 0), (2, 1))` |
+| ![zwire IEC](docs/gallery/svg/zwire-iec.svg) | ![zwire IEEE](docs/gallery/svg/zwire-ieee.svg) | Zigzag wire | `zwire((0, 0), (2, 1))` |
+| ![node IEC](docs/gallery/svg/node-iec.svg) | ![node IEEE](docs/gallery/svg/node-ieee.svg) | Junction, fill: false for a terminal | `node("u1", (0, 0))` |
+| ![stub IEC](docs/gallery/svg/stub-iec.svg) | ![stub IEEE](docs/gallery/svg/stub-ieee.svg) | Stub, also nstub sstub estub wstub | `stub((0, 0))` |
+| ![bus IEC](docs/gallery/svg/bus-iec.svg) | ![bus IEEE](docs/gallery/svg/bus-ieee.svg) | Bus marking on a wire, bits: 8 | `wire((0, 0), (2, 0), bits: 8)` |
+| ![crossing IEC](docs/gallery/svg/crossing-iec.svg) | ![crossing IEEE](docs/gallery/svg/crossing-ieee.svg) | Crossing without connection, anchors west east north south; jump: false for a plain crossing | `crossing("u1", (0, 0))` |
+| ![socket IEC](docs/gallery/svg/socket-iec.svg) | ![socket IEEE](docs/gallery/svg/socket-ieee.svg) | IEC socket (female), anchor in | `socket("u1", (0, 0))` |
+| ![plug IEC](docs/gallery/svg/plug-iec.svg) | ![plug IEEE](docs/gallery/svg/plug-ieee.svg) | IEC plug (male), anchor in | `plug("u1", (0, 0))` |
+| ![bnc IEC](docs/gallery/svg/bnc-iec.svg) | ![bnc IEEE](docs/gallery/svg/bnc-ieee.svg) | BNC connector, anchors in shield | `bnc("u1", (0, 0))` |
