@@ -2,7 +2,7 @@
 #import "/src/deps.typ": cetz
 #import "/src/mini.typ": radiation-arrows
 #import "/src/symbols/wire.typ": wire
-#import cetz.draw: anchor, circle, line, merge-path, polygon, scope, set-style, translate
+#import cetz.draw: anchor, arc, circle, line, merge-path, polygon, scope, set-style, translate
 
 /// Diode symbol to use inside a circuit
 ///
@@ -98,7 +98,15 @@
         diode-triangle((0, 0), style)
         if style.variant == "iec" { line((-style.radius / 2, 0), (style.radius, 0)) }
         line((style.radius, style.width), (style.radius, -style.width))
-        line((style.radius + gap, style.width), (style.radius + gap, -style.width))
+        let plate-x = style.radius + gap
+        if style.variant == "ieee" {
+            // IEEE 315 capacitive indicator: curved plate bulging towards the diode, touching plate-x at the axis
+            let angle = 40deg
+            let plate-radius = style.width / calc.sin(angle)
+            arc((plate-x + plate-radius * (1 - calc.cos(angle)), style.width), radius: plate-radius, start: 180deg - angle, stop: 180deg + angle)
+        } else {
+            line((plate-x, style.width), (plate-x, -style.width))
+        }
     }
     symbol("diode", name, node, draw: draw, ..params)
 }
