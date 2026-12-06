@@ -316,6 +316,11 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![bulb IEC](docs/gallery/svg/bulb-iec.svg) | ![bulb IEEE](docs/gallery/svg/bulb-ieee.svg) | Incandescent bulb | `bulb("u1", (0, 0), (2, 0))` |
 | ![fibre IEC](docs/gallery/svg/fibre-iec.svg) | ![fibre IEEE](docs/gallery/svg/fibre-ieee.svg) | Optical fibre | `fibre("u1", (0, 0), (2, 0))` |
 | ![mzm IEC](docs/gallery/svg/mzm-iec.svg) | ![mzm IEEE](docs/gallery/svg/mzm-ieee.svg) | Mach-Zehnder modulator, electrode anchor rf | `mzm("u1", (0, 0), (2, 0))` |
+| ![spring IEC](docs/gallery/svg/spring-iec.svg) | ![spring IEEE](docs/gallery/svg/spring-ieee.svg) | Spring (mechanical compliance) | `spring("u1", (0, 0), (2, 0))` |
+| ![damper IEC](docs/gallery/svg/damper-iec.svg) | ![damper IEEE](docs/gallery/svg/damper-ieee.svg) | Damper (dashpot) | `damper("u1", (0, 0), (2, 0))` |
+| ![inerter IEC](docs/gallery/svg/inerter-iec.svg) | ![inerter IEEE](docs/gallery/svg/inerter-ieee.svg) | Inerter | `inerter("u1", (0, 0), (2, 0))` |
+| ![mass IEC](docs/gallery/svg/mass-iec.svg) | ![mass IEEE](docs/gallery/svg/mass-ieee.svg) | Mass | `mass("u1", (0, 0), (2, 0))` |
+| ![viscoelastic IEC](docs/gallery/svg/viscoelastic-iec.svg) | ![viscoelastic IEEE](docs/gallery/svg/viscoelastic-ieee.svg) | Viscoelastic element, spring and damper in parallel | `viscoelastic("u1", (0, 0), (2, 0))` |
 
 ## Sparks
 

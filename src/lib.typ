@@ -33,6 +33,7 @@
 #import "symbols/inductor.typ": inductor
 #import "symbols/lamp.typ": bulb, lamp, neonlamp
 #import "symbols/optics.typ": fibre, mzm
+#import "symbols/mechanical.typ": damper, inerter, mass, spring, viscoelastic
 #import "symbols/piezo.typ": crystal, piezo
 #import "symbols/logic.typ": ischmitt, land, lbuf, lnand, lnor, lnot, lor, lxnor, lxor, schmitt
 #import "symbols/resistor.typ": heater, ldr, potentiometer, resistor, rheostat, thermistor, varistor
