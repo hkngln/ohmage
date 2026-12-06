@@ -7,6 +7,7 @@
     igbt("ig", (0, 0))
     phototransistor("pt", (2, 0), envelope: true)
     darlington("dl", (4, 0))
+    darlington("dp", (4, -3), polarisation: "pnp")
     ujt("uj", (7, 0), base: "p")
     optocoupler("oc", (10, 0))
     hall("hl", (13, 0))
