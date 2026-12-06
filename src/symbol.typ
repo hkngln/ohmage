@@ -1,9 +1,9 @@
 #import "deps.typ": cetz
-#import "decorations.typ": current, flow, voltage
+#import "decorations.typ": decoration, resolve-decoration, flow, voltage
 #import "symbols/node.typ": node
 #import "symbols/wire.typ": wire
 #import "styles.typ": default
-#import "utils.typ": get-label-anchor, opposite-anchor
+#import "utils.typ": get-label-anchor, opposite-anchor, resolve-relative, get-full-length
 #import cetz.styles: merge
 #import cetz.draw: anchor, circle, copy-anchors, for-each-anchor, get-ctx, group, hide, move-to, on-layer, rect, scope
 
@@ -44,6 +44,9 @@
     assert(type(angle) == typst-angle, message: "rotation must an angle")
     assert(label == none or type(label) in (content, str, dictionary), message: "label must content, dictionary or string")
     assert("variant" not in params.named() or params.named().variant in ("ieee", "ansi", "iec", "alt", auto), message: "variant must be 'iec', 'ieee', 'ansi', 'alt' or auto")
+    assert(i == none or type(i) in (dictionary, content), message: "'i' parameter must be content or dictionary")
+    assert(f == none or type(f) in (dictionary, content), message: "'f' parameter must be content or dictionary")
+    assert(u == none or type(u) in (dictionary, content), message: "'u' parameter must be content or dictionary")
     assert(n in (none, "*-", "*-*", "-*", "o-*", "*-o", "o-", "-o", "o-o"), message: "nodes must be none, *-*, o-*, o-o, o-, etc.")
 
     group(name: name, ctx => {
@@ -64,13 +67,17 @@
             params-angle = cetz.vector.angle2(..nodes)
             origin = (nodes.first(), position, nodes.last())
         }
-        cetz.draw.set-origin(origin)
-        cetz.draw.rotate(params-angle)
-        ctx.insert("rotation", params-angle)
 
         // Symbol
         on-layer(1, {
             group(name: "symbol", {
+                // Origin
+                cetz.draw.set-origin(origin)
+
+                // Rotation
+                cetz.draw.rotate(params-angle)
+                ctx.insert("rotation", params-angle)
+
                 // Scaling
                 cetz.draw.scale(..style.scale)
 
@@ -83,14 +90,16 @@
         copy-anchors("symbol")
 
         // Label
+        let label-style = if label != none {
+            cetz.styles.resolve(
+                ctx.style.ohmage.at(uid, default: (label: (:))),
+                base: ctx.style.ohmage.label,
+                merge: if type(label) == dictionary { label } else { (content: label) },
+                root: "label",
+            )
+        }
         on-layer(0, {
             if label != none {
-                let label-style = cetz.styles.resolve(
-                    ctx.style.ohmage.at(uid, default: (label: (:))),
-                    base: ctx.style.ohmage.label,
-                    merge: if type(label) == dictionary { label } else { (content: label) },
-                    root: "label",
-                )
                 let anchor = get-label-anchor(params-angle)
                 let resolved-anchor = if type(label-style.anchor) == str and "south" in label-style.anchor { opposite-anchor(anchor) } else { anchor }
                 cetz.draw.content(
@@ -103,33 +112,77 @@
         })
 
         // Symbol decorations
-        if nodes.len() == 2 {
-            wire("in", "symbol.west")
-            wire("symbol.east", "out")
-
-            if i != none { current(i) }
-            if f != none { flow(f) }
-            if u != none { voltage(u, params-angle) }
-            if n != none {
-                if "*-" in n {
-                    node("", "in")
-                } else if "o-" in n {
-                    node("", "in", fill: false)
+        get-ctx(ctx => {
+            if nodes.len() == 2 {
+                wire("in", "symbol.west")
+                wire("symbol.east", "out")
+                let dir = cetz.vector.sub(..nodes.rev())
+                let as-dict(deco) = if type(deco) == dictionary { deco } else { (content: deco) }
+                // Defaults keep decorations apart: without an explicit anchor, the flow arrow takes the
+                // lead the current arrow leaves free, and the voltage goes opposite the label and current
+                let i-anchor = if i != none { resolve-decoration(ctx, as-dict(i), "current").anchor }
+                let label-on-top = label-style != none and type(label-style.anchor) == str and "north" in label-style.anchor
+                if i != none {
+                    let i = resolve-decoration(ctx, as-dict(i), "current")
+                    let mark-position = (if i.anchor.x == "west" {
+                        ("symbol.west", i.distance, "in")
+                    } else {
+                        ("symbol.east", i.distance, "out")
+                    }, (rel: dir))
+                    decoration(..mark-position, ..i, one-node: true)
                 }
-                if "-*" in n {
-                    node("", "out")
-                } else if "-o" in n {
-                    node("", "out", fill: false)
+                if f != none {
+                    let f = as-dict(f)
+                    if i-anchor != none and "anchor" not in f {
+                        f.anchor = if i-anchor.x == "west" { "north-east" } else { "north-west" }
+                    }
+                    let f = resolve-decoration(ctx, f, "flow")
+                    if f.anchor.x == "west" {
+                        flow(("symbol.west", f.distance, "in"), (rel: dir), ..f, position: -f.length)
+                    } else {
+                        flow(("symbol.east", f.distance, "out"), (rel: dir), ..f, position: 0)
+                    }
+                }
+                if u != none {
+                    let u = as-dict(u)
+                    let i-on-top = i-anchor != none and i-anchor.y == "north"
+                    if (label-on-top or i-on-top) and "anchor" not in u { u.anchor = "south-east" }
+                    let u = resolve-decoration(ctx, u, "voltage")
+                    let start = ("symbol.west", u.slip, "in")
+                    let end = ("symbol.east", u.slip, "out")
+                    let height = cetz.vector.dist(..cetz.coordinate.resolve(ctx, "symbol.north", "symbol.south").slice(1, 3))
+                    voltage(start, end, ..u, on-side: true, width: 100%, indent: u.distance + height / 2)
+                }
+                if n != none {
+                    if "*-" in n {
+                        node("", "in")
+                    } else if "o-" in n {
+                        node("", "in", fill: false)
+                    }
+                    if "-*" in n {
+                        node("", "out")
+                    } else if "-o" in n {
+                        node("", "out", fill: false)
+                    }
+                }
+            } else {
+                if u != none {
+                    let u = resolve-decoration(ctx, if type(u) == dictionary { u } else { (content: u) }, "voltage")
+                    assert(type(u.slip) != ratio, message: "'slip' cannot be ratio for symbol with one node")
+                    let start = ("symbol.west", -u.slip, (rel: (angle, 1)))
+                    let end = ("symbol.east", u.slip, (rel: (angle, 1)))
+                    let height = cetz.vector.dist(..cetz.coordinate.resolve(ctx, "symbol.north", "symbol.south").slice(1, 3))
+                    voltage(start, end, ..u, on-side: true, width: 100%, indent: u.distance + height / 2)
                 }
             }
-        }
+        })
 
         // Bringing back the current style
         cetz.draw.set-style(..keep-style)
     })
 
-    // Show symbol anchors in debug mode
     get-ctx(ctx => {
+        // Show symbol anchors in debug mode
         let debug = if debug == none { ctx.style.ohmage.debug.enabled } else { debug }
         if (debug) {
             on-layer(1, ctx => {
@@ -140,10 +193,9 @@
                 })
             })
         }
+        // Set previous coordinate
+        move-to(cetz.coordinate.resolve(ctx, ..params.pos()).last())
     })
-
-    // Set previous coordinate
-    move-to(params.pos().last())
 }
 
 // TODO: update this to more modern and resilient function (with "wirein" and "wireout" anchors)
