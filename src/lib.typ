@@ -56,3 +56,4 @@
 #import "symbols/integrated/tgate.typ": tgate
 #import "symbols/integrated/display.typ": sevenseg
 #import "symbols/connector.typ": bnc, crossing, plug, socket
+#import "symbols/bipoles.typ": cpe, ecapacitor, generic, memristor, norator, nullator, open, sgeneric, short, tgeneric, xgeneric
