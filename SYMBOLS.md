@@ -68,7 +68,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![pmosd IEC](docs/gallery/svg/pmosd-iec.svg) | ![pmosd IEEE](docs/gallery/svg/pmosd-ieee.svg) | P-channel depletion MOSFET | `pmosd("u1", (0, 0))` |
 | ![njfet IEC](docs/gallery/svg/njfet-iec.svg) | ![njfet IEEE](docs/gallery/svg/njfet-ieee.svg) | N-channel JFET, anchors g d s | `njfet("u1", (0, 0))` |
 | ![pjfet IEC](docs/gallery/svg/pjfet-iec.svg) | ![pjfet IEEE](docs/gallery/svg/pjfet-ieee.svg) | P-channel JFET, anchors g d s | `pjfet("u1", (0, 0))` |
-| ![igbt IEC](docs/gallery/svg/igbt-iec.svg) | ![igbt IEEE](docs/gallery/svg/igbt-ieee.svg) | IGBT, anchors g c e | `igbt("u1", (0, 0))` |
+| ![igbt IEC](docs/gallery/svg/igbt-iec.svg) | ![igbt IEEE](docs/gallery/svg/igbt-ieee.svg) | IGBT, anchors gate (g), collector (c), emitter (e) | `igbt("u1", (0, 0))` |
 | ![phototransistor IEC](docs/gallery/svg/phototransistor-iec.svg) | ![phototransistor IEEE](docs/gallery/svg/phototransistor-ieee.svg) | Phototransistor, anchors b c e | `phototransistor("u1", (0, 0))` |
 | ![darlington IEC](docs/gallery/svg/darlington-iec.svg) | ![darlington IEEE](docs/gallery/svg/darlington-ieee.svg) | Darlington pair, anchors b c e | `darlington("u1", (0, 0))` |
 | ![ujt IEC](docs/gallery/svg/ujt-iec.svg) | ![ujt IEEE](docs/gallery/svg/ujt-ieee.svg) | Unijunction transistor, anchors e b1 b2 | `ujt("u1", (0, 0))` |
