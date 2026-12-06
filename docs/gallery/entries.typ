@@ -96,6 +96,8 @@
     ("lxnor", "Logic gates", "XNOR", lxnor("x", a)),
     ("lnot", "Logic gates", "NOT", lnot("x", a)),
     ("lbuf", "Logic gates", "Buffer", lbuf("x", a)),
+    ("schmitt", "Logic gates", "Schmitt trigger", schmitt("x", a)),
+    ("ischmitt", "Logic gates", "Inverting Schmitt trigger", ischmitt("x", a)),
     ("voltmeter", "Instruments", "Voltmeter", voltmeter("x", a, b)),
     ("ammeter", "Instruments", "Ammeter", ammeter("x", a, b)),
     ("ohmmeter", "Instruments", "Ohmmeter", ohmmeter("x", a, b)),

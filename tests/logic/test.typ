@@ -13,6 +13,9 @@
     // buffer, both spellings (#250)
     lbuf("g6", (7.5, 0))
     lnot("g7", (9, 0), invert: false)
+    // Schmitt triggers (#28)
+    schmitt("g8", (10.5, 0))
+    ischmitt("g9", (12, 0))
 
     cetz.draw.set-style(ohmage: (variant: "ieee"))
     land("g1", (0, -2))
