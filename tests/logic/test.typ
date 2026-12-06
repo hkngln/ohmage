@@ -67,7 +67,7 @@
 
 // Test the tri-state buffer in both styles
 #test({
-    import ohmage: *
+    import lib: *
     ltristate("t", (0, 0))
     wire("t.en", (rel: (0, 0.3)))
     ltristate("u", (2.5, 0), variant: "ieee", invert: true)
