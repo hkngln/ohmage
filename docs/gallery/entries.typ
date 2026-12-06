@@ -171,6 +171,7 @@
     ("qfp", "Integrated", "QFP package, pins a multiple of 4 numbered counterclockwise from pin1 by the cut corner; labels maps pin numbers to names", qfp("x", a, pins: 8)),
     ("testpoint", "Other", "Test point, anchor in", testpoint("x", a)),
     ("wire", "Wiring", "Straight wire, i sets a current arrow", wire(a, b, i: $i$)),
+    ("wire-label", "Wiring", "Wire with a label beside it, label sets the text", wire(a, b, label: $V_"in"$)),
     ("swire", "Wiring", "Right-angle wire", swire(a, (2, 1))),
     ("zwire", "Wiring", "Zigzag wire", zwire(a, (2, 1))),
     ("node", "Wiring", "Junction, fill: false for a terminal", node("x", a)),

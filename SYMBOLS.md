@@ -249,6 +249,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | IEC | IEEE | Description | Usage |
 | :-: | :-: | --- | --- |
 | ![wire IEC](docs/gallery/svg/wire-iec.svg) | ![wire IEEE](docs/gallery/svg/wire-ieee.svg) | Straight wire, i sets a current arrow | `wire((0, 0), (2, 0), i: $i$)` |
+| ![wire-label IEC](docs/gallery/svg/wire-label-iec.svg) | ![wire-label IEEE](docs/gallery/svg/wire-label-ieee.svg) | Wire with a label beside it, label sets the text | `wire((0, 0), (2, 0), label: $V_"in"$)` |
 | ![swire IEC](docs/gallery/svg/swire-iec.svg) | ![swire IEEE](docs/gallery/svg/swire-ieee.svg) | Right-angle wire | `swire((0, 0), (2, 1))` |
 | ![zwire IEC](docs/gallery/svg/zwire-iec.svg) | ![zwire IEEE](docs/gallery/svg/zwire-ieee.svg) | Zigzag wire | `zwire((0, 0), (2, 1))` |
 | ![node IEC](docs/gallery/svg/node-iec.svg) | ![node IEEE](docs/gallery/svg/node-ieee.svg) | Junction, fill: false for a terminal | `node("u1", (0, 0))` |
