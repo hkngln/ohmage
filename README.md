@@ -39,7 +39,7 @@ Every symbol takes a name and one or two points. Two-point symbols such as resis
 
 ## What's in it
 
-Over 110 symbols: passives and sensors, diodes and thyristors, BJTs, IGBTs, MOSFETs and JFETs, optocouplers, sources and grounds, op-amps, ADCs and DACs, logic gates, flip-flops, adders, multiplexers, counters and other digital blocks, relays, switches, meters and audio parts. The [symbol catalog](https://github.com/hkngln/ohmage/blob/v26.12.5/SYMBOLS.md) shows each one in IEC and IEEE style next to the code that draws it. If something is missing, you can build your own symbol with `symbol` and `interface`, the same way the built-in ones are made in [`src/symbols`](https://github.com/hkngln/ohmage/tree/v26.12.5/src/symbols).
+Over 110 symbols: passives and sensors, diodes and thyristors, BJTs, IGBTs, MOSFETs and JFETs, optocouplers, sources and grounds, op-amps, ADCs and DACs, logic gates, flip-flops, adders, multiplexers, counters and other digital blocks, relays, switches, meters and audio parts. The [symbol catalog](https://github.com/hkngln/ohmage/blob/v26.12.5/SYMBOLS.md) shows each one in IEC and IEEE style next to the code that draws it. If something is missing, you can build your own symbol with `symbol` and `interface`, the same way the built-in ones are made in [`src/symbols`](https://github.com/hkngln/ohmage/tree/v26.12.5/src/symbols); the [custom symbols guide](https://github.com/hkngln/ohmage/blob/main/docs/custom-symbols.md) walks through it.
 
 ## Contributing
 
