@@ -3,7 +3,7 @@
 #import "entries.typ": entries
 
 // White background so the SVGs stay readable in GitHub dark mode
-#set page(width: auto, height: auto, margin: 8pt, fill: white)
+#set page(width: auto, height: auto, margin: 14pt, fill: white)
 
 #let name = sys.inputs.at("name")
 #let found = entries.filter(entry => entry.at(0) == name)
