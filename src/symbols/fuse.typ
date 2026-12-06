@@ -30,15 +30,17 @@
 
 #let afuse(name, node, ..params) = fuse(name, node, ..params, asymmetric: true)
 
-/// Wiggly fuse (ANSI/IEEE style): an S-shaped wire between two open terminals
+/// Wiggly fuse (ANSI/IEEE style): one full sine period of wire across the fuse width
 #let wfuse(name, node, ..params) = {
     let draw(ctx, position, style) = {
         let hw = style.width / 2
-        let r = hw / 2
-        interface((-hw, -r), (hw, r), io: position.len() < 2)
-        cetz.draw.arc((-hw, 0), start: 180deg, stop: 0deg, radius: r, stroke: style.stroke)
-        cetz.draw.arc((0, 0), start: 180deg, stop: 360deg, radius: r, stroke: style.stroke)
-        for x in (-hw, hw) { circle((x, 0), radius: 0.05, fill: white, stroke: style.stroke) }
+        let amp = style.height / 2
+        interface((-hw, -amp), (hw, amp), io: position.len() < 2)
+        let points = range(41).map(k => {
+            let t = k / 40
+            (-hw + 2 * hw * t, amp * calc.sin(2 * calc.pi * t))
+        })
+        line(..points, stroke: style.stroke)
     }
     symbol("fuse", name, node, draw: draw, ..params)
 }

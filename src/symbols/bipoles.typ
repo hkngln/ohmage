@@ -37,28 +37,36 @@
 /// Memristor: a box holding a square-wave path, with a solid band at the `out` end
 #let memristor(name, node, ..params) = {
     let draw(ctx, position, style) = {
-        let (hw, hh) = (0.6, 0.225)
-        let wave = 0.5 * hh
+        // Resistor body; the band marks the `out` end
+        let (hw, hh) = (style.width / 2, style.height / 2)
+        let band = 0.8 * hw
+        let amp = 0.45 * hh
         interface((-hw, -hh), (hw, hh), io: position.len() < 2)
         set-style(stroke: style.stroke)
         rect((-hw, -hh), (hw, hh), fill: style.fill)
+        // Two square-wave periods between the `in` edge and the band
+        let x(t) = -hw + (band + hw) * t
         line(
-            (-hw, 0), (-0.72 * hw, 0), (-0.72 * hw, wave), (-0.35 * hw, wave), (-0.35 * hw, -wave),
-            (0.05 * hw, -wave), (0.05 * hw, wave), (0.42 * hw, wave), (0.42 * hw, 0), (0.8 * hw, 0),
+            (-hw, 0), (x(0.15), 0), (x(0.15), amp), (x(0.32), amp), (x(0.32), -amp), (x(0.49), -amp),
+            (x(0.49), amp), (x(0.66), amp), (x(0.66), -amp), (x(0.83), -amp), (x(0.83), 0), (band, 0),
         )
-        rect((0.7 * hw, -hh), (hw, hh), fill: black)
+        rect((band, -hh), (hw, hh), fill: cetz.util.resolve-stroke(style.stroke).paint)
     }
     symbol("resistor", name, node, draw: draw, ..params)
 }
 
-/// Constant phase element: two nested chevrons pointing to `out`
+/// Constant phase element: two parallel chevron plates pointing to `out`, like a capacitor
+/// whose plates are bent
 #let cpe(name, node, ..params) = {
     let draw(ctx, position, style) = {
-        let (hw, hh) = (0.25, 0.3)
+        let (hw, hh, depth) = (0.22, 0.32, 0.16)
         interface((-hw, -hh), (hw, hh), io: position.len() < 2)
         set-style(stroke: style.stroke)
-        line((-hw, hh), (0, 0), (-hw, -hh), (0, -hh), (hw, 0), (0, hh), close: true, fill: style.fill)
-        line((-hw, 0), (0, 0))
+        // Each plate's vertex is where its lead meets it
+        let plate(x) = line((x - depth, hh), (x, 0), (x - depth, -hh))
+        plate(-0.04)
+        plate(hw)
+        line((-hw, 0), (-0.04, 0))
     }
     symbol("resistor", name, node, draw: draw, ..params)
 }
