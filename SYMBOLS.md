@@ -41,6 +41,17 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![ldr IEC](docs/gallery/svg/ldr-iec.svg) | ![ldr IEEE](docs/gallery/svg/ldr-ieee.svg) | Light-dependent resistor | `ldr("u1", (0, 0), (2, 0))` |
 | ![thermistor IEC](docs/gallery/svg/thermistor-iec.svg) | ![thermistor IEEE](docs/gallery/svg/thermistor-ieee.svg) | Thermistor | `thermistor("u1", (0, 0), (2, 0))` |
 | ![varistor IEC](docs/gallery/svg/varistor-iec.svg) | ![varistor IEEE](docs/gallery/svg/varistor-ieee.svg) | Varistor | `varistor("u1", (0, 0), (2, 0))` |
+| ![generic IEC](docs/gallery/svg/generic-iec.svg) | ![generic IEEE](docs/gallery/svg/generic-ieee.svg) | Generic impedance | `generic("u1", (0, 0), (2, 0))` |
+| ![tgeneric IEC](docs/gallery/svg/tgeneric-iec.svg) | ![tgeneric IEEE](docs/gallery/svg/tgeneric-ieee.svg) | Tunable generic impedance | `tgeneric("u1", (0, 0), (2, 0))` |
+| ![sgeneric IEC](docs/gallery/svg/sgeneric-iec.svg) | ![sgeneric IEEE](docs/gallery/svg/sgeneric-ieee.svg) | Slashed generic impedance | `sgeneric("u1", (0, 0), (2, 0))` |
+| ![xgeneric IEC](docs/gallery/svg/xgeneric-iec.svg) | ![xgeneric IEEE](docs/gallery/svg/xgeneric-ieee.svg) | Crossed generic impedance | `xgeneric("u1", (0, 0), (2, 0))` |
+| ![memristor IEC](docs/gallery/svg/memristor-iec.svg) | ![memristor IEEE](docs/gallery/svg/memristor-ieee.svg) | Memristor | `memristor("u1", (0, 0), (2, 0))` |
+| ![cpe IEC](docs/gallery/svg/cpe-iec.svg) | ![cpe IEEE](docs/gallery/svg/cpe-ieee.svg) | Constant phase element | `cpe("u1", (0, 0), (2, 0))` |
+| ![ecapacitor IEC](docs/gallery/svg/ecapacitor-iec.svg) | ![ecapacitor IEEE](docs/gallery/svg/ecapacitor-ieee.svg) | Electrolytic capacitor, rectangular style | `ecapacitor("u1", (0, 0), (2, 0))` |
+| ![nullator IEC](docs/gallery/svg/nullator-iec.svg) | ![nullator IEEE](docs/gallery/svg/nullator-ieee.svg) | Nullator | `nullator("u1", (0, 0), (2, 0))` |
+| ![norator IEC](docs/gallery/svg/norator-iec.svg) | ![norator IEEE](docs/gallery/svg/norator-ieee.svg) | Norator | `norator("u1", (0, 0), (2, 0))` |
+| ![short IEC](docs/gallery/svg/short-iec.svg) | ![short IEEE](docs/gallery/svg/short-ieee.svg) | Short circuit | `short("u1", (0, 0), (2, 0))` |
+| ![open IEC](docs/gallery/svg/open-iec.svg) | ![open IEEE](docs/gallery/svg/open-ieee.svg) | Open circuit | `open("u1", (0, 0), (2, 0))` |
 
 ## Semiconductors
 
