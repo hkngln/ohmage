@@ -27,3 +27,10 @@
     resistor("v1", (0, 0), (2, 0), u: (content: $u_1$, shape: "straight"))
     resistor("v2", (0, 2), (2, 2), u: (content: $u_2$, shape: "curved"))
 })
+// Test the polarity-sign convention for voltages
+#test({
+    import ohmage: *
+    resistor("a", (0, 0), (3, 0), label: $R$, u: (content: $v$, shape: "signs"))
+    resistor("b", (4, 0), (4, -3), u: (content: $v_2$, shape: "signs", invert: true))
+    voltage((0, -2), (3, -2), content: $u$, shape: "signs")
+})
