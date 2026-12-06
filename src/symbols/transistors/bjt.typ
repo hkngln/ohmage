@@ -35,6 +35,10 @@
         let gate-end = (to: input, rel: (-0.35, 0))
         anchor("b", if envelope { (-style.radius, 0) } else if gate { gate-end } else { input })
         if gate { anchor("g", "b") }
+        // Long names for the terminals: gate (IGBT), collector, emitter
+        if gate { anchor("gate", "b") }
+        anchor("collector", "c")
+        anchor("emitter", "e")
 
         set-style(stroke: style.stroke)
         if envelope {

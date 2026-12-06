@@ -45,7 +45,7 @@
     ("pmosd", "Semiconductors", "P-channel depletion MOSFET", pmosd("x", a)),
     ("njfet", "Semiconductors", "N-channel JFET, anchors g d s", njfet("x", a)),
     ("pjfet", "Semiconductors", "P-channel JFET, anchors g d s", pjfet("x", a)),
-    ("igbt", "Semiconductors", "IGBT, anchors g c e", igbt("x", a)),
+    ("igbt", "Semiconductors", "IGBT, anchors gate (g), collector (c), emitter (e)", igbt("x", a)),
     ("phototransistor", "Semiconductors", "Phototransistor, anchors b c e", phototransistor("x", a)),
     ("darlington", "Semiconductors", "Darlington pair, anchors b c e", darlington("x", a)),
     ("ujt", "Semiconductors", "Unijunction transistor, anchors e b1 b2", ujt("x", a)),
