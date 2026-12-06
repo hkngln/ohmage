@@ -215,3 +215,8 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![zwire IEC](docs/gallery/svg/zwire-iec.svg) | ![zwire IEEE](docs/gallery/svg/zwire-ieee.svg) | Zigzag wire | `zwire((0, 0), (2, 1))` |
 | ![node IEC](docs/gallery/svg/node-iec.svg) | ![node IEEE](docs/gallery/svg/node-ieee.svg) | Junction, fill: false for a terminal | `node("u1", (0, 0))` |
 | ![stub IEC](docs/gallery/svg/stub-iec.svg) | ![stub IEEE](docs/gallery/svg/stub-ieee.svg) | Stub, also nstub sstub estub wstub | `stub((0, 0))` |
+| ![bus IEC](docs/gallery/svg/bus-iec.svg) | ![bus IEEE](docs/gallery/svg/bus-ieee.svg) | Bus marking on a wire, bits: 8 | `wire((0, 0), (2, 0), bits: 8)` |
+| ![crossing IEC](docs/gallery/svg/crossing-iec.svg) | ![crossing IEEE](docs/gallery/svg/crossing-ieee.svg) | Crossing without connection, anchors west east north south; jump: false for a plain crossing | `crossing("u1", (0, 0))` |
+| ![socket IEC](docs/gallery/svg/socket-iec.svg) | ![socket IEEE](docs/gallery/svg/socket-ieee.svg) | IEC socket (female), anchor in | `socket("u1", (0, 0))` |
+| ![plug IEC](docs/gallery/svg/plug-iec.svg) | ![plug IEEE](docs/gallery/svg/plug-ieee.svg) | IEC plug (male), anchor in | `plug("u1", (0, 0))` |
+| ![bnc IEC](docs/gallery/svg/bnc-iec.svg) | ![bnc IEEE](docs/gallery/svg/bnc-ieee.svg) | BNC connector, anchors in shield | `bnc("u1", (0, 0))` |

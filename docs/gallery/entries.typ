@@ -147,4 +147,9 @@
     ("zwire", "Wiring", "Zigzag wire", zwire(a, (2, 1))),
     ("node", "Wiring", "Junction, fill: false for a terminal", node("x", a)),
     ("stub", "Wiring", "Stub, also nstub sstub estub wstub", stub(a)),
+    ("bus", "Wiring", "Bus marking on a wire, bits: 8", wire(a, b, bits: 8)),
+    ("crossing", "Wiring", "Crossing without connection, anchors west east north south; jump: false for a plain crossing", crossing("x", a)),
+    ("socket", "Wiring", "IEC socket (female), anchor in", socket("x", a)),
+    ("plug", "Wiring", "IEC plug (male), anchor in", plug("x", a)),
+    ("bnc", "Wiring", "BNC connector, anchors in shield", bnc("x", a)),
 )
