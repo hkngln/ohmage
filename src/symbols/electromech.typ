@@ -1,7 +1,7 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
 #import "/src/symbols/integrated/digital.typ": dblock
-#import cetz.draw: anchor, arc, circle, group, hide, line, rect, set-origin, set-style
+#import cetz.draw: anchor, arc, circle, group, line, rect, set-origin, set-style
 
 // Contacts of a single-pole double-throw switch, shared by spdt, dpdt and relay
 #let spdt-geometry(style) = (half-w: style.width * 0.55, half-h: style.width * 0.35)
@@ -37,8 +37,6 @@
 /// Anchors: `com1`, `up1`, `down1` for the top pole and `com2`, `up2`, `down2` for the bottom one.
 #let dpdt(name, node, throw: "up", ..params) = group(name: name, {
     set-origin(node)
-    // shortcut: nested symbols don't size the canvas on their own, so reserve the full extent explicitly
-    hide(rect((-0.55, -0.95), (0.55, 0.95)))
     spdt("p1", (0, 0.55), throw: throw, ..params)
     spdt("p2", (0, -0.55), throw: throw, ..params)
     line("p1.blade.50%", "p2.blade.50%", stroke: (dash: "dashed", thickness: 0.4pt))
@@ -50,7 +48,6 @@
 /// Relay: a coil (anchors `a1`, `a2`) driving a changeover contact (anchors `com`, `no`, `nc`)
 #let relay(name, node, ..params) = group(name: name, ctx => {
     set-origin(node)
-    hide(rect((-1.15, -0.85), (0.65, 0.85)))
     let stroke = cetz.util.resolve-stroke(ctx.style.ohmage.wire.stroke)
     rect((-1.05, -0.4), (-0.6, 0.4), stroke: stroke, name: "coil")
     line((-0.825, 0.4), (-0.825, 0.75))
