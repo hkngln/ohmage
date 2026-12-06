@@ -50,3 +50,4 @@
 #import "symbols/optocoupler.typ": optocoupler
 #import "symbols/hall.typ": hall
 #import "symbols/electromech.typ": buzzer, connector, dpdt, microphone, relay, speaker, spdt, testpoint
+#import "symbols/power.typ": acac, acdc, dcac, dcdc, power-converter
