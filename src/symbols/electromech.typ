@@ -50,12 +50,13 @@
 /// Relay: a coil (anchors `a1`, `a2`) driving a changeover contact (anchors `com`, `no`, `nc`)
 #let relay(name, node, ..params) = group(name: name, ctx => {
     set-origin(node)
-    hide(rect((-1.15, -0.85), (0.85, 0.85)))
+    hide(rect((-1.15, -0.85), (0.65, 0.85)))
     let stroke = cetz.util.resolve-stroke(ctx.style.ohmage.wire.stroke)
     rect((-1.05, -0.4), (-0.6, 0.4), stroke: stroke, name: "coil")
     line((-0.825, 0.4), (-0.825, 0.75))
     line((-0.825, -0.4), (-0.825, -0.75))
-    spdt("k", (0.3, 0), throw: "down", ..params)
+    // Contact stands upright beside the coil (common at the bottom, NO and NC on top), as in IEC drawings
+    spdt("k", (0.1, 0), throw: "down", angle: 90deg, ..params)
     // Mechanical link: horizontal from the coil, meeting the blade at an angle at its middle
     line(("coil.east", "|-", "k.blade.50%"), "k.blade.50%", stroke: (dash: "dashed", thickness: 0.4pt))
     anchor("a1", (-0.825, 0.75))
