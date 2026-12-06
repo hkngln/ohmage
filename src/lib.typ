@@ -14,6 +14,9 @@
 // Export core
 #import "symbol.typ": interface, symbol
 
+// Export prebuilt subcircuits as the `sparks` module
+#import "sparks.typ"
+
 // Export symbols
 #import "symbols/antenna.typ": antenna
 #import "symbols/transformer.typ": transformer
