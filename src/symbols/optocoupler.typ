@@ -13,14 +13,15 @@
 #let optocoupler(name, node, ..params) = group(name: name, ctx => {
     set-origin(node)
     // The dashed package outline also reserves the canvas space the nested symbols don't claim
-    rect((-1.25, -1), (1.25, 1), stroke: (dash: "dashed", thickness: 0.4pt))
-    diode("d", (-0.8, 0.6), (-0.8, -0.6), ..params)
-    bjt("q", (0.55, 0), ..params)
+    rect((-1.45, -1), (1.7, 1), stroke: (dash: "dashed", thickness: 0.4pt))
+    diode("d", (-0.95, 0.6), (-0.95, -0.6), ..params)
+    // The transistor's base bar sits at x = 0.17; the light arrows stop short of it
+    bjt("q", (0.85, 0), ..params)
 
-    // Light from the diode to the transistor
+    // Light from the diode to the transistor, clear of both
     let paint = cetz.util.resolve-stroke(ctx.style.ohmage.arrow.stroke).paint
-    for dy in (0.12, -0.12) {
-        line((-0.45, dy), (0.05, dy), mark: (end: "straight", fill: paint, scale: 0.5), stroke: ctx.style.ohmage.arrow.stroke)
+    for dy in (0.13, -0.13) {
+        line((-0.55, dy), (0.03, dy), mark: (end: ">", fill: paint, stroke: 0pt, scale: 0.7), stroke: ctx.style.ohmage.arrow.stroke)
     }
 
     anchor("a", "d.in")

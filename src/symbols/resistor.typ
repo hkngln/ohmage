@@ -57,8 +57,8 @@
             adjustable-arrow((0, style.height / 2))
         }
         if photo {
-            // Arrow tips stop just above the body
-            radiation-arrows((-style.width * 0.05, style.height / 2 + 0.28), reversed: true)
+            // Radiation arrows end 0.42 units down-left of their origin (-120deg, 12pt); keep the tips 0.12 above the body
+            radiation-arrows((0.06, style.height / 2 + 0.49), reversed: true)
         }
         if marking != none {
             content((-style.width / 2, -style.height / 2), text(size: 0.8em, marking), anchor: "north-east", padding: 0.05)
