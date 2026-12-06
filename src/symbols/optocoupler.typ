@@ -16,7 +16,8 @@
     rect((-1.45, -1), (1.7, 1), stroke: (dash: "dashed", thickness: 0.4pt))
     diode("d", (-0.95, 0.6), (-0.95, -0.6), ..params)
     // The transistor's base bar sits at x = 0.17; the light arrows stop short of it
-    bjt("q", (0.85, 0), ..params)
+    // No base lead: the light arrows take that place
+    bjt("q", (0.85, 0), base-lead: false, ..params)
 
     // Light from the diode to the transistor, clear of both
     let paint = cetz.util.resolve-stroke(ctx.style.ohmage.arrow.stroke).paint
