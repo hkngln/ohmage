@@ -410,6 +410,13 @@
         radius: 0.35,
         distance: 0.45,
     ),
+    power-converter: (
+        variant: auto,
+        scale: auto,
+        stroke: auto,
+        fill: auto,
+        size: 1,
+    ),
     converter: (
         variant: auto,
         scale: auto,
