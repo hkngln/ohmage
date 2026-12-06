@@ -55,3 +55,4 @@
 #import "symbols/oscillator.typ": oscillator, vco, xosc
 #import "symbols/integrated/tgate.typ": tgate
 #import "symbols/integrated/display.typ": sevenseg
+#import "symbols/connector.typ": bnc, crossing, plug, socket
