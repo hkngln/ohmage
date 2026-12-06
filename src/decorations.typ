@@ -182,7 +182,7 @@
         style.position = get-full-length(cetz.vector.dist(..nodes), resolve-relative(ctx, style.position))
         pos.at(0) = add(nodes.at(0), scale(dir, style.position - style.width / 2))
         pos.at(1) = add(nodes.at(0), scale(dir, style.position + style.width / 2))
-        if on-side or style.shape == "curved" {
+        if on-side or style.shape in ("curved", "signs") {
             pos.at(0) = add(pos.at(0), scale(orth, (style.indent + offset) * style.side))
             pos.at(1) = add(pos.at(1), scale(orth, (style.indent + offset) * style.side))
         }
@@ -191,8 +191,14 @@
         } else if (style.shape == "straight") {
             style.amplitude = 0
             decoration(..pos, ..style)
+        } else if (style.shape == "signs") {
+            // Polarity signs at both ends (+ at the start unless inverted) and the label between them
+            let (plus, minus) = if style.invert { (pos.at(1), pos.at(0)) } else { (pos.at(0), pos.at(1)) }
+            content(plus, $+$)
+            content(minus, $-$)
+            content((pos.at(0), 50%, pos.at(1)), style.content)
         } else {
-            panic("Only 'curved' and 'straight' variants are supported for voltage arrows")
+            panic("voltage shape must be 'curved', 'straight' or 'signs'")
         }
     })
 }
