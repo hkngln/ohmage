@@ -284,6 +284,24 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![twoport IEC](docs/gallery/svg/twoport-iec.svg) | ![twoport IEEE](docs/gallery/svg/twoport-ieee.svg) | Two-port network, body sets the text | `twoport("u1", (0, 0), (2, 0), body: $H(s)$)` |
 | ![fourport IEC](docs/gallery/svg/fourport-iec.svg) | ![fourport IEEE](docs/gallery/svg/fourport-ieee.svg) | Four-port network, anchors port1 to port4 | `fourport("u1", (0, 0))` |
 
+## RF
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![microstrip IEC](docs/gallery/svg/microstrip-iec.svg) | ![microstrip IEEE](docs/gallery/svg/microstrip-ieee.svg) | Microstrip line | `microstrip("u1", (0, 0), (2, 0))` |
+| ![mstub IEC](docs/gallery/svg/mstub-iec.svg) | ![mstub IEEE](docs/gallery/svg/mstub-ieee.svg) | Microstrip stub, kind open short or radial | `mstub("u1", (0, 0), kind: "radial")` |
+| ![rfport IEC](docs/gallery/svg/rfport-iec.svg) | ![rfport IEEE](docs/gallery/svg/rfport-ieee.svg) | RF port terminal, anchor in | `rfport("u1", (0, 0))` |
+| ![match IEC](docs/gallery/svg/match-iec.svg) | ![match IEEE](docs/gallery/svg/match-ieee.svg) | Matching network | `match("u1", (0, 0), (2, 0))` |
+| ![wilkinson IEC](docs/gallery/svg/wilkinson-iec.svg) | ![wilkinson IEEE](docs/gallery/svg/wilkinson-ieee.svg) | Wilkinson divider, anchors in out1 out2 | `wilkinson("u1", (0, 0))` |
+| ![splitter IEC](docs/gallery/svg/splitter-iec.svg) | ![splitter IEEE](docs/gallery/svg/splitter-ieee.svg) | Power splitter, anchors in out1 out2 | `splitter("u1", (0, 0))` |
+| ![coupler IEC](docs/gallery/svg/coupler-iec.svg) | ![coupler IEEE](docs/gallery/svg/coupler-ieee.svg) | Directional coupler, anchors port1 to port4 | `coupler("u1", (0, 0))` |
+| ![biast IEC](docs/gallery/svg/biast-iec.svg) | ![biast IEEE](docs/gallery/svg/biast-ieee.svg) | Bias tee, anchors in out dc | `biast("u1", (0, 0))` |
+| ![detector IEC](docs/gallery/svg/detector-iec.svg) | ![detector IEEE](docs/gallery/svg/detector-ieee.svg) | RF detector | `detector("u1", (0, 0), (2, 0))` |
+| ![swrmeter IEC](docs/gallery/svg/swrmeter-iec.svg) | ![swrmeter IEEE](docs/gallery/svg/swrmeter-ieee.svg) | SWR meter | `swrmeter("u1", (0, 0), (2, 0))` |
+| ![dipole IEC](docs/gallery/svg/dipole-iec.svg) | ![dipole IEEE](docs/gallery/svg/dipole-ieee.svg) | Dipole antenna, feed anchors a b | `dipole("u1", (0, 0))` |
+| ![loop-antenna IEC](docs/gallery/svg/loop-antenna-iec.svg) | ![loop-antenna IEEE](docs/gallery/svg/loop-antenna-ieee.svg) | Loop antenna, feed anchors a b | `loop-antenna("u1", (0, 0))` |
+| ![waves IEC](docs/gallery/svg/waves-iec.svg) | ![waves IEEE](docs/gallery/svg/waves-ieee.svg) | Radiated waves | `waves("u1", (0, 0))` |
+
 ## Sparks
 
 | IEC | IEEE | Description | Usage |
