@@ -53,6 +53,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![diac IEC](docs/gallery/svg/diac-iec.svg) | ![diac IEEE](docs/gallery/svg/diac-ieee.svg) | DIAC | `diac("u1", (0, 0), (2, 0))` |
 | ![triac IEC](docs/gallery/svg/triac-iec.svg) | ![triac IEEE](docs/gallery/svg/triac-ieee.svg) | TRIAC, gate anchor gate | `triac("u1", (0, 0), (2, 0))` |
 | ![scr IEC](docs/gallery/svg/scr-iec.svg) | ![scr IEEE](docs/gallery/svg/scr-ieee.svg) | SCR (thyristor), gate anchor gate | `scr("u1", (0, 0), (2, 0))` |
+| ![scr-anode IEC](docs/gallery/svg/scr-anode-iec.svg) | ![scr-anode IEEE](docs/gallery/svg/scr-anode-ieee.svg) | SCR with gate: anode (N-gate thyristor) | `scr("u1", (0, 0), (2, 0), gate: "anode")` |
 | ![npn IEC](docs/gallery/svg/npn-iec.svg) | ![npn IEEE](docs/gallery/svg/npn-ieee.svg) | NPN transistor, anchors b c e | `npn("u1", (0, 0))` |
 | ![pnp IEC](docs/gallery/svg/pnp-iec.svg) | ![pnp IEEE](docs/gallery/svg/pnp-ieee.svg) | PNP transistor, anchors b c e | `pnp("u1", (0, 0))` |
 | ![nmos IEC](docs/gallery/svg/nmos-iec.svg) | ![nmos IEEE](docs/gallery/svg/nmos-ieee.svg) | N-channel MOSFET, anchors gl d s | `nmos("u1", (0, 0))` |
