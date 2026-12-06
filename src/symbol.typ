@@ -83,7 +83,15 @@
 
                 // Symbol's draw function
                 draw(ctx, nodes, style)
-                copy-anchors("bounds")
+                // A negative scale mirrors the bounds rectangle with the drawing, which would leave
+                // "north" at the bottom; swap the names back so they keep meaning the visible side
+                let flip(name) = {
+                    let name = if style.scale.y < 0 { name.replace("north", "N").replace("south", "north").replace("N", "south") } else { name }
+                    if style.scale.x < 0 { name.replace("east", "E").replace("west", "east").replace("E", "west") } else { name }
+                }
+                for side in ("center", "north", "south", "east", "west", "north-east", "north-west", "south-east", "south-west") {
+                    anchor(flip(side), "bounds." + side)
+                }
             })
         })
 

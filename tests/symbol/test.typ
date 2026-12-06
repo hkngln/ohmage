@@ -67,3 +67,13 @@
     import ohmage: *
     resistor("r1", (0, 0), (3, 3), f: (content: $f_1$, distance: 1, label-distance: -1, invert: true, anchor: "south"))
 })
+
+// Test mirrored symbols: bounds anchors keep naming the visible side
+#test({
+    import ohmage: *
+    npn("a", (0, 0), scale: (x: 1, y: -1), label: "A")
+    wire("a.north", (rel: (0, 0.3)))
+    diode("d", (2, 0), (4, 0), scale: (x: 1, y: -1), label: "D")
+    npn("b", (6, 0), scale: (x: -1, y: 1), label: "B")
+    wire("b.east", (rel: (0.3, 0)))
+})
