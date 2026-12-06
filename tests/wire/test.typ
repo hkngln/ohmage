@@ -26,3 +26,16 @@
     wire((0, 0), (3, 2), i: (content: $i_1$))
     resistor("r1", (0, 0), (4, 0))
 })
+
+// Test automatic junction dots
+#set page(margin: 4pt, width: auto, height: auto)
+#pagebreak(weak: true)
+#ohmage.circuit(junctions: true, {
+    import ohmage: *
+    resistor("r1", (0, 0), (3, 0))
+    resistor("r2", (3, 0), (3, -2))
+    wire((3, 0), (5, 0))
+    wire((0, -2), (5, -2))
+    wire((1.5, 0.5), (1.5, -2.5))
+    swire((4, -2), (5, -1))
+})
