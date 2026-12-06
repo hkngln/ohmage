@@ -308,6 +308,15 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![loop-antenna IEC](docs/gallery/svg/loop-antenna-iec.svg) | ![loop-antenna IEEE](docs/gallery/svg/loop-antenna-ieee.svg) | Loop antenna, feed anchors a b | `loop-antenna("u1", (0, 0))` |
 | ![waves IEC](docs/gallery/svg/waves-iec.svg) | ![waves IEEE](docs/gallery/svg/waves-ieee.svg) | Radiated waves | `waves("u1", (0, 0))` |
 
+## Specialty
+
+| IEC | IEEE | Description | Usage |
+| :-: | :-: | --- | --- |
+| ![neonlamp IEC](docs/gallery/svg/neonlamp-iec.svg) | ![neonlamp IEEE](docs/gallery/svg/neonlamp-ieee.svg) | Neon (glow) lamp | `neonlamp("u1", (0, 0), (2, 0))` |
+| ![bulb IEC](docs/gallery/svg/bulb-iec.svg) | ![bulb IEEE](docs/gallery/svg/bulb-ieee.svg) | Incandescent bulb | `bulb("u1", (0, 0), (2, 0))` |
+| ![fibre IEC](docs/gallery/svg/fibre-iec.svg) | ![fibre IEEE](docs/gallery/svg/fibre-ieee.svg) | Optical fibre | `fibre("u1", (0, 0), (2, 0))` |
+| ![mzm IEC](docs/gallery/svg/mzm-iec.svg) | ![mzm IEEE](docs/gallery/svg/mzm-ieee.svg) | Mach-Zehnder modulator, electrode anchor rf | `mzm("u1", (0, 0), (2, 0))` |
+
 ## Sparks
 
 | IEC | IEEE | Description | Usage |
