@@ -1,7 +1,7 @@
 [package]
 name = "ohmage"
 version = "26.12.5"
-compiler = "0.14.0"
+compiler = "0.15.0"
 entrypoint = "src/lib.typ"
 authors = ["Louis Grange <https://codeberg.org/grangelouis>", "Hakan GÜLEN <https://github.com/hkngln>"]
 license = "MIT"
