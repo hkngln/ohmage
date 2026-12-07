@@ -26,3 +26,25 @@
     wire((0, 0), (3, 2), i: (content: $i_1$))
     resistor("r1", (0, 0), (4, 0))
 })
+
+// Test automatic junction dots
+#set page(margin: 4pt, width: auto, height: auto)
+#pagebreak(weak: true)
+#ohmage.circuit(junctions: true, {
+    import ohmage: *
+    resistor("r1", (0, 0), (3, 0))
+    resistor("r2", (3, 0), (3, -2))
+    wire((3, 0), (5, 0))
+    wire((0, -2), (5, -2))
+    wire((1.5, 0.5), (1.5, -2.5))
+    swire((4, -2), (5, -1))
+})
+
+// Test wire labels and colours
+#test({
+    import ohmage: *
+    wire((0, 0), (3, 0), label: $V_"in"$)
+    wire((0, -1), (3, -1), label: [CLK], i: $i$, stroke: blue)
+    wire((4, 0), (4, -2), label: [bus], bits: 8)
+    swire((5, 0), (7, -2), label: (content: [net], position: 25%, anchor: "south"), stroke: (paint: red, dash: "dashed"))
+})

@@ -1,6 +1,5 @@
 #import "/src/symbol.typ": interface, symbol
 #import "/src/deps.typ": cetz
-#import "/src/mini.typ": center-mark
 #import cetz.draw: anchor, circle, hide, line, set-style
 
 /// Unijunction transistor (IEEE 315 8.6.8): a base bar with leads at both ends and a slanted emitter

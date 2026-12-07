@@ -38,7 +38,7 @@
 
 == About the project <about>
 
-I initiated Ohmage in 2025 during my microengineering studies at #link("https://epfl.ch/en")[EPFL] (Federal Institute of Technology, Lausanne) in Switzerland 🇨🇭. I aim to leverage my engineering background to create a tool that is both powerful and a pleasure to use.
+Ohmage continues #link("https://codeberg.org/grangelouis/zap")[Zap], which Louis Grange started in 2025 during microengineering studies at #link("https://epfl.ch/en")[EPFL] (Federal Institute of Technology, Lausanne). Zap is no longer maintained, so I picked it up to keep it going, with the same aim: a circuit library that is both powerful and a pleasure to use.
 
 #schema(
     leftnote: [Example by #link("https://codeberg.org/grangelouis")[\@grangelouis\@codeberg.org]],
@@ -69,7 +69,7 @@ Special thanks to all the #link("https://github.com/hkngln/ohmage/graphs/contrib
 After this quick introduction, let's get started! You can start using Ohmage simply by adding the following import at the top of your Typst file. It will automatically install the library from Typst Universe.
 
 ```typst
-#import "@preview/ohmage:26.12.6"
+#import "@preview/ohmage:26.12.5"
 
 #ohmage.circuit({
     import ohmage: *
@@ -1156,14 +1156,14 @@ The `diode` symbol accepts only one parameter, called `type`, and its appearance
     align: left + top,
     table.header([*Name*], [*Default value*], [*Alias*], [*Image*]),
     // dependent
-    `asymmetric`,
+    `supply`,
     `false`,
     `afuse`,
     html.frame(
         ohmage.circuit({
             import ohmage: *
 
-            fuse("b1", (0, 0), (3, 0), asymmetric: true)
+            fuse("b1", (0, 0), (3, 0), supply: true)
         }),
     ),
 )
@@ -1712,12 +1712,194 @@ You have to provide either a number of pins or a complete list of dictionaries. 
     })
 ]
 
+= More symbols <more-symbols>
+
+These families were added after the fork. The #link("https://github.com/hkngln/ohmage/blob/main/SYMBOLS.md")[symbol catalog] shows every one of them in IEC and IEEE style with the code that draws it; here is one example per family.
+
+== Semiconductors <more-semiconductors>
+
+Thyristors, special diodes and transistor variants.
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+    scr("s1", (0, 0), (2, 0))
+    triac("t1", (2.5, 0), (4.5, 0))
+    tvs("d1", (5, 0), (7, 0))
+    varactor("d2", (7.5, 0), (9.5, 0))
+    npn("q1", (1, -2), schottky: true)
+    nmos("m1", (3.5, -2), body-diode: true)
+    hemt("h1", (6, -2))
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+        scr("s1", (0, 0), (2, 0))
+        triac("t1", (2.5, 0), (4.5, 0))
+        tvs("d1", (5, 0), (7, 0))
+        varactor("d2", (7.5, 0), (9.5, 0))
+        npn("q1", (1, -2), schottky: true)
+        nmos("m1", (3.5, -2), body-diode: true)
+        hemt("h1", (6, -2))
+    })
+]
+
+== Digital blocks and packages <more-digital>
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+    counter("c1", (0, 0))
+    dip("u1", (4, 0), pins: 8, title: [NE555])
+    qfp("u2", (8, 0), pins: 8)
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+        counter("c1", (0, 0))
+        dip("u1", (4, 0), pins: 8, title: [NE555])
+        qfp("u2", (8, 0), pins: 8)
+    })
+]
+
+== Signal and system blocks <more-signal>
+
+Filters (IEC frequency marks, or a response sketch in IEEE style) and block-diagram parts.
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+    lowpass("f1", (0, 0), (2, 0))
+    bandpass("f2", (2.5, 0), (4.5, 0), variant: "ieee")
+    adder("s1", (5, 0), (6.5, 0))
+    mixer("m1", (7, 0), (8.5, 0))
+    fft("b1", (9, 0), (11, 0))
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+        lowpass("f1", (0, 0), (2, 0))
+        bandpass("f2", (2.5, 0), (4.5, 0), variant: "ieee")
+        adder("s1", (5, 0), (6.5, 0))
+        mixer("m1", (7, 0), (8.5, 0))
+        fft("b1", (9, 0), (11, 0))
+    })
+]
+
+== RF and microwave <more-rf>
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+    microstrip("t1", (0, 0), (2, 0))
+    wilkinson("w1", (3.5, 0))
+    coupler("c1", (6.5, 0))
+    biast("b1", (9.5, 0))
+    dipole("a1", (12, -0.3))
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+        microstrip("t1", (0, 0), (2, 0))
+        wilkinson("w1", (3.5, 0))
+        coupler("c1", (6.5, 0))
+        biast("b1", (9.5, 0))
+        dipole("a1", (12, -0.3))
+    })
+]
+
+== Specialty <more-specialty>
+
+Lamps, optics, mechanical analogues and vacuum tubes.
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+    neonlamp("l1", (0, 0), (2, 0))
+    mzm("o1", (2.5, 0), (5.5, 0))
+    spring("k1", (6, 0), (8, 0))
+    damper("c1", (8.5, 0), (10.5, 0))
+    triode("v1", (12, 0))
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+        neonlamp("l1", (0, 0), (2, 0))
+        mzm("o1", (2.5, 0), (5.5, 0))
+        spring("k1", (6, 0), (8, 0))
+        damper("c1", (8.5, 0), (10.5, 0))
+        triode("v1", (12, 0))
+    })
+]
+
+= Placement and wiring tools <tools>
+
+== Placing by a pin <pin>
+
+`pin` puts a chosen anchor on the node instead of the symbol's origin, so an op-amp's `+` input lands exactly where a wire ends, with no offsets to work out.
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+    wire((0, 0), (2, 0))
+    opamp("u1", (2, 0), pin: "plus")
+    wire("u1.out", (rel: (1, 0)))
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+        wire((0, 0), (2, 0))
+        opamp("u1", (2, 0), pin: "plus")
+        wire("u1.out", (rel: (1, 0)))
+    })
+]
+
+== Junction dots and wire labels <junctions>
+
+`circuit(junctions: true)` puts a dot wherever three or more wires meet or a wire ends on another; bare crossings stay without one. Wires take a `label` and a flow arrow `f` next to the current `i`.
+
+#schema(code: ```typst
+#ohmage.circuit(junctions: true, {
+    import ohmage: *
+    resistor("r1", (0, 0), (3, 0))
+    resistor("r2", (3, 0), (3, -2))
+    wire((3, 0), (5, 0), label: $V_"out"$)
+    wire((0, -2), (5, -2), i: $i$)
+})
+```)[
+    #ohmage.circuit(junctions: true, {
+        import ohmage: *
+        resistor("r1", (0, 0), (3, 0))
+        resistor("r2", (3, 0), (3, -2))
+        wire((3, 0), (5, 0), label: $V_"out"$)
+        wire((0, -2), (5, -2), i: $i$)
+    })
+]
+
+== Sparks <sparks>
+
+Sparks are prebuilt subcircuits with anchors to wire them in: `voltage-divider`, `rc-lowpass`, `inverting-amplifier`, `noninverting-amplifier`, `hbridge` and `rectifier-bridge`.
+
+#schema(code: ```typst
+#ohmage.circuit({
+    import ohmage: *
+    sparks.inverting-amplifier("a1", (0, 0))
+    sparks.rectifier-bridge("b1", (8, 0))
+})
+```)[
+    #ohmage.circuit({
+        import ohmage: *
+        sparks.inverting-amplifier("a1", (0, 0))
+        sparks.rectifier-bridge("b1", (8, 0))
+    })
+]
+
 = Custom symbols <custom-symbols>
 
 Ohmage will take care of styles, positioning and anchors for you. All you need to do is draw the symbol. The symbol in the example below is just a rectangle, you can use it as a starting point to draw your own symbols.
 
 #schema(code: ```typst
-#import "@preview/ohmage:26.12.6": cetz
+#import "@preview/ohmage:26.12.5": cetz
 
 #let custom(name, ..params) = {
     let const = (w:2, h:1)

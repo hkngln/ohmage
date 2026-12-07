@@ -10,8 +10,10 @@
 /// - variable (bool): displays a diagonal arrow
 /// - preset (bool): displays a diagonal arrow with flat end
 /// - sensor (bool): displays a diagonal arrow with flat line
+/// - core (none | "iron" | "ferrite"): magnetic core drawn along the coil, solid for iron, dashed for ferrite
 /// -> content
-#let inductor(name, node, variable: false, preset: false, sensor: false, ..params) = {
+#let inductor(name, node, variable: false, preset: false, sensor: false, core: none, ..params) = {
+    assert(core in (none, "iron", "ferrite"), message: "core must be none, 'iron' or 'ferrite'")
     // Drawing function
     let draw(ctx, position, style) = {
         interface((-style.width / 2, -style.height / 2), (style.width / 2, style.height / 2), io: position.len() < 2)
@@ -19,8 +21,16 @@
         set-style(stroke: style.stroke)
 
         let bump-radius = style.width / style.bumps / 2
+        let sgn = if position.last().at(0) < position.first().at(0) { -1 } else { 1 }
+        if core != none {
+            // Two lines along the bump side of the coil
+            let dash = if core == "ferrite" { "dashed" } else { none }
+            for dy in (0.1, 0.18) {
+                let y = sgn * (bump-radius + dy)
+                line((-style.width / 2, y), (style.width / 2, y), stroke: (dash: dash))
+            }
+        }
         merge-path({
-            let sgn = if position.last().at(0) < position.first().at(0) { -1 } else { 1 }
             let start = (-style.width / 2 - bump-radius, 0)
             for i in range(style.bumps) {
                 let arc-center-x = (

@@ -1,0 +1,50 @@
+name: Documentation site
+
+# Builds the manual (docs/main.typ) to HTML and publishes it on GitHub Pages.
+# Runs on releases (pushes to main) and by hand. Needs Pages enabled with
+# "GitHub Actions" as the source (Settings > Pages).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+        with:
+          typst-version: "0.15.1"
+
+      - name: Build the manual
+        run: |
+          mkdir -p site
+          typst compile --root . --features html --format html docs/main.typ site/index.html
+
+      - name: Build llms.txt and llms-full.txt
+        run: bash scripts/llms.sh site
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

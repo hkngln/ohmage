@@ -36,3 +36,12 @@
     import ohmage: *
     vcc("v1", (0, 0), stroke: 1pt + red)
 })
+
+// Protective, noiseless and tailless earth (#32)
+#test({
+    import ohmage: *
+    pground("pg", (0, 0))
+    nground("ng", (1.5, 0))
+    tlground("tg", (3, 0))
+    earth("ep", (4.5, 0), kind: "protective", tail: false)
+})

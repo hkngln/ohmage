@@ -13,6 +13,9 @@
     // buffer, both spellings (#250)
     lbuf("g6", (7.5, 0))
     lnot("g7", (9, 0), invert: false)
+    // Schmitt triggers (#28)
+    schmitt("g8", (10.5, 0))
+    ischmitt("g9", (12, 0))
 
     cetz.draw.set-style(ohmage: (variant: "ieee"))
     land("g1", (0, -2))
@@ -60,4 +63,12 @@
     lnot("g4", (0, 0))
     wstub("g4.in1", label: "A")
     estub("g4.out", label: "NOT")
+})
+
+// Test the tri-state buffer in both styles
+#test({
+    import lib: *
+    ltristate("t", (0, 0))
+    wire("t.en", (rel: (0, 0.3)))
+    ltristate("u", (2.5, 0), variant: "ieee", invert: true)
 })

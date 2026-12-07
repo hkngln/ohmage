@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: release
@@ -19,7 +20,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -36,7 +37,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
           sed -i -E "s/^version = \".*\"/version = \"$VERSION\"/" typst.toml
-          sed -i -E "s/@preview\/ohmage:[0-9]+\.[0-9]+\.[0-9]+/@preview\/ohmage:$VERSION/g" README.md docs/main.typ SYMBOLS.md
+          sed -i -E "s/@preview\/ohmage:[0-9]+\.[0-9]+\.[0-9]+/@preview\/ohmage:$VERSION/g" README.md docs/main.typ docs/custom-symbols.md docs/llms.txt SYMBOLS.md
           # Pin README links to this release's tag so Typst Universe shows matching files
           sed -i -E "s#(github\.com/hkngln/ohmage/(blob|tree|raw))/(main|v[0-9]+\.[0-9]+\.[0-9]+)/#\1/v$VERSION/#g" README.md
 
@@ -58,3 +59,10 @@ jobs:
           git checkout dev
           git merge --no-edit main
           git push origin dev
+
+      # Pushes made with GITHUB_TOKEN start no workflows, so rebuild the site from the
+      # bumped main by hand; otherwise it keeps the previous version in its import lines
+      - name: Rebuild the documentation site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docs.yml --ref main
