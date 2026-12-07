@@ -155,6 +155,7 @@
     ("switch", "Switches and buttons", "Switch, closed: true to close", switch("x", a, b)),
     ("button", "Switches and buttons", "Push button", button("x", a, b)),
     ("reed", "Switches and buttons", "Reed switch, closed: true to close", reed("x", a, b)),
+    ("breaker", "Switches and buttons", "Circuit breaker; IEC switch with a cross, IEEE arc over terminals", breaker("x", a, b)),
     ("rotary", "Switches and buttons", "Rotary switch, anchors in and out1 to outN; channels, angle and wiper set the contacts", rotary("x", a)),
     ("nobutton", "Switches and buttons", "Normally open button", nobutton("x", a, b)),
     ("ncbutton", "Switches and buttons", "Normally closed button", ncbutton("x", a, b)),

@@ -26,7 +26,7 @@
 #import "symbols/node.typ": node
 #import "symbols/capacitor.typ": capacitor, pcapacitor
 #import "symbols/diode.typ": ccdiode, diac, diode, led, photodiode, schottky, scr, triac, tunnel, tvs, varactor, zener
-#import "symbols/switch.typ": reed, rotary, switch
+#import "symbols/switch.typ": breaker, reed, rotary, switch
 #import "symbols/fuse.typ": afuse, fuse, wfuse
 #import "symbols/protection.typ": sparkgap, surgearrester
 #import "symbols/supply.typ": earth, frame, ground, nground, pground, rground, tlground, vcc, vee

@@ -21,6 +21,30 @@
     symbol("switch", name, node, draw: draw, ..params)
 }
 
+/// Circuit breaker: IEC draws the switch with a cross at the fixed contact, IEEE an arc over
+/// two terminals
+///
+/// - closed (bool): breaker state (IEC style)
+#let breaker(name, node, closed: false, ..params) = {
+    let draw(ctx, position, style) = {
+        let hw = style.width / 2
+        interface((-hw, -0.25), (hw, 0.25), io: position.len() < 2)
+        if style.variant == "iec" {
+            wire((-hw, 0), (radius: hw, angle: if closed { 0deg } else { style.angle }))
+            let d = 0.08
+            line((hw - d, -d), (hw + d, d), stroke: style.stroke)
+            line((hw - d, d), (hw + d, -d), stroke: style.stroke)
+        } else {
+            let (x, ring) = (0.6 * hw, 0.05)
+            line((-hw, 0), (-x - ring, 0), stroke: style.stroke)
+            line((x + ring, 0), (hw, 0), stroke: style.stroke)
+            for t in (-x, x) { circle((t, 0), radius: ring, fill: white, stroke: style.stroke) }
+            cetz.draw.arc((-x, 0.08), start: 180deg, stop: 0deg, radius: x, stroke: style.stroke)
+        }
+    }
+    symbol("switch", name, node, draw: draw, ..params)
+}
+
 /// Reed switch: a make contact sealed in a glass capsule
 ///
 /// - closed (bool): switch state

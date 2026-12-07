@@ -13,3 +13,11 @@
     wire("k1.in", (rel: (-0.5, 0)))
     wire("k1.out5", (rel: (0.5, 0)))
 })
+
+// Test the circuit breaker in both styles
+#test({
+    import ohmage: *
+    breaker("a", (0, 0), (2.5, 0))
+    breaker("b", (3, 0), (5.5, 0), variant: "ieee")
+    breaker("c", (6.5, -1), (6.5, 1), closed: true)
+})
