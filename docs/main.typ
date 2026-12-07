@@ -590,7 +590,7 @@ If you want to know all the anchors available in a symbol, you can either activa
 
 = Available symbols <symbols>
 
-As there is a lot of symbols available in Ohmage, they have been grouped by their original version. If you're not finding yours here, and think it should be included in the library, please #link("https://github.com/hkngln/ohmage/issues/new")[open an issue].
+As there is a lot of symbols available in Ohmage, they have been grouped by their original version; the chapters below cover the main ones with their options. The #link("#catalog")[symbol catalog] lists every symbol, with its pins and an example. If you're not finding yours there, and think it should be included in the library, please #link("https://github.com/hkngln/ohmage/issues/new")[open an issue].
 
 == Resistor <resistor>
 
@@ -1714,7 +1714,7 @@ You have to provide either a number of pins or a complete list of dictionaries. 
 
 = More symbols <more-symbols>
 
-These families were added after the fork. The #link("https://github.com/hkngln/ohmage/blob/main/SYMBOLS.md")[symbol catalog] shows every one of them in IEC and IEEE style with the code that draws it; here is one example per family.
+These families were added after the fork. The #link("#catalog")[symbol catalog] shows every one of them in IEC and IEEE style with the code that draws it; here is one example per family.
 
 == Semiconductors <more-semiconductors>
 
@@ -1893,6 +1893,76 @@ Sparks are prebuilt subcircuits with anchors to wire them in: `voltage-divider`,
         sparks.rectifier-bridge("b1", (8, 0))
     })
 ]
+
+= Symbol catalog <catalog>
+
+Every symbol ohmage exports, in IEC and IEEE style, with the call that draws it. Each row links to the symbol's pin map and example further down, and each example links back to its row. Connect a wire to a pin as `"name.pin"`, for example `wire("u1.out", (rel: (1, 0)))`.
+
+// Built from the gallery source, the same data as SYMBOLS.md: rows of
+// ("id", "group", "description", call), with the a/b shorthands written out as coordinates
+#let catalog = (read("/docs/gallery/entries.typ")
+    .split("\n")
+    .map(line => line.match(regex(`^\s*\("([^"]+)", "([^"]+)", "([^"]+)", (.*)\),$`.text)))
+    .filter(m => m != none)
+    .map(m => {
+        let (id, group, desc, code) = m.captures
+        code = code
+            .replace("\"x\"", "\"u1\"", count: 1)
+            .replace(regex(", a([,)])"), c => ", (0, 0)" + c.captures.first())
+            .replace(regex(", b([,)])"), c => ", (2, 0)" + c.captures.first())
+            .replace("(a, ", "((0, 0), ")
+            .replace("(a)", "((0, 0))")
+        (id: id, group: group, desc: desc, code: code)
+    }))
+#let catalog-pins = json("/docs/gallery/pins.json")
+
+#let catalog-img(id, kind) = html.elem("img", attrs: (
+    src: "gallery/" + id + "-" + kind + ".svg",
+    alt: id + " " + kind,
+    loading: "lazy",
+    style: "max-height: 6rem; max-width: 9rem; display: inline",
+))
+
+#for group in catalog.map(e => e.group).dedup() [
+    == #group
+
+    #html.elem("table", {
+        html.elem("thead", html.elem("tr", {
+            for h in ("IEC", "IEEE", "Description", "Usage", "Pins") { html.elem("th", h) }
+        }))
+        html.elem("tbody", for e in catalog.filter(e => e.group == group) {
+            html.elem("tr", attrs: (id: "row-" + e.id), {
+                html.elem("td", catalog-img(e.id, "iec"))
+                html.elem("td", catalog-img(e.id, "ieee"))
+                html.elem("td", e.desc)
+                html.elem("td", raw(e.code, lang: "typst"))
+                html.elem("td", link("#pins-" + e.id)[example])
+            })
+        })
+    })
+]
+
+== Pin maps and examples
+
+Each symbol with its pins marked in red and named, and the code that draws it.
+
+#for e in catalog {
+    let pins = catalog-pins.at(e.id, default: ()).map(p => if p == "default" { "\"u1\"" } else { "\"u1." + p + "\"" })
+    html.elem("section", attrs: (id: "pins-" + e.id), {
+        html.elem("h3", e.id)
+        html.elem("p", e.desc)
+        // Twice the SVG's natural size so the pin names stay readable
+        html.elem("img", attrs: (src: "gallery/" + e.id + "-pins.svg", alt: e.id + " pins", loading: "lazy", style: "zoom: 2"))
+        raw(
+            block: true,
+            lang: "typst",
+            "#ohmage.circuit({\n    import ohmage: *\n    " + e.code + "\n"
+                + if pins.len() > 0 { "    // connect to " + pins.join(", ") + "\n" } else { "" }
+                + "})",
+        )
+        html.elem("p", link("#row-" + e.id)[Back to the table])
+    })
+}
 
 = Custom symbols <custom-symbols>
 

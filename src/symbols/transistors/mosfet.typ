@@ -36,9 +36,9 @@
 
         set-style(stroke: style.stroke)
         if envelope {
-            circle(center, radius: radius, fill: style.fill, name: "c")
+            circle(center, radius: radius, fill: style.fill, name: "circle")
         } else {
-            hide(circle((0, 0), radius: radius, fill: style.fill, name: "c"))
+            hide(circle((0, 0), radius: radius, fill: style.fill, name: "circle"))
         }
 
         if mode == "enhancement" {

@@ -35,7 +35,7 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git add SYMBOLS.md docs/gallery/svg
+          git add SYMBOLS.md docs/gallery/svg docs/gallery/pins.json
           if git diff --cached --quiet; then
             echo "gallery up to date"
             exit 0

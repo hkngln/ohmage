@@ -14,9 +14,22 @@ trap 'rm -rf "$work"' EXIT
 out="$work/svg"
 mkdir -p "$out"
 
-render() { # id variant
-    typst compile --root . --input name="$1" --input variant="$2" docs/gallery/symbol.typ "$out/$1-$2.svg"
+render() { # id variant [pins]
+    if [ "${3:-}" = pins ]; then
+        typst compile --root . --input name="$1" --input variant="$2" --input pins=true docs/gallery/symbol.typ "$out/$1-pins.svg"
+    else
+        typst compile --root . --input name="$1" --input variant="$2" docs/gallery/symbol.typ "$out/$1-$2.svg"
+    fi
 }
+
+# Pin names of every entry in one pass: one line "id<TAB>pin pin ..." each
+pins="$work/pins.tsv"
+typst eval --root . --in docs/gallery/pin-list.typ --format json 'query(<pins>).map(m => m.value)' > "$work/pins-list.json"
+jq -r '.[] | [.id, (.pins | join(" "))] | @tsv' "$work/pins-list.json" > "$pins"
+# The manual's catalog chapter reads the same pins as { "id": [pin, ...] }
+jq 'map({(.id): .pins}) | add' "$work/pins-list.json" > "$work/pins.json"
+examples="$work/examples.md"
+: > "$examples"
 
 {
     echo "# Symbol catalog"
@@ -50,15 +63,26 @@ USAGE
         while IFS='|' read -r id group desc code; do
             render "$id" iec
             render "$id" ieee
+            render "$id" iec pins
             if [ "$group" != "$current" ]; then
-                printf '\n## %s\n\n| IEC | IEEE | Description | Usage |\n| :-: | :-: | --- | --- |\n' "$group"
+                printf '\n## %s\n\n| IEC | IEEE | Description | Usage | Pins |\n| :-: | :-: | --- | --- | --- |\n' "$group"
                 current=$group
             fi
-            echo "| ![$id IEC]($final/$id-iec.svg) | ![$id IEEE]($final/$id-ieee.svg) | $desc | \`$code\` |"
+            echo "| <a id=\"row-$id\"></a>![$id IEC]($final/$id-iec.svg) | ![$id IEEE]($final/$id-ieee.svg) | $desc | \`$code\` | [example](#$id) |"
+            # Pin list as "u1.b", "u1.c"; "default" is the symbol's own node, written "u1"
+            list=$(awk -F '\t' -v id="$id" '$1 == id { print $2 }' "$pins" | tr ' ' '\n' | sed -E '/^$/d; s/^default$/"u1"/; s/^([^"].*)$/"u1.\1"/' | paste -sd ',' - | sed 's/,/, /g')
+            {
+                printf '\n### %s\n\n%s\n\n![%s pins](%s/%s-pins.svg)\n\n```typst\n#ohmage.circuit({\n    import ohmage: *\n    %s\n' "$id" "$desc" "$id" "$final" "$id" "$code"
+                [ -n "$list" ] && printf '    // connect to %s\n' "$list"
+                printf '})\n```\n\n[Back to the table](#row-%s)\n' "$id"
+            } >> "$examples"
         done
+    printf '\n## Pin maps and examples\n\nEach symbol with its pins marked in red and named, and the call that draws it. Connect a wire to a pin as `"name.pin"`, for example `wire("u1.out", (rel: (1, 0)))`.\n'
+    cat "$examples"
 } > "$work/SYMBOLS.md"
 
 rm -rf "$final"
 mv "$out" "$final"
 mv "$work/SYMBOLS.md" SYMBOLS.md
+mv "$work/pins.json" docs/gallery/pins.json
 echo "rendered $(ls "$final" | wc -l | tr -d ' ') SVGs"
