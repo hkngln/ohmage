@@ -1836,19 +1836,21 @@ Lamps, optics, mechanical analogues and vacuum tubes.
 
 == Placing by a pin <pin>
 
-`pin` puts a chosen anchor on the node instead of the symbol's origin, so an op-amp's `+` input can sit right on an existing wire.
+`pin` puts a chosen anchor on the node instead of the symbol's origin, so an op-amp's `+` input lands exactly where a wire ends, with no offsets to work out.
 
 #schema(code: ```typst
 #ohmage.circuit({
     import ohmage: *
-    wire((0, 0), (5, 0))
+    wire((0, 0), (2, 0))
     opamp("u1", (2, 0), pin: "plus")
+    wire("u1.out", (rel: (1, 0)))
 })
 ```)[
     #ohmage.circuit({
         import ohmage: *
-        wire((0, 0), (5, 0))
+        wire((0, 0), (2, 0))
         opamp("u1", (2, 0), pin: "plus")
+        wire("u1.out", (rel: (1, 0)))
     })
 ]
 
