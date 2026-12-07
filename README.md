@@ -6,7 +6,7 @@
 
 Ohmage draws electronic circuit diagrams in Typst. The symbols follow IEC and IEEE/ANSI conventions, and the syntax stays out of your way: you place a component between two points, name it, and connect the next one to its pins.
 
-[Symbol catalog](https://github.com/hkngln/ohmage/blob/v26.12.5/SYMBOLS.md) · [Examples](https://github.com/hkngln/ohmage/tree/v26.12.5/examples) · [Changelog](https://github.com/hkngln/ohmage/releases)
+[Manual](https://hkngln.github.io/ohmage/) · [Symbol catalog](https://github.com/hkngln/ohmage/blob/v26.12.5/SYMBOLS.md) · [Examples](https://github.com/hkngln/ohmage/tree/v26.12.5/examples) · [Changelog](https://github.com/hkngln/ohmage/releases)
 
 ## Quick start
 
