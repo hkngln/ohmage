@@ -29,8 +29,10 @@ jobs:
 
       - name: Build the manual
         run: |
-          mkdir -p site
+          mkdir -p site/gallery
           typst compile --root . --features html --format html docs/main.typ site/index.html
+          # The catalog chapter loads the gallery SVGs as images
+          cp docs/gallery/svg/*.svg site/gallery/
 
       - name: Build llms.txt and llms-full.txt
         run: bash scripts/llms.sh site
