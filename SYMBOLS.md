@@ -213,6 +213,7 @@ Every call below goes inside `ohmage.circuit`. Two-node symbols sit between two 
 | ![switch IEC](docs/gallery/svg/switch-iec.svg) | ![switch IEEE](docs/gallery/svg/switch-ieee.svg) | Switch, closed: true to close | `switch("u1", (0, 0), (2, 0))` |
 | ![button IEC](docs/gallery/svg/button-iec.svg) | ![button IEEE](docs/gallery/svg/button-ieee.svg) | Push button | `button("u1", (0, 0), (2, 0))` |
 | ![reed IEC](docs/gallery/svg/reed-iec.svg) | ![reed IEEE](docs/gallery/svg/reed-ieee.svg) | Reed switch, closed: true to close | `reed("u1", (0, 0), (2, 0))` |
+| ![breaker IEC](docs/gallery/svg/breaker-iec.svg) | ![breaker IEEE](docs/gallery/svg/breaker-ieee.svg) | Circuit breaker; IEC switch with a cross, IEEE arc over terminals | `breaker("u1", (0, 0), (2, 0))` |
 | ![rotary IEC](docs/gallery/svg/rotary-iec.svg) | ![rotary IEEE](docs/gallery/svg/rotary-ieee.svg) | Rotary switch, anchors in and out1 to outN; channels, angle and wiper set the contacts | `rotary("u1", (0, 0))` |
 | ![nobutton IEC](docs/gallery/svg/nobutton-iec.svg) | ![nobutton IEEE](docs/gallery/svg/nobutton-ieee.svg) | Normally open button | `nobutton("u1", (0, 0), (2, 0))` |
 | ![ncbutton IEC](docs/gallery/svg/ncbutton-iec.svg) | ![ncbutton IEEE](docs/gallery/svg/ncbutton-ieee.svg) | Normally closed button | `ncbutton("u1", (0, 0), (2, 0))` |
