@@ -16,7 +16,7 @@ Thanks for taking the time to help. New symbols, fixes, better examples and bug 
 1. Draw it in `src/symbols/` and export it from `src/lib.typ`. Reusing an existing style key (like `"diode"`) keeps it consistent with its family.
 2. Make sure it works in both `variant: "iec"` and `variant: "ieee"`, placed horizontally, vertically and on a single point.
 3. Add a test under `tests/`.
-4. Add one line for it in `docs/gallery/entries.typ`. CI renders the IEC and IEEE images and regenerates `SYMBOLS.md` on `dev`, so you don't need to commit the SVGs yourself. To preview locally, run `./scripts/gallery.sh`.
+4. Add one line for it in `docs/gallery/entries.typ`. CI renders the IEC and IEEE images and the pin map, and regenerates `SYMBOLS.md` and `docs/gallery/pins.json` on `dev`, so you don't need to commit them yourself. To preview locally, run `./scripts/gallery.sh`. The pin map finds the symbol's anchors by itself; if your symbol is built from other symbols, list its own anchors in `only` in `docs/gallery/pins.typ`, otherwise the children's names show up as pins.
 
 ## Pull requests
 

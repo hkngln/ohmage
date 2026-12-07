@@ -1,0 +1,1153 @@
+{
+  "resistor": [
+    "in",
+    "out"
+  ],
+  "potentiometer": [
+    "a",
+    "in",
+    "out"
+  ],
+  "rheostat": [
+    "in",
+    "out"
+  ],
+  "heater": [
+    "in",
+    "out"
+  ],
+  "capacitor": [
+    "in",
+    "out"
+  ],
+  "pcapacitor": [
+    "in",
+    "out"
+  ],
+  "inductor": [
+    "in",
+    "out"
+  ],
+  "inductor-iron": [
+    "in",
+    "out"
+  ],
+  "inductor-ferrite": [
+    "in",
+    "out"
+  ],
+  "transformer": [
+    "in",
+    "out"
+  ],
+  "transformer-flyback": [
+    "p1",
+    "p2",
+    "s1",
+    "s2",
+    "aux1",
+    "aux2"
+  ],
+  "transformer-tapped": [
+    "p1",
+    "p2",
+    "s1",
+    "s2",
+    "s-tap"
+  ],
+  "gyrator": [
+    "in",
+    "out"
+  ],
+  "igyrator": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "piezo": [
+    "in",
+    "out"
+  ],
+  "crystal": [
+    "in",
+    "out"
+  ],
+  "ldr": [
+    "in",
+    "out"
+  ],
+  "thermistor": [
+    "in",
+    "out"
+  ],
+  "varistor": [
+    "in",
+    "out"
+  ],
+  "generic": [
+    "in",
+    "out"
+  ],
+  "tgeneric": [
+    "in",
+    "out"
+  ],
+  "sgeneric": [
+    "in",
+    "out"
+  ],
+  "xgeneric": [
+    "in",
+    "out"
+  ],
+  "memristor": [
+    "in",
+    "out"
+  ],
+  "cpe": [
+    "in",
+    "out"
+  ],
+  "ecapacitor": [
+    "in",
+    "out"
+  ],
+  "nullator": [
+    "in",
+    "out"
+  ],
+  "norator": [
+    "in",
+    "out"
+  ],
+  "short": [
+    "in",
+    "out"
+  ],
+  "open": [
+    "in",
+    "out"
+  ],
+  "diode": [
+    "in",
+    "out"
+  ],
+  "led": [
+    "in",
+    "out"
+  ],
+  "photodiode": [
+    "in",
+    "out"
+  ],
+  "zener": [
+    "in",
+    "out"
+  ],
+  "schottky": [
+    "in",
+    "out"
+  ],
+  "tunnel": [
+    "in",
+    "out"
+  ],
+  "ccdiode": [
+    "in",
+    "out"
+  ],
+  "varactor": [
+    "in",
+    "out"
+  ],
+  "tvs": [
+    "in",
+    "out"
+  ],
+  "tvs-bi": [
+    "in",
+    "out"
+  ],
+  "diac": [
+    "in",
+    "out"
+  ],
+  "triac": [
+    "g",
+    "in",
+    "out"
+  ],
+  "scr": [
+    "g",
+    "in",
+    "out"
+  ],
+  "scr-anode": [
+    "g",
+    "in",
+    "out"
+  ],
+  "npn": [
+    "b",
+    "c",
+    "e"
+  ],
+  "pnp": [
+    "b",
+    "c",
+    "e"
+  ],
+  "nmos": [
+    "d",
+    "g",
+    "s",
+    "gl"
+  ],
+  "nmos-body-diode": [
+    "d",
+    "g",
+    "s",
+    "gl"
+  ],
+  "nmos-double-gate": [
+    "d",
+    "g",
+    "s",
+    "g2",
+    "gl"
+  ],
+  "hemt": [
+    "d",
+    "g",
+    "s"
+  ],
+  "isfet": [
+    "d",
+    "g",
+    "s"
+  ],
+  "npn-schottky": [
+    "b",
+    "c",
+    "e"
+  ],
+  "npn-multi-emitter": [
+    "b",
+    "c",
+    "e",
+    "e2",
+    "e3"
+  ],
+  "pmos": [
+    "d",
+    "g",
+    "s",
+    "gl"
+  ],
+  "nmosd": [
+    "d",
+    "g",
+    "s",
+    "gl"
+  ],
+  "pmosd": [
+    "d",
+    "g",
+    "s",
+    "gl"
+  ],
+  "njfet": [
+    "d",
+    "g",
+    "s"
+  ],
+  "pjfet": [
+    "d",
+    "g",
+    "s"
+  ],
+  "igbt": [
+    "b",
+    "c",
+    "e"
+  ],
+  "phototransistor": [
+    "b",
+    "c",
+    "e"
+  ],
+  "darlington": [
+    "b",
+    "c",
+    "e"
+  ],
+  "ujt": [
+    "e",
+    "b1",
+    "b2"
+  ],
+  "optocoupler": [
+    "a",
+    "c",
+    "e",
+    "k"
+  ],
+  "hall": [
+    "w",
+    "x",
+    "y",
+    "z"
+  ],
+  "vsource": [
+    "in",
+    "out"
+  ],
+  "isource": [
+    "in",
+    "out"
+  ],
+  "acvsource": [
+    "in",
+    "out"
+  ],
+  "clock": [
+    "in",
+    "out"
+  ],
+  "acgenerator": [
+    "in",
+    "out"
+  ],
+  "dcgenerator": [
+    "in",
+    "out"
+  ],
+  "oscillator": [
+    "in",
+    "out"
+  ],
+  "vco": [
+    "in",
+    "out"
+  ],
+  "xosc": [
+    "in",
+    "out"
+  ],
+  "dvsource": [
+    "in",
+    "out"
+  ],
+  "disource": [
+    "in",
+    "out"
+  ],
+  "battery": [
+    "in",
+    "out"
+  ],
+  "cell": [
+    "in",
+    "out"
+  ],
+  "multicell": [
+    "in",
+    "out"
+  ],
+  "pvcell": [
+    "in",
+    "out"
+  ],
+  "vcc": [
+    "default"
+  ],
+  "vee": [
+    "default"
+  ],
+  "ground": [
+    "default"
+  ],
+  "rground": [
+    "default"
+  ],
+  "earth": [
+    "default"
+  ],
+  "frame": [
+    "default"
+  ],
+  "pground": [
+    "default"
+  ],
+  "nground": [
+    "default"
+  ],
+  "tlground": [
+    "default"
+  ],
+  "adc": [
+    "in",
+    "gnd",
+    "out",
+    "vcc"
+  ],
+  "dac": [
+    "in",
+    "gnd",
+    "out",
+    "vcc"
+  ],
+  "opamp": [
+    "g",
+    "v",
+    "in",
+    "out",
+    "plus",
+    "minus"
+  ],
+  "amp": [
+    "in",
+    "out"
+  ],
+  "fdopamp": [
+    "outn",
+    "outp",
+    "plus",
+    "minus"
+  ],
+  "ota": [
+    "out",
+    "plus",
+    "minus"
+  ],
+  "inamp": [
+    "out",
+    "rg1",
+    "rg2",
+    "plus",
+    "minus"
+  ],
+  "vga": [
+    "in",
+    "out",
+    "ctrl"
+  ],
+  "mcu": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4"
+  ],
+  "flipflop": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pinup",
+    "pindown"
+  ],
+  "dflipflop": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pinup",
+    "pindown"
+  ],
+  "jkflipflop": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pinup",
+    "pindown"
+  ],
+  "srlatch": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pinup",
+    "pindown"
+  ],
+  "tflipflop": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pinup",
+    "pindown"
+  ],
+  "dflipflop-async": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pinup",
+    "pindown"
+  ],
+  "dlatch": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pinup",
+    "pindown"
+  ],
+  "register": [
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "clk"
+  ],
+  "alu": [
+    "a",
+    "b",
+    "y",
+    "s0",
+    "s1",
+    "cin",
+    "cout"
+  ],
+  "hadder": [
+    "a",
+    "b",
+    "c",
+    "s"
+  ],
+  "fadder": [
+    "a",
+    "b",
+    "s",
+    "cin",
+    "cout"
+  ],
+  "mux": [
+    "y",
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "s0",
+    "s1"
+  ],
+  "demux": [
+    "d",
+    "s0",
+    "s1",
+    "y0",
+    "y1",
+    "y2",
+    "y3"
+  ],
+  "encoder": [
+    "d0",
+    "d1",
+    "d2",
+    "d3",
+    "y0",
+    "y1"
+  ],
+  "decoder": [
+    "a0",
+    "a1",
+    "y0",
+    "y1",
+    "y2",
+    "y3"
+  ],
+  "counter": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "clk",
+    "rst"
+  ],
+  "shiftreg": [
+    "d",
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "clk"
+  ],
+  "comparator": [
+    "a",
+    "b",
+    "eq",
+    "gt",
+    "lt"
+  ],
+  "sevenseg": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "dp",
+    "com"
+  ],
+  "dip": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pin7",
+    "pin8"
+  ],
+  "qfp": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4",
+    "pin5",
+    "pin6",
+    "pin7",
+    "pin8"
+  ],
+  "acdc": [
+    "in",
+    "out"
+  ],
+  "dcac": [
+    "in",
+    "out"
+  ],
+  "dcdc": [
+    "in",
+    "out"
+  ],
+  "acac": [
+    "in",
+    "out"
+  ],
+  "acdc-3": [
+    "in",
+    "out"
+  ],
+  "land": [
+    "in1",
+    "in2",
+    "out"
+  ],
+  "lnand": [
+    "in1",
+    "in2",
+    "out"
+  ],
+  "lor": [
+    "in1",
+    "in2",
+    "out"
+  ],
+  "lnor": [
+    "in1",
+    "in2",
+    "out"
+  ],
+  "lxor": [
+    "in1",
+    "in2",
+    "out"
+  ],
+  "lxnor": [
+    "in1",
+    "in2",
+    "out"
+  ],
+  "lnot": [
+    "in1",
+    "out"
+  ],
+  "ltristate": [
+    "en",
+    "in1",
+    "out"
+  ],
+  "lbuf": [
+    "in1",
+    "out"
+  ],
+  "schmitt": [
+    "in1",
+    "out"
+  ],
+  "ischmitt": [
+    "in1",
+    "out"
+  ],
+  "tgate": [
+    "in",
+    "out",
+    "ctrl",
+    "ctrlb"
+  ],
+  "voltmeter": [
+    "in",
+    "out"
+  ],
+  "oscilloscope": [
+    "in",
+    "out"
+  ],
+  "ammeter": [
+    "in",
+    "out"
+  ],
+  "ohmmeter": [
+    "in",
+    "out"
+  ],
+  "wattmeter": [
+    "in",
+    "out"
+  ],
+  "round-meter": [
+    "in",
+    "out"
+  ],
+  "round-meter-arrow": [
+    "in",
+    "out"
+  ],
+  "smeter": [
+    "in",
+    "out"
+  ],
+  "qiprobe": [
+    "in",
+    "out"
+  ],
+  "qvprobe": [
+    "in",
+    "out"
+  ],
+  "qpprobe": [
+    "in",
+    "out",
+    "plus",
+    "minus"
+  ],
+  "currtap": [
+    "in",
+    "out",
+    "tap"
+  ],
+  "thermocouple": [
+    "in",
+    "out"
+  ],
+  "switch": [
+    "in",
+    "out"
+  ],
+  "button": [
+    "in",
+    "out",
+    "top"
+  ],
+  "reed": [
+    "in",
+    "out"
+  ],
+  "breaker": [
+    "in",
+    "out"
+  ],
+  "rotary": [
+    "in",
+    "out1",
+    "out2",
+    "out3",
+    "out4",
+    "out5"
+  ],
+  "nobutton": [
+    "in",
+    "out",
+    "top"
+  ],
+  "ncbutton": [
+    "in",
+    "out",
+    "top"
+  ],
+  "noibutton": [
+    "in",
+    "out",
+    "top"
+  ],
+  "ncibutton": [
+    "in",
+    "out",
+    "top"
+  ],
+  "spdt": [
+    "up",
+    "com",
+    "down"
+  ],
+  "dpdt": [
+    "p1",
+    "p2",
+    "up1",
+    "up2",
+    "com1",
+    "com2",
+    "down1",
+    "down2"
+  ],
+  "relay": [
+    "k",
+    "a1",
+    "a2",
+    "nc",
+    "no",
+    "com",
+    "coil"
+  ],
+  "fuse": [
+    "in",
+    "out"
+  ],
+  "afuse": [
+    "in",
+    "out"
+  ],
+  "wfuse": [
+    "in",
+    "out"
+  ],
+  "sparkgap": [
+    "in",
+    "out"
+  ],
+  "surgearrester": [
+    "in",
+    "out"
+  ],
+  "lamp": [
+    "in",
+    "out"
+  ],
+  "dcmotor": [
+    "in",
+    "out"
+  ],
+  "acmotor": [
+    "in",
+    "out"
+  ],
+  "antenna": [
+    "default"
+  ],
+  "circulator": [
+    "port1",
+    "port2",
+    "port3"
+  ],
+  "speaker": [
+    "a",
+    "b"
+  ],
+  "microphone": [
+    "in",
+    "out"
+  ],
+  "buzzer": [
+    "in",
+    "out"
+  ],
+  "connector": [
+    "pin1",
+    "pin2",
+    "pin3",
+    "pin4"
+  ],
+  "testpoint": [
+    "in"
+  ],
+  "wire": [],
+  "wire-label": [],
+  "swire": [],
+  "zwire": [],
+  "node": [],
+  "stub": [],
+  "bus": [],
+  "crossing": [],
+  "socket": [
+    "in"
+  ],
+  "plug": [
+    "in"
+  ],
+  "bnc": [
+    "in",
+    "shield"
+  ],
+  "lowpass": [
+    "in",
+    "out"
+  ],
+  "highpass": [
+    "in",
+    "out"
+  ],
+  "bandpass": [
+    "in",
+    "out"
+  ],
+  "bandstop": [
+    "in",
+    "out"
+  ],
+  "allpass": [
+    "in",
+    "out"
+  ],
+  "notch": [
+    "in",
+    "out"
+  ],
+  "resonant": [
+    "in",
+    "out"
+  ],
+  "adder": [
+    "in",
+    "out",
+    "top",
+    "bottom"
+  ],
+  "mixer": [
+    "in",
+    "out",
+    "top",
+    "bottom"
+  ],
+  "phaseshifter": [
+    "in",
+    "out"
+  ],
+  "piattenuator": [
+    "in",
+    "out"
+  ],
+  "tattenuator": [
+    "in",
+    "out"
+  ],
+  "fft": [
+    "in",
+    "out"
+  ],
+  "dsp": [
+    "in",
+    "out"
+  ],
+  "sinetable": [
+    "in",
+    "out"
+  ],
+  "sigmoid": [
+    "in",
+    "out"
+  ],
+  "saturation": [
+    "in",
+    "out"
+  ],
+  "twoport": [
+    "in",
+    "out"
+  ],
+  "fourport": [
+    "port1",
+    "port2",
+    "port3",
+    "port4"
+  ],
+  "microstrip": [
+    "in",
+    "out"
+  ],
+  "mstub": [
+    "default"
+  ],
+  "rfport": [
+    "in"
+  ],
+  "match": [
+    "in",
+    "out"
+  ],
+  "wilkinson": [
+    "in",
+    "out1",
+    "out2"
+  ],
+  "splitter": [
+    "in",
+    "out1",
+    "out2"
+  ],
+  "coupler": [
+    "port1",
+    "port2",
+    "port3",
+    "port4"
+  ],
+  "biast": [
+    "dc",
+    "in",
+    "out"
+  ],
+  "detector": [
+    "in",
+    "out"
+  ],
+  "swrmeter": [
+    "in",
+    "out"
+  ],
+  "dipole": [
+    "a",
+    "b",
+    "default"
+  ],
+  "loop-antenna": [
+    "a",
+    "b",
+    "default"
+  ],
+  "waves": [
+    "default"
+  ],
+  "neonlamp": [
+    "in",
+    "out"
+  ],
+  "bulb": [
+    "in",
+    "out"
+  ],
+  "fibre": [
+    "in",
+    "out"
+  ],
+  "mzm": [
+    "in",
+    "rf",
+    "out"
+  ],
+  "spring": [
+    "in",
+    "out"
+  ],
+  "damper": [
+    "in",
+    "out"
+  ],
+  "inerter": [
+    "in",
+    "out"
+  ],
+  "mass": [
+    "in",
+    "out"
+  ],
+  "viscoelastic": [
+    "in",
+    "out"
+  ],
+  "diode-tube": [
+    "anode",
+    "cathode"
+  ],
+  "triode": [
+    "g1",
+    "anode",
+    "cathode"
+  ],
+  "tetrode": [
+    "g1",
+    "g2",
+    "anode",
+    "cathode"
+  ],
+  "pentode": [
+    "f1",
+    "f2",
+    "g1",
+    "g2",
+    "g3",
+    "anode",
+    "cathode"
+  ],
+  "nixie": [
+    "anode",
+    "cathode"
+  ],
+  "dynode": [
+    "default"
+  ],
+  "magnetron": [
+    "k1",
+    "k2",
+    "out"
+  ],
+  "voltage-divider": [
+    "in",
+    "gnd",
+    "out"
+  ],
+  "rc-lowpass": [
+    "in",
+    "out",
+    "gnd-in",
+    "gnd-out"
+  ],
+  "inverting-amplifier": [
+    "in",
+    "out"
+  ],
+  "noninverting-amplifier": [
+    "in",
+    "out"
+  ],
+  "hbridge": [
+    "gnd",
+    "vcc"
+  ],
+  "rectifier-bridge": [
+    "ac1",
+    "ac2",
+    "plus",
+    "minus"
+  ]
+}

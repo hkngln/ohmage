@@ -3,6 +3,8 @@ name: Release
 # Every merge of dev into main is a release. The version is CalVer YY.M.N
 # (N counts releases within the month, from 0). Typst requires semver-shaped
 # versions without leading zeros, so the month is not zero-padded.
+# A merge whose commit message contains "[no release]" (docs-only changes, say)
+# lands on main without a release; the documentation site still rebuilds.
 on:
   push:
     branches: [main]
@@ -18,6 +20,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[no release]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
