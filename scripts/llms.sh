@@ -11,14 +11,15 @@ cp docs/llms.txt "$out/llms.txt"
 {
     cat README.md
     printf '\n\n'
-    # Catalog table rows start with "| IEC", "| :-:" or "| ![": keep columns 3 onwards
-    awk '/^\| (IEC|:-:|!\[)/ {
-        n = split($0, f, " \\| ")
-        row = "| " f[3]
-        for (i = 4; i <= n; i++) row = row " | " f[i]
-        print row
+    # Catalog table rows start with "| IEC", "| :-:" or "| <a id": keep the description and
+    # usage columns (3 and 4). In the examples, drop the pin map image and the link back.
+    awk '/^\| (IEC|:-:|<a id)/ {
+        split($0, f, " \\| ")
+        print "| " f[3] " | " f[4] " |"
         next
-    } { print }' SYMBOLS.md
+    }
+    /^!\[.* pins\]\(/ || /^\[Back to the table\]/ { next }
+    { print }' SYMBOLS.md
     printf '\n\n'
     cat docs/custom-symbols.md
 } > "$out/llms-full.txt"
