@@ -32,6 +32,9 @@ jobs:
           mkdir -p site
           typst compile --root . --features html --format html docs/main.typ site/index.html
 
+      - name: Build llms.txt and llms-full.txt
+        run: bash scripts/llms.sh site
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

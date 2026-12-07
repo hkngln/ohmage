@@ -1,0 +1,25 @@
+# Ohmage
+
+> Ohmage is a Typst package for drawing electronic circuit diagrams, built on CeTZ. Symbols follow IEC (the default) and IEEE/ANSI conventions. Import it with `#import "@preview/ohmage:26.12.5"` and draw inside `ohmage.circuit({ import ohmage: * ... })`.
+
+Rules that matter when writing ohmage code:
+
+- Every symbol takes a unique name first, then one or two points: `resistor("r1", (0, 0), (3, 0))`.
+- Two-point symbols (resistors, capacitors, diodes, sources, switches...) sit between the points and expose the anchors `in` and `out`. Wires are drawn to the points automatically.
+- One-point symbols (transistors, op-amps, grounds, logic gates, ICs) sit on a point and expose named pin anchors, for example `"q1.b"`, `"q1.c"`, `"q1.e"` for a BJT or `"u1.plus"`, `"u1.minus"`, `"u1.out"` for an op-amp. The symbol catalog lists each symbol's anchors.
+- Refer to an anchor as `"name.anchor"`, and to a point relative to another as `(rel: (dx, dy), to: "r1.out")`. Define a symbol before anything connects to its anchors.
+- `wire(a, b)` draws a straight line, `swire(a, b)` a right-angled one, `zwire(a, b)` a zigzag.
+- `variant: "ieee"` switches one symbol to IEEE style; `cetz.draw.set-style(ohmage: (variant: "ieee"))` switches the rest of the circuit.
+- `label:` puts text next to a symbol, `i:` adds a current arrow, `pin: "plus"` places a one-point symbol by one of its pins instead of its origin, and `circuit(junctions: true)` adds junction dots automatically.
+
+## Docs
+
+- [Full reference for LLMs](https://hkngln.github.io/ohmage/llms-full.txt): README, every symbol with its call and description, and the custom symbol guide in one file
+- [Manual](https://hkngln.github.io/ohmage/): positioning, labels, decorations, styling and wiring, with examples
+- [Symbol catalog](https://raw.githubusercontent.com/hkngln/ohmage/main/SYMBOLS.md): every exported symbol in IEC and IEEE style with the code that draws it
+- [Custom symbols](https://raw.githubusercontent.com/hkngln/ohmage/main/docs/custom-symbols.md): building a new symbol with `symbol` and `interface`
+
+## Optional
+
+- [Examples](https://github.com/hkngln/ohmage/tree/main/examples): complete circuits with source code
+- [Source](https://github.com/hkngln/ohmage/tree/main/src/symbols): how the built-in symbols are drawn
