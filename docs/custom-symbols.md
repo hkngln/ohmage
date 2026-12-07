@@ -7,7 +7,7 @@ Every built-in symbol in Ohmage is made with the same two functions you can use 
 Here is a fan: a circle with three blades. It works between two points like a resistor, and on one point like a transistor.
 
 ```typst
-#import "@preview/ohmage:26.12.5" as ohmage
+#import "@preview/ohmage:26.12.6" as ohmage
 #import ohmage: cetz, interface, symbol
 
 #let fan(name, node, ..params) = {

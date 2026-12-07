@@ -1,6 +1,6 @@
 # Ohmage
 
-> Ohmage is a Typst package for drawing electronic circuit diagrams, built on CeTZ. Symbols follow IEC (the default) and IEEE/ANSI conventions. Import it with `#import "@preview/ohmage:26.12.5"` and draw inside `ohmage.circuit({ import ohmage: * ... })`.
+> Ohmage is a Typst package for drawing electronic circuit diagrams, built on CeTZ. Symbols follow IEC (the default) and IEEE/ANSI conventions. Import it with `#import "@preview/ohmage:26.12.6"` and draw inside `ohmage.circuit({ import ohmage: * ... })`.
 
 Rules that matter when writing ohmage code:
 
