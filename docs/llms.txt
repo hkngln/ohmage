@@ -11,6 +11,7 @@ Rules that matter when writing ohmage code:
 - `wire(a, b)` draws a straight line, `swire(a, b)` a right-angled one, `zwire(a, b)` a zigzag.
 - `variant: "ieee"` switches one symbol to IEEE style; `cetz.draw.set-style(ohmage: (variant: "ieee"))` switches the rest of the circuit.
 - `label:` puts text next to a symbol, `i:` adds a current arrow, `pin: "plus"` places a one-point symbol by one of its pins instead of its origin, and `circuit(junctions: true)` adds junction dots automatically.
+- Ohmage continues Zap and keeps its API. When porting Zap code, change the import and turn `set-style(zap: ...)` into `set-style(ohmage: ...)`: the old key is silently ignored. BJT `b` is now the end of a short base lead; `base` is the point on the bar.
 
 ## Docs
 

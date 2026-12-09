@@ -81,6 +81,28 @@ After this quick introduction, let's get started! You can start using Ohmage sim
 #info(
     title: "Development version testing",
 )[If you need features or symbols only available in a future release, you can try the development version by downloading the `main` branch of the #link("https://github.com/hkngln/ohmage")[repository] and following the #link("https://github.com/typst/packages#local-packages")[`local` namespace setup].]
+
+== Moving from Zap <moving-from-zap>
+
+Ohmage keeps Zap's function names, arguments and anchors, so most Zap 0.6.0 diagrams compile unchanged once the import is swapped. Every test and example from the Zap 0.6.0 repository compiles with Ohmage without errors. If you want to keep the `zap.` prefix in your code, import Ohmage under that name:
+
+```typst
+// before
+#import "@preview/zap:0.6.0"
+// after
+#import "@preview/ohmage:26.12.6" as zap
+```
+
+A few things look or behave differently:
+
+- *Global style key.* Circuit-wide styles now live under `ohmage` instead of `zap`. A leftover `set-style(zap: ...)` is ignored without an error, so search your files for it. Use `set-ohmage-style(variant: "ieee")` or `cetz.draw.set-style(ohmage: (variant: "ieee"))`.
+- *Bipolar transistors.* `npn`, `pnp` and the other bipolar symbols draw a short base lead, so the `b` anchor sits at the end of that lead instead of on the base bar. Wire to `"q1.base"` for the old point on the bar, or pass `base-lead: false` to drop the lead. `collector` and `emitter` are accepted next to `c` and `e`.
+- *Converters.* `adc` and `dac` have an IEC drawing, which is now the default. Pass `variant: "ieee"` for the arrow-shaped Zap look.
+- *Decorations.* Current, voltage and flow arrows (`i`, `u`, `f`) are placed so their labels no longer overlap, and the voltage arrow sits on the opposite side of the symbol from the current arrow. Diagrams that relied on the old positions may need a `label` anchor tweak.
+- *Spacing.* The canvas has a little more padding so strokes at the edge are not clipped, so a figure can be one or two points larger.
+
+If something else changes when you switch, please #link("https://github.com/hkngln/ohmage/issues")[open an issue] and I'll add it here.
+
 = Positioning <positioning>
 
 The most important part of this library is to know how to position your symbols within your circuit, as it can make your experience a lot more pleasant.
@@ -456,7 +478,7 @@ If you want to customize the appearance of a *single symbol* instance, rather th
 
 == Global <styling-global>
 
-If you wish to change the default appearance of *all symbols of a specific type* throughout the same circuit, Ohmage supports the `set-style` method from CeTZ.
+If you wish to change the default appearance of *all symbols of a specific type* throughout the same circuit, use `set-ohmage-style`, which works like CeTZ's `set-style` but only touches Ohmage symbols.
 
 #schema(code: ```typst
 #ohmage.circuit({
@@ -493,7 +515,7 @@ Ohmage currently supports either `iec` (default) or `ieee` in the `variant` styl
     import ohmage: *
 
     // remember you can use global styling
-    // set-style(variant: "ieee")
+    // set-ohmage-style(variant: "ieee")
 
     resistor("r1", (0, 0), (3, 0))
     resistor("r2", (3, 0), (6, 0), variant: "ieee")
